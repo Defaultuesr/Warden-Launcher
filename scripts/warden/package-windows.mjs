@@ -140,12 +140,17 @@ run(
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $archive = [IO.Compression.ZipFile]::OpenRead($env:WARDEN_PORTABLE_ZIP)
         try {
+            # Compress-Archive emits backslash separators on newer Windows
+            # runners, while older ones used forward slashes. Normalize both so
+            # the allow-list is separator-agnostic.
             foreach ($entry in $archive.Entries) {
-                if ($entry.FullName -cnotmatch '^Warden/(?:[.]Warden/|Warden Launcher[.]exe|warden-updater[.]exe|resources/(?:blockbench-skin/.*|seed-map/.*)?)?$') {
+                $name = $entry.FullName.Replace([char]92, [char]47)
+                if ($name -cnotmatch '^Warden/(?:[.]Warden/|Warden Launcher[.]exe|warden-updater[.]exe|resources/(?:blockbench-skin/.*|seed-map/.*)?)?$') {
                     throw "Unsupported legacy portable update path: $($entry.FullName)"
                 }
             }
-            if (!$archive.GetEntry('Warden/resources/seed-map/licenses/Hongshi-2.1-MIT.txt')) {
+            $hasNotice = $archive.Entries | Where-Object { $_.FullName.Replace([char]92, [char]47) -eq 'Warden/resources/seed-map/licenses/Hongshi-2.1-MIT.txt' }
+            if (!$hasNotice) {
                 throw 'Missing portable license notice'
             }
         } finally { $archive.Dispose() }`,
