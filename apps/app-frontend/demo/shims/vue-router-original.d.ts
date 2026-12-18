@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 // `vue-router-original` is a Vite alias for the real package (see demo/vite.config.ts),

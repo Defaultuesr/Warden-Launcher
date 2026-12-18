@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <template>
@@ -40,7 +40,7 @@ const { formatMessage } = useVIntl()
 const messages = defineMessages({
     title: {
         id: 'drop.help.title',
-        defaultMessage: 'What can I drop into Axolotl?',
+        defaultMessage: 'What can I drop into Warden?',
     },
     instancesTitle: {
         id: 'drop.help.instances-title',

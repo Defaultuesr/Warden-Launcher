@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { createSharedComposable } from '@vueuse/core'
@@ -6,14 +6,14 @@ import { readonly, shallowRef } from 'vue'
 
 export const sundialProject = {
     id: 'project-sundial',
-    provider: 'axolotl',
+    provider: 'warden',
     title: 'Project Sundial',
     summary: 'New Journey',
-    url: 'https://github.com/Axolotl-Launcher/Project-Sundial',
+    url: 'https://github.com/Warden-Launcher/Project-Sundial',
     tags: ['lightweight', 'optimization'],
 } as const
 
-const storageKey = 'axolotl:favorite:project-sundial'
+const storageKey = 'warden:favorite:project-sundial'
 
 export const useSundialFavorite = createSharedComposable(() => {
     const savedAt = shallowRef(0)

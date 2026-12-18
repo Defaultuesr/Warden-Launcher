@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { defineMessages } from '@modrinth/ui'
@@ -114,7 +114,7 @@ export const mcpMessages = defineMessages({
     codexStep: {
         id: 'app.mcp.codex-step',
         defaultMessage:
-            'Merge this into ~/.codex/config.toml. Replace any existing axolotl section instead of adding a duplicate, then restart Codex to load the configuration.',
+            'Merge this into ~/.codex/config.toml. Replace any existing warden section instead of adding a duplicate, then restart Codex to load the configuration.',
     },
     claudeStep: {
         id: 'app.mcp.claude-step',

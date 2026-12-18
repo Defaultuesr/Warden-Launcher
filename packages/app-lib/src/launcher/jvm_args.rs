@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Runtime verification and safe fallback for JVM (GC) arguments.
@@ -22,7 +22,7 @@ use tokio::time::timeout;
 use tracing::warn;
 
 /// Marker token the frontend persists to mean "auto-select GC".
-pub const AUTO_GC_PRESET_ARG: &str = "@axolotl:gc:auto";
+pub const AUTO_GC_PRESET_ARG: &str = "@warden:gc:auto";
 
 /// Lets Java choose its default collector if an automatic preset was not resolved.
 pub(super) fn remove_unresolved_auto_gc_marker(args: &mut Vec<String>) {
@@ -45,7 +45,7 @@ pub struct GcLaunchIntent {
     /// `gc-shenandoah` or `gc-zgc`).
     pub active_preset_id: String,
     /// Exact tokens currently present in the effective java args that belong
-    /// to this preset — or just the `@axolotl:gc:auto` marker for auto.
+    /// to this preset — or just the `@warden:gc:auto` marker for auto.
     pub block_tokens: Vec<String>,
     /// Strategy id for each candidate (`zgc`, `shenandoah`, `g1gc-mojang`,
     /// `g1gc-pcl`, `minimal-g1`). Parallel to `candidates`, `[0]` preferred.
@@ -424,7 +424,7 @@ mod tests {
     async fn preferred_candidate_accepted_untouched() {
         let intent = GcLaunchIntent {
             active_preset_id: "gc-auto".to_string(),
-            block_tokens: vec!["@axolotl:gc:auto".to_string()],
+            block_tokens: vec!["@warden:gc:auto".to_string()],
             candidate_ids: vec!["zgc".to_string(), "g1gc-mojang".to_string()],
             candidates: vec![
                 vec!["-XX:+UseZGC".to_string()],
@@ -445,7 +445,7 @@ mod tests {
     async fn prunes_unsupported_tuning_flag_and_keeps_strategy() {
         let intent = GcLaunchIntent {
             active_preset_id: "gc-auto".to_string(),
-            block_tokens: vec!["@axolotl:gc:auto".to_string()],
+            block_tokens: vec!["@warden:gc:auto".to_string()],
             candidate_ids: vec!["zgc".to_string()],
             candidates: vec![vec![
                 "-XX:+UseZGC".to_string(),
@@ -481,7 +481,7 @@ mod tests {
     async fn selector_unsupported_falls_back_to_next_candidate() {
         let intent = GcLaunchIntent {
             active_preset_id: "gc-auto".to_string(),
-            block_tokens: vec!["@axolotl:gc:auto".to_string()],
+            block_tokens: vec!["@warden:gc:auto".to_string()],
             candidate_ids: vec!["zgc".to_string(), "g1gc-mojang".to_string()],
             candidates: vec![
                 vec!["-XX:+UseZGC".to_string()],
@@ -516,7 +516,7 @@ mod tests {
     async fn all_candidates_fail_falls_back_to_empty_block() {
         let intent = GcLaunchIntent {
             active_preset_id: "gc-auto".to_string(),
-            block_tokens: vec!["@axolotl:gc:auto".to_string()],
+            block_tokens: vec!["@warden:gc:auto".to_string()],
             candidate_ids: vec![
                 "g1gc-mojang".to_string(),
                 "minimal-g1".to_string(),
@@ -564,12 +564,12 @@ mod tests {
     fn replaces_auto_marker_block() {
         let intent = GcLaunchIntent {
             active_preset_id: "gc-auto".to_string(),
-            block_tokens: vec!["@axolotl:gc:auto".to_string()],
+            block_tokens: vec!["@warden:gc:auto".to_string()],
             candidate_ids: vec!["g1gc-mojang".to_string()],
             candidates: vec![vec!["-XX:+UseG1GC".to_string()]],
         };
         let mut args =
-            vec!["-Xmx2G".to_string(), "@axolotl:gc:auto".to_string()];
+            vec!["-Xmx2G".to_string(), "@warden:gc:auto".to_string()];
         replace_gc_block(&mut args, &intent, &["-XX:+UseG1GC".to_string()]);
         assert_eq!(args, vec!["-Xmx2G", "-XX:+UseG1GC"]);
     }

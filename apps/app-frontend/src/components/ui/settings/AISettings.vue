@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -62,7 +62,7 @@ import AIIcon from './AIIcon.vue'
 const { formatMessage, locale } = useVIntl()
 const { handleError } = injectNotificationManager()
 const router = useRouter()
-const translationHintDismissed = useLocalStorage('axolotl:ai-translation-hint-dismissed', false)
+const translationHintDismissed = useLocalStorage('warden:ai-translation-hint-dismissed', false)
 const emptyState: AIState = {
     settings: { enabled: true },
     catalog_source: '',

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::{LauncherBackend, business_error, jobs, reviewed};
@@ -18,7 +18,7 @@ pub(super) struct ImportSource {
 
 fn launcher(value: &str) -> Result<ImportLauncherType, ToolError> {
     Ok(match value {
-        "axolotl" => ImportLauncherType::Axolotl,
+        "warden" => ImportLauncherType::Warden,
         "multimc" => ImportLauncherType::MultiMC,
         "prism" => ImportLauncherType::PrismLauncher,
         "atlauncher" => ImportLauncherType::ATLauncher,

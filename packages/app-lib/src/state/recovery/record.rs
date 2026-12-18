@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Bounded immutable recovery records and exact backup reconstruction.
@@ -70,7 +70,7 @@ pub(crate) async fn write(
         });
     }
     let envelope = serde_json::to_vec(&Envelope {
-        protocol: "axolotl-operation".into(),
+        protocol: "warden-operation".into(),
         schema_version: 1,
         kind: kind.into(),
         key: key.into(),
@@ -111,7 +111,7 @@ pub(crate) async fn read(
 ) -> crate::Result<Value> {
     let bytes = exact(path, hash, 64 * 1024).await?;
     let envelope: Envelope = serde_json::from_slice(&bytes)?;
-    if envelope.protocol != "axolotl-operation"
+    if envelope.protocol != "warden-operation"
         || envelope.schema_version != 1
         || envelope.kind != kind
         || envelope.key != key
@@ -163,7 +163,7 @@ pub(crate) async fn copy_exact(
 ) -> crate::Result<()> {
     let bytes = exact(path, hash, 64 * 1024).await?;
     let envelope: Envelope = serde_json::from_slice(&bytes)?;
-    if envelope.protocol != "axolotl-operation"
+    if envelope.protocol != "warden-operation"
         || envelope.schema_version != 1
         || envelope.kind != kind
         || envelope.key != key

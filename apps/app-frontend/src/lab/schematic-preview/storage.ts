@@ -1,11 +1,11 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { isSchematicSource } from '@/helpers/schematics'
 
 import type { SchematicPreviewSource } from './backend'
 
-const RECENT_KEY = 'axolotl:lab:schematic-preview:recent:v1'
+const RECENT_KEY = 'warden:lab:schematic-preview:recent:v1'
 const MAX_RECENT = 5
 
 export type RecentSchematic = {

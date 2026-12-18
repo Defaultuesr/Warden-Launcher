@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { expect, it } from 'vitest'
@@ -39,7 +39,7 @@ it('armor preview selections survive storage round trips', () => {
 it('invalid stored armor values fall back per slot and field', () => {
     withStorage((values) => {
         values.set(
-            'axolotl:skin-armor-preview',
+            'warden:skin-armor-preview',
             JSON.stringify({
                 helmet: { material: 'diamond', trimPattern: 'invalid', trimMaterial: 'gold' },
                 boots: { material: 'turtle', trimPattern: 'sentry', trimMaterial: 'invalid' },

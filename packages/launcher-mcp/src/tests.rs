@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::*;
@@ -249,7 +249,7 @@ async fn discovery_and_metadata_are_available_without_permission_or_token() {
     assert_eq!(info["result"]["structuredContent"]["version"], "9.8.7-test");
     assert_eq!(
         info["result"]["structuredContent"]["name"],
-        "Axolotl Launcher"
+        "Warden Launcher"
     );
     assert!(server.snapshot().connection.is_none());
     let unknown = client.tool("unknown", json!({})).await;

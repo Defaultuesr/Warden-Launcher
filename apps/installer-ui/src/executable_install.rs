@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Validates and publishes a complete Windows executable without truncating its predecessor.
@@ -32,7 +32,7 @@ use windows::{
 
 type Result<T> = std::result::Result<T, String>;
 
-const BACKUP_PREFIX: &str = ".axolotl-previous-";
+const BACKUP_PREFIX: &str = ".warden-previous-";
 const BACKUP_SUFFIX: &str = ".exe";
 const BACKUP_RANDOM_LENGTH: usize = 6;
 
@@ -172,7 +172,7 @@ fn inherit_ownership(
         .ok_or("Executable has no parent directory")?;
     let expected = fs::canonicalize(parent)
         .map_err(|error| error.to_string())?
-        .join(".axolotl-install.lock");
+        .join(".warden-install.lock");
     if !ownership
         .metadata()
         .map_err(|error| error.to_string())?
@@ -466,7 +466,7 @@ fn record(parent: &Path, message: &str) {
     if let Ok(mut file) = OpenOptions::new()
         .create(true)
         .append(true)
-        .open(parent.join(".axolotl-install.log"))
+        .open(parent.join(".warden-install.log"))
     {
         let _ = writeln!(file, "{}: {message}", std::process::id());
         let _ = file.sync_data();
@@ -503,8 +503,8 @@ mod tests {
 
     #[test]
     fn transferred_ownership_outlives_the_original_process() {
-        const ROLE: &str = "AXOLOTL_INSTALL_OWNERSHIP_TEST_ROLE";
-        const DIRECTORY: &str = "AXOLOTL_INSTALL_OWNERSHIP_TEST_DIRECTORY";
+        const ROLE: &str = "WARDEN_INSTALL_OWNERSHIP_TEST_ROLE";
+        const DIRECTORY: &str = "WARDEN_INSTALL_OWNERSHIP_TEST_DIRECTORY";
         if let Some(role) = std::env::var_os(ROLE) {
             let directory =
                 std::path::PathBuf::from(std::env::var_os(DIRECTORY).unwrap());
@@ -516,7 +516,7 @@ mod tests {
                     .create(true)
                     .truncate(false)
                     .share_mode(0)
-                    .open(directory.join(".axolotl-install.lock"))
+                    .open(directory.join(".warden-install.lock"))
                     .unwrap();
                 let descriptor =
                     (std::process::id(), ownership.as_raw_handle() as isize);
@@ -560,7 +560,7 @@ mod tests {
                 .read(true)
                 .write(true)
                 .share_mode(0)
-                .open(directory.path().join(".axolotl-install.lock"))
+                .open(directory.path().join(".warden-install.lock"))
         };
         assert!(
             try_lock().is_err(),
@@ -647,7 +647,7 @@ mod tests {
                     .file_name()
                     .unwrap()
                     .to_string_lossy()
-                    .starts_with(".axolotl-previous-")
+                    .starts_with(".warden-previous-")
             })
             .unwrap();
         assert_eq!(fs::read(backup).unwrap(), original);

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! The managed-resource order. Ranks come from the generated resource
@@ -10,7 +10,7 @@
 //! Descending acquisition within a family is a structural violation
 //! (`V_struct`).
 //!
-//! Two checks use these rules. `scripts/axolotl/sched-order-annotation-check.mjs`
+//! Two checks use these rules. `scripts/warden/sched-order-annotation-check.mjs`
 //! judges the sched-order annotations statically; [`instrument`] checks
 //! the same annotated sites at run time in test runs with
 //! `SCHED_ORDER_GUARD=1`.

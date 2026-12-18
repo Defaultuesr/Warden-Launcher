@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import type { Labrinth } from '@modrinth/api-client'
@@ -149,7 +149,7 @@ async function snapshot(instanceId: string): Promise<InstanceContentSnapshot> {
 export const contentHandlers: Handlers = {
     'plugin:instance|instance_get_content_snapshot': ({ instanceId }) =>
         snapshot(String(instanceId)),
-    'plugin:axolotl-resources|resource_get_content_refresh_state': async ({
+    'plugin:warden-resources|resource_get_content_refresh_state': async ({
         instanceId,
     }): Promise<ContentRefreshState> => ({
         snapshot: await snapshot(String(instanceId)),
@@ -157,7 +157,7 @@ export const contentHandlers: Handlers = {
         sequence: 0,
     }),
     // The recorded content is already current, so a refresh finishes as soon as it starts.
-    'plugin:axolotl-resources|resource_start_content_refresh': async ({
+    'plugin:warden-resources|resource_start_content_refresh': async ({
         instanceId,
         mode,
     }): Promise<ContentRefreshTask> => {

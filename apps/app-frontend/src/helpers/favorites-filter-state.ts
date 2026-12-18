@@ -1,7 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
-const FAVORITES_CATEGORY_FILTER_OPEN_STORAGE_KEY = 'axolotl-favorites-category-filter-open'
+const FAVORITES_CATEGORY_FILTER_OPEN_STORAGE_KEY = 'warden-favorites-category-filter-open'
 
 /**
  * Whether the favorites category filter starts expanded. The panel is open for

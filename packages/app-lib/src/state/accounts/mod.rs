@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! JSON account identities and OS credentials; SQL is only a legacy importer.
@@ -33,7 +33,7 @@ impl Accounts {
     pub(crate) fn new(persistence: &Persistence) -> Self {
         Self {
             document: persistence
-                .document(crate::state::layout::ACCOUNTS, "axolotl-accounts", 1)
+                .document(crate::state::layout::ACCOUNTS, "warden-accounts", 1)
                 .expect("constant account document path"),
             session: Arc::new(Session::default()),
             _temporary: None,

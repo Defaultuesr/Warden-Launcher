@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -51,7 +51,7 @@ const clients = computed(
                 name: 'Codex',
                 instructions: messages.codexStep,
                 code: [
-                    '[mcp_servers.axolotl]',
+                    '[mcp_servers.warden]',
                     `url = ${JSON.stringify(endpoint.value)}`,
                     'startup_timeout_sec = 60',
                     ...(state.value.require_auth
@@ -65,7 +65,7 @@ const clients = computed(
             {
                 name: 'Claude Code',
                 instructions: messages.claudeStep,
-                code: `claude mcp add --transport http axolotl "${endpoint.value}"${state.value.require_auth ? ` --header "Authorization: Bearer ${bearer.value}"` : ''}`,
+                code: `claude mcp add --transport http warden "${endpoint.value}"${state.value.require_auth ? ` --header "Authorization: Bearer ${bearer.value}"` : ''}`,
                 url: 'https://code.claude.com/docs/en/mcp',
             },
             {
@@ -74,7 +74,7 @@ const clients = computed(
                 code: JSON.stringify(
                     {
                         mcpServers: {
-                            axolotl: {
+                            warden: {
                                 url: endpoint.value,
                                 headers: authorizationHeaders.value,
                             },
@@ -91,7 +91,7 @@ const clients = computed(
                 code: JSON.stringify(
                     {
                         servers: {
-                            axolotl: {
+                            warden: {
                                 type: 'http',
                                 url: endpoint.value,
                                 headers: authorizationHeaders.value,

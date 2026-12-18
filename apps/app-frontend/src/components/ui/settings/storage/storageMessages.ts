@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { defineMessages } from '@modrinth/ui'
@@ -247,7 +247,7 @@ export const storageMessages = defineMessages({
     externalHelp: {
         id: 'app.settings.storage.externalHelp',
         defaultMessage:
-            'These directories are managed outside Axolotl and are excluded from the launcher total. Overlapping directories are listed once.',
+            'These directories are managed outside Warden and are excluded from the launcher total. Overlapping directories are listed once.',
     },
     analyzeMeta: { id: 'app.settings.storage.analyzeMeta', defaultMessage: 'Check unused files' },
     recoveryHistory: {

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::{
@@ -42,7 +42,7 @@ pub fn temporary_path(
     Ok(output
         .parent()
         .ok_or_else(|| invalid("output has no parent directory"))?
-        .join(format!(".axolotl-export-{id}.tmp")))
+        .join(format!(".warden-export-{id}.tmp")))
 }
 
 pub async fn cleanup_partial(

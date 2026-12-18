@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use eyre::{Context, bail};
@@ -22,7 +22,7 @@ use tracing::{info, warn};
 
 use super::multiplayer::{self, MultiplayerProvider};
 
-pub const KERNEL_ARGUMENT: &str = "--axolotl-hongshi21-kernel";
+pub const KERNEL_ARGUMENT: &str = "--warden-hongshi21-kernel";
 const NODE_ENDPOINT: &str = "https://hongshi.site/api/server/list";
 const CONTROL_PORT: u16 = 9768;
 const NODE_PROBE_TIMEOUT: Duration = Duration::from_millis(1500);

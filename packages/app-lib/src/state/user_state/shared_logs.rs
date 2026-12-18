@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Share metadata is a document; deletion credentials never enter that file.
@@ -36,7 +36,7 @@ struct Metadata {
     token_ref: Option<String>,
 }
 pub(crate) fn domain(persistence: &Persistence) -> Domain {
-    Domain::new(persistence, "shared_logs", "axolotl-shared-logs")
+    Domain::new(persistence, "shared_logs", "warden-shared-logs")
 }
 fn sessions() -> &'static Mutex<HashMap<String, String>> {
     static VALUES: OnceLock<Mutex<HashMap<String, String>>> = OnceLock::new();

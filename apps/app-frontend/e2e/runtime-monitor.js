@@ -1,12 +1,12 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 // Runs before module loading, including startup failures and subsequent reloads.
 ;(() => {
-    const key = 'axolotl-e2e-errors'
+    const key = 'warden-e2e-errors'
     const errors = JSON.parse(sessionStorage.getItem(key) ?? '[]')
     window.__e2eErrors = errors
-    const warningKey = 'axolotl-e2e-browser-warnings'
+    const warningKey = 'warden-e2e-browser-warnings'
     const warnings = JSON.parse(sessionStorage.getItem(warningKey) ?? '[]')
     window.__e2eBrowserWarnings = warnings
     const describe = (value) => {

@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors -->
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -118,7 +118,7 @@ import { useDropImport } from '@/composables/useDropImport'
 import { minecraftLaunchErrorKey } from '@/composables/useMinecraftLaunchError'
 import { setupMojangAuthMonitor, useMojangAuthStatus } from '@/composables/useMojangAuth'
 import { useNetworkStatus } from '@/composables/useNetworkStatus'
-import { AxolotlBrandConfig, config } from '@/config'
+import { WardenBrandConfig, config } from '@/config'
 import { startMcpUiBridge } from '@/features/mcp/interface'
 import McpConnectionOverlay from '@/features/mcp/McpConnectionOverlay.vue'
 import { startMcpStateSync } from '@/features/mcp/runtime'
@@ -389,7 +389,7 @@ void appVersion
         console.warn('Failed to read the app version for the Beta label', error)
     })
 const tauriApiClient = new TauriModrinthClient({
-    userAgent: async () => AxolotlBrandConfig.userAgent(await appVersion, await getOsType()),
+    userAgent: async () => WardenBrandConfig.userAgent(await appVersion, await getOsType()),
     labrinthBaseUrl: config.labrinthBaseUrl,
     features: [new VerboseLoggingFeature()],
 })
@@ -945,7 +945,7 @@ function handleDirectLinkSyncReport(event: Event) {
 function startDirectLinkSync() {
     const readRoots = () => {
         try {
-            const parsed = JSON.parse(localStorage.getItem('axolotl-minecraft-directories') ?? '[]')
+            const parsed = JSON.parse(localStorage.getItem('warden-minecraft-directories') ?? '[]')
             return Array.isArray(parsed)
                 ? parsed.flatMap((value) => {
                       if (typeof value === 'string' && value.trim()) {
@@ -1166,7 +1166,7 @@ const messages = defineMessages({
     runningAsAdmin: {
         id: 'app.warning.running-as-admin',
         defaultMessage:
-            'Axolotl is running as administrator. Drag-and-drop file import is disabled in this mode; please restart the launcher without administrator privileges.',
+            'Warden is running as administrator. Drag-and-drop file import is disabled in this mode; please restart the launcher without administrator privileges.',
     },
     restarting: {
         id: 'app.restarting',
@@ -1174,7 +1174,7 @@ const messages = defineMessages({
     },
     closeLauncherTitle: {
         id: 'app.close-launcher.title',
-        defaultMessage: 'Choose how to close Axolotl Launcher',
+        defaultMessage: 'Choose how to close Warden Launcher',
     },
     closeLauncherDirect: {
         id: 'app.close-launcher.direct',
@@ -2724,11 +2724,11 @@ const updatePopupMessages = defineMessages({
     },
     meteredBody: {
         id: 'app.update-popup.body.metered',
-        defaultMessage: `Axolotl Launcher v{version} is available now! Since you're on a metered network, we didn't automatically download it.`,
+        defaultMessage: `Warden Launcher v{version} is available now! Since you're on a metered network, we didn't automatically download it.`,
     },
     manualBody: {
         id: 'app.update-popup.body.manual',
-        defaultMessage: `Axolotl Launcher v{version} is available. This copy can't update itself, so download the new version from the website or update it with your package manager.`,
+        defaultMessage: `Warden Launcher v{version} is available. This copy can't update itself, so download the new version from the website or update it with your package manager.`,
     },
     downloadPage: {
         id: 'app.update-popup.download-page',
@@ -2736,7 +2736,7 @@ const updatePopupMessages = defineMessages({
     },
     downloadedBody: {
         id: 'app.update-popup.body.download-complete',
-        defaultMessage: `Axolotl Launcher v{version} has finished downloading. Reload to update now, or automatically when you close Axolotl Launcher.`,
+        defaultMessage: `Warden Launcher v{version} has finished downloading. Reload to update now, or automatically when you close Warden Launcher.`,
     },
     reload: {
         id: 'app.update-popup.reload',
@@ -3034,7 +3034,7 @@ setAppUpdateActions({
         if (version && getAnnouncementByVersion(version)) {
             updateAnnouncementModal.value?.show(version)
         } else {
-            openUrl(AxolotlBrandConfig.website)
+            openUrl(WardenBrandConfig.website)
         }
     },
 })

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { type NbtCompound, NbtTag } from 'deepslate/nbt'
@@ -18,7 +18,7 @@ import {
 } from './patterns.ts'
 import { type BannerDesign, type BannerLayer, createBannerLayer } from './types.ts'
 
-export const BANNER_DESIGN_FORMAT = 'axolotl-banner'
+export const BANNER_DESIGN_FORMAT = 'warden-banner'
 export const BANNER_DESIGN_VERSION = 1
 
 /**

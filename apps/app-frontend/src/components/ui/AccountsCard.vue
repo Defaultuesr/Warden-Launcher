@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors -->
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <template>
@@ -57,7 +57,7 @@
             <div class="flex gap-2 w-full min-w-0">
                 <Avatar
                     size="36px"
-                    :src="selectedAccount ? avatarUrl : axolotlLogo"
+                    :src="selectedAccount ? avatarUrl : wardenLogo"
                     :pixelated="Boolean(selectedAccount)"
                     :unframed-natural-width="72"
                 />
@@ -450,7 +450,7 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Draggable from 'vuedraggable'
 
-import axolotlLogo from '@/assets/axolotl.png'
+import wardenLogo from '@/assets/warden.png'
 import steveSkinTexture from '@/assets/skins/steve.png?inline'
 import MinecraftLoginModal from '@/components/ui/MinecraftLoginModal.vue'
 import { useScopedEventListeners } from '@/composables/use-scoped-event-listeners'
@@ -903,7 +903,7 @@ const avatarUrl = computed(() => {
             return cachedUrl
         }
     }
-    return selectedAccount.value ? defaultSteveHeadUrl : axolotlLogo
+    return selectedAccount.value ? defaultSteveHeadUrl : wardenLogo
 })
 
 function getAccountAvatarUrl(account: MinecraftCredential) {

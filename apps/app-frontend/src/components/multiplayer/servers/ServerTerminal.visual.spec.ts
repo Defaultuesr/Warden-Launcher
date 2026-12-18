@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import '@modrinth/ui/directives/tooltip-styles.ts'
@@ -360,10 +360,10 @@ it('keeps terminal tools usable at narrow widths and preserves collapse after sw
         await waitFor(() => root.getAnimations({ subtree: true }).length === 0)
         expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth + 1)
         expect(wrapper!.get('button[aria-label="Download"]').isVisible()).toBe(true)
-        if (import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE)
+        if (import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE)
             await page.screenshot({
                 element: root,
-                path: `${import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE}/terminal-${width}-${theme}.png`,
+                path: `${import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE}/terminal-${width}-${theme}.png`,
             })
     }
     await wrapper!.get('button[aria-label="Expand"]').trigger('click')

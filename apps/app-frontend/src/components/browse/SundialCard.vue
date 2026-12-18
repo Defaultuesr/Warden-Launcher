@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -54,7 +54,7 @@ function toggleFavorite() {
         :link="sundialProject.url"
         :title="sundialProject.title"
         :summary="sundialProject.summary"
-        source-label="Axolotl"
+        source-label="Warden"
         :tags="[...sundialProject.tags]"
         :icon-url="sunrise"
         icon-fit="cover"

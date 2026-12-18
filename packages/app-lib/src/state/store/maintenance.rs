@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Database maintenance statements stay behind the storage boundary.
@@ -152,7 +152,7 @@ pub(crate) async fn complete_bundle(
         return Ok(false);
     };
     let manifest: serde_json::Value = serde_json::from_slice(&bytes)?;
-    Ok(manifest["protocol"] == "axolotl-storage-snapshot"
+    Ok(manifest["protocol"] == "warden-storage-snapshot"
         && manifest["version"] == crate::state::layout::SNAPSHOT_VERSION
         && manifest["core"]
             == serde_json::json!(["system.db", "instances.db", "storage.db"]))

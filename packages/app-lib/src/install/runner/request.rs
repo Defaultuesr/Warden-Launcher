@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::super::model::InstallContentBatchItem;
@@ -216,7 +216,7 @@ pub(super) async fn run_request(
                 },
                 // TODO(B2): apply overrides to launcher-specific importers
                 // (MultiMC/Prism/ATLauncher/GDLauncher/Curseforge/ModrinthApp);
-                // generic/PCL/HMCL/Axolotl paths already consume them.
+                // generic/PCL/HMCL/Warden paths already consume them.
                 InstallProgressReporter::new(job_id, job_state.clone()),
                 symlink,
             )

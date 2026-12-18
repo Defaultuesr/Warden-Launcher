@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Downloader for Minecraft data
@@ -1487,7 +1487,7 @@ fn normalize_version_timestamps(
 }
 
 fn derived_version_cache_marker_path(path: &Path) -> PathBuf {
-    path.with_extension("json.axolotl-format")
+    path.with_extension("json.warden-format")
 }
 
 async fn derived_version_cache_is_current(path: &Path) -> bool {

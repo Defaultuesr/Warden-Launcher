@@ -3,7 +3,7 @@ name: launcher-settings
 description: Use when adding, changing, removing or versioning a launcher setting, when editing the settings documents (default / row / deployment / local layers), or when a `settings` column or `DOMAINS` entry has to change. Activates for "改默认值", "新增设置", "删除设置", "schema_version", "settings.json", "部署配置", "settings 列". Not for reading a setting at runtime (that is ordinary business code calling `Settings::get`).
 ---
 
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Launcher Settings
@@ -22,7 +22,7 @@ The active database system keeps configuration in JSON. It does not attach confi
 
 - **Build default**: `impl Default for Settings` in `packages/app-lib/src/state/settings.rs`. Normal runtime composition starts from these defaults without reading a database row. Historical migration replay tests describe the legacy importer and must retain explicit historical expectations when current defaults change.
 - **Legacy import only**: historical `settings` rows are transformed on an isolated import snapshot and handed over once, without overwriting deployment-owned or already published local keys. Historical `version` is not an application release gate. `personalized_ads`, a `#[serde(skip)]` field, remains in `settings/internal.json`.
-- **Deployment documents**: read from `axolotl-launcher` under the platform configuration directory on Linux, or from the directory `AXOLOTL_SETTINGS_CONFIG_DIR` names anywhere; an empty value means no deployment. The launcher only reads this directory. A document is `<domain>.json` holding `{"schema_version": N, "data": { … }}`, and a file this build cannot read is left untouched rather than overwritten.
+- **Deployment documents**: read from `warden-launcher` under the platform configuration directory on Linux, or from the directory `WARDEN_SETTINGS_CONFIG_DIR` names anywhere; an empty value means no deployment. The launcher only reads this directory. A document is `<domain>.json` holding `{"schema_version": N, "data": { … }}`, and a file this build cannot read is left untouched rather than overwritten.
 - **Local documents**: `<data directory>/settings/<domain>.json`, written by the launcher. A document holds only the keys that differ from the build default and from what a deployment answers, so a key absent from it is one the lower layers still answer.
 
 `DOMAINS` in `packages/app-lib/src/state/documents/settings.rs` is the single table of which domain carries which keys and which version of that shape this build reads. A key missing from `DOMAINS` fails `the_domains_carry_every_key_the_settings_serialize`.
@@ -61,5 +61,5 @@ Only affected domains are stated, and a deployment's key is written locally only
 - `cargo test -p theseus --lib settings::` — defaults, historical importer expectations, ranges, and the write path.
 - `cargo test -p theseus --lib documents::` — the layers, `DOMAINS`, handover, and the document version rules.
 - `cargo test -p theseus --lib state::store::configuration::` — restart hydration, staged commit recovery, and preservation of unknown data.
-- `node scripts/axolotl/downgrade-app-db.test.mjs` — mandatory whenever a migration or its `REVERTIBLE_SCHEMA` entry changes; it replays the upgrade, the downgrade and the re-upgrade.
+- `node scripts/warden/downgrade-app-db.test.mjs` — mandatory whenever a migration or its `REVERTIBLE_SCHEMA` entry changes; it replays the upgrade, the downgrade and the re-upgrade.
 - `cargo fmt --all --check` and `cargo check -p theseus --tests` for the crate itself.

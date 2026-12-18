@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { createContext, type MultiStageModal, useVIntl } from '@modrinth/ui'
@@ -393,7 +393,7 @@ export function createThemeSuiteContext(
                 String(now.getDate()).padStart(2, '0'),
             ].join('')
             let destination = await save({
-                defaultPath: `axolotl-theme-${stamp}.zip`,
+                defaultPath: `warden-theme-${stamp}.zip`,
                 filters: [
                     {
                         name: formatMessage(themeSuiteMessages.archiveFilter),

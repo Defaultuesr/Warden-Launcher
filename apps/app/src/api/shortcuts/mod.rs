@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::api::Result;
@@ -228,7 +228,7 @@ fn instance_launch_url(
     singleplayer_world: Option<String>,
 ) -> Url {
     let mut launch_url =
-        Url::parse("axolotl://launch").expect("static launch URL should parse");
+        Url::parse("warden://launch").expect("static launch URL should parse");
 
     launch_url
         .query_pairs_mut()
@@ -319,7 +319,7 @@ mod tests {
 
         assert_eq!(
             url.as_str(),
-            "axolotl://launch?instance_id=instance+id%2F%E6%B5%8B%E8%AF%95&server=example.org%3A25565"
+            "warden://launch?instance_id=instance+id%2F%E6%B5%8B%E8%AF%95&server=example.org%3A25565"
         );
     }
 
@@ -327,9 +327,9 @@ mod tests {
     fn desktop_shortcut_name_is_safe_on_all_supported_platforms() {
         assert_eq!(
             desktop_shortcut_name("My: Instance?/ "),
-            "Axolotl - My_ Instance__"
+            "Warden - My_ Instance__"
         );
-        assert_eq!(desktop_shortcut_name(" ... "), "Axolotl - Instance");
+        assert_eq!(desktop_shortcut_name(" ... "), "Warden - Instance");
     }
 
     #[cfg(target_os = "windows")]

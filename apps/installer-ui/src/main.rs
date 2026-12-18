@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 #![cfg_attr(windows, windows_subsystem = "windows")]
@@ -52,5 +52,5 @@ fn main() {
 
 #[cfg(not(windows))]
 fn main() {
-    eprintln!("axolotl-installer-ui is only available on Windows");
+    eprintln!("warden-installer-ui is only available on Windows");
 }

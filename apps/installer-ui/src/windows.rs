@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::{
@@ -47,7 +47,7 @@ use wry::{
 
 const HTML: &str = include_str!("installer.html");
 const LOGO: &[u8] = include_bytes!("../../app/icons/128x128.png");
-const MAIN_BINARY_NAME: &str = "Axolotl Launcher.exe";
+const MAIN_BINARY_NAME: &str = "Warden Launcher.exe";
 const WEBVIEW_SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(5);
 
 #[derive(Clone, Debug, Serialize)]
@@ -188,7 +188,7 @@ pub fn run() -> Result<(), String> {
     let mut event_loop =
         EventLoopBuilder::<UserEvent>::with_user_event().build();
     let window = WindowBuilder::new()
-        .with_title("Axolotl Launcher")
+        .with_title("Warden Launcher")
         .with_inner_size(LogicalSize::new(940.0, 620.0))
         .with_min_inner_size(LogicalSize::new(940.0, 620.0))
         .with_max_inner_size(LogicalSize::new(940.0, 620.0))
@@ -239,7 +239,7 @@ pub fn run() -> Result<(), String> {
         WebViewBuilder::new_with_web_context(&mut webview_context)
             .with_html(HTML)
             .with_initialization_script(format!(
-                "window.__AXOLOTL_INSTALLER__ = {bootstrap};"
+                "window.__WARDEN_INSTALLER__ = {bootstrap};"
             ))
             .with_background_color((22, 24, 28, 255))
             .with_ipc_handler(handler)
@@ -561,7 +561,7 @@ impl Drop for WebViewDataDirectory {
 
 fn webview_data_directory() -> Result<WebViewDataDirectory, String> {
     tempfile::Builder::new()
-        .prefix("axolotl-installer-webview-")
+        .prefix("warden-installer-webview-")
         .tempdir()
         .map(WebViewDataDirectory)
         .map_err(|error| {
@@ -625,8 +625,8 @@ fn validate_request(
         return Err(("resource", "notWritable"));
     }
     let write_test = resource_dir
-        .join(format!(".axolotl-write-test-{}", std::process::id()));
-    if fs::write(&write_test, b"Axolotl Launcher").is_err() {
+        .join(format!(".warden-write-test-{}", std::process::id()));
+    if fs::write(&write_test, b"Warden Launcher").is_err() {
         return Err(("resource", "notWritable"));
     }
     let _ = fs::remove_file(write_test);
@@ -661,7 +661,7 @@ fn start_install(
 ) {
     thread::spawn(move || {
         let status_path = env::temp_dir().join(format!(
-            "axolotl-installer-{}-{}.status",
+            "warden-installer-{}-{}.status",
             std::process::id(),
             thread_id_suffix()
         ));
@@ -699,7 +699,7 @@ fn start_uninstall(
 ) {
     thread::spawn(move || {
         let status_path = env::temp_dir().join(format!(
-            "axolotl-uninstaller-{}-{}.status",
+            "warden-uninstaller-{}-{}.status",
             std::process::id(),
             thread_id_suffix()
         ));
@@ -891,7 +891,7 @@ fn install_dir_requires_elevation(install_dir: &Path) -> bool {
     };
 
     let write_test = existing_directory.join(format!(
-        ".axolotl-install-write-test-{}-{}",
+        ".warden-install-write-test-{}-{}",
         std::process::id(),
         thread_id_suffix(),
     ));
@@ -899,7 +899,7 @@ fn install_dir_requires_elevation(install_dir: &Path) -> bool {
         .write(true)
         .create_new(true)
         .open(&write_test)
-        .and_then(|mut file| file.write_all(b"Axolotl Launcher"))
+        .and_then(|mut file| file.write_all(b"Warden Launcher"))
         .is_ok();
     let removed = fs::remove_file(&write_test).is_ok();
 
@@ -1034,7 +1034,7 @@ fn send_to_webview(webview: Option<&WebView>, payload: serde_json::Value) {
     };
     if let Ok(payload) = serde_json::to_string(&payload) {
         let _ = webview.evaluate_script(&format!(
-            "window.axolotlInstaller && window.axolotlInstaller.receive({payload});"
+            "window.wardenInstaller && window.wardenInstaller.receive({payload});"
         ));
     }
 }
@@ -1072,7 +1072,7 @@ mod tests {
             .expect("system time should be after Unix epoch")
             .as_nanos();
         let missing = existing
-            .join(format!("axolotl-installer-ui-{unique}"))
+            .join(format!("warden-installer-ui-{unique}"))
             .join("nested");
         assert!(!missing.exists());
 
@@ -1087,7 +1087,7 @@ mod tests {
     #[test]
     fn install_request_includes_launch_after_choice() {
         let command = serde_json::from_str::<UiCommand>(
-            r#"{"command":"install","installDir":"C:\\Axolotl","resourceDir":"C:\\AxolotlData","desktopShortcut":true,"launchAfter":true}"#,
+            r#"{"command":"install","installDir":"C:\\Warden","resourceDir":"C:\\WardenData","desktopShortcut":true,"launchAfter":true}"#,
         )
         .expect("install request should deserialize");
         let UiCommand::Install(request) = command else {
@@ -1124,8 +1124,8 @@ mod tests {
     fn installer_arguments_follow_the_file_association_choice() {
         let request =
             |file_association, schematic_file_association| InstallRequest {
-                install_dir: r"C:\Axolotl".to_string(),
-                resource_dir: r"C:\AxolotlData".to_string(),
+                install_dir: r"C:\Warden".to_string(),
+                resource_dir: r"C:\WardenData".to_string(),
                 desktop_shortcut: true,
                 file_association,
                 schematic_file_association,
@@ -1156,17 +1156,17 @@ mod tests {
         assert_eq!(
             nsis_value_option(
                 "INSTALL_DIR",
-                r"C:\Program Files\Axolotl Launcher",
+                r"C:\Program Files\Warden Launcher",
             ),
-            r#"/INSTALL_DIR="C:\Program Files\Axolotl Launcher""#,
+            r#"/INSTALL_DIR="C:\Program Files\Warden Launcher""#,
         );
     }
 
     #[test]
     fn uninstall_directory_is_the_last_unquoted_argument() {
         for directory in [
-            r"C:\Program Files\Axolotl Launcher",
-            "D:\\游戏\\Axolotl Launcher\\",
+            r"C:\Program Files\Warden Launcher",
+            "D:\\游戏\\Warden Launcher\\",
         ] {
             for delete_app_data in [false, true] {
                 let args = uninstaller_arguments(
@@ -1204,7 +1204,7 @@ mod tests {
     #[test]
     fn uninstall_success_requires_completion_and_removed_executables() {
         let directory = std::env::temp_dir()
-            .join(format!("axolotl-uninstall-result-{}", std::process::id()));
+            .join(format!("warden-uninstall-result-{}", std::process::id()));
         fs::create_dir_all(&directory).unwrap();
         let status = directory.join("uninstall.status");
         assert!(uninstall_result(0, &status, &directory).is_err());
@@ -1232,7 +1232,7 @@ mod tests {
     #[test]
     fn uninstall_preserves_unicode_failure_paths() {
         let directory = std::env::temp_dir()
-            .join(format!("axolotl-uninstall-unicode-{}", std::process::id()));
+            .join(format!("warden-uninstall-unicode-{}", std::process::id()));
         fs::create_dir_all(&directory).unwrap();
         let status = directory.join("uninstall.status");
         let message = r"error:Could not remove: D:\游戏\启动器.exe";
@@ -1267,14 +1267,14 @@ mod tests {
     #[test]
     fn writable_install_directory_does_not_require_elevation() {
         let directory = std::env::temp_dir().join(format!(
-            "axolotl-installer-ui-elevation-{}",
+            "warden-installer-ui-elevation-{}",
             std::process::id()
         ));
         fs::create_dir_all(&directory)
             .expect("test directory should be created");
 
         assert!(!install_dir_requires_elevation(
-            &directory.join("Axolotl Launcher")
+            &directory.join("Warden Launcher")
         ));
 
         fs::remove_dir_all(directory)
@@ -1283,20 +1283,20 @@ mod tests {
 
     #[test]
     fn wide_strings_preserve_windows_paths_and_end_with_null() {
-        let value = wide_null(r"C:\Downloads\Axolotl Launcher Setup.exe");
+        let value = wide_null(r"C:\Downloads\Warden Launcher Setup.exe");
 
         assert_eq!(value.last(), Some(&0));
         assert_eq!(
             String::from_utf16(&value[..value.len() - 1])
                 .expect("test path should be valid UTF-16"),
-            r"C:\Downloads\Axolotl Launcher Setup.exe"
+            r"C:\Downloads\Warden Launcher Setup.exe"
         );
     }
 
     #[test]
     fn launching_from_missing_install_directory_reports_error() {
         let missing = std::env::temp_dir().join(format!(
-            "axolotl-installer-ui-missing-{}",
+            "warden-installer-ui-missing-{}",
             std::process::id()
         ));
         assert!(!missing.exists());

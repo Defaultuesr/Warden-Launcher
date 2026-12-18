@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { save } from '@tauri-apps/plugin-dialog'
@@ -66,7 +66,7 @@ export async function showLauncherLogsFolder() {
 
 export async function exportErrorLogs(
     errorMessage,
-    fileNamePrefix = 'Axolotl Launcher error logs',
+    fileNamePrefix = 'Warden Launcher error logs',
 ) {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-')
     const outputPath = await save({
@@ -91,7 +91,7 @@ export async function exportLauncherLogs({
     includeInstanceLogs = false,
     includeCrashAnalysis = false,
     includeNetworkConnections = false,
-    fileNamePrefix = 'Axolotl Launcher logs',
+    fileNamePrefix = 'Warden Launcher logs',
 } = {}) {
     const timestamp = new Date().toISOString().replace(/[:.]/g, '-')
     const outputPath = await save({
@@ -120,7 +120,7 @@ export async function exportLauncherLogs({
 
 export async function createInstanceShortcut(instanceName, instanceId, options = {}) {
     const outputPath = await save({
-        defaultPath: `Axolotl - ${instanceName}`,
+        defaultPath: `Warden - ${instanceName}`,
     })
 
     if (!outputPath) return null

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
@@ -404,7 +404,7 @@ afterEach(() => {
     fixture.updateFavoriteGroups.mockReset().mockResolvedValue(undefined)
     fixture.prefetch.mockReset().mockResolvedValue(new Map())
     localStorage.removeItem('favorites-max-results')
-    localStorage.removeItem('axolotl:favorite:project-sundial')
+    localStorage.removeItem('warden:favorite:project-sundial')
 })
 function render() {
     const wrapper = mount(Favorites, { global: { directives: { tooltip: {} } } })
@@ -436,7 +436,7 @@ const bulkTarget = {
 }
 
 it('includes the saved local project in search without resolving it through a remote source', async () => {
-    localStorage.setItem('axolotl:favorite:project-sundial', '100')
+    localStorage.setItem('warden:favorite:project-sundial', '100')
     fixture.query = { q: 'sundial' }
     fixture.load.mockResolvedValue([])
     const wrapper = render()

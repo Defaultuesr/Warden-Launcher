@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Fetch file tests.
@@ -151,7 +151,7 @@ async fn finalize_download_aborts_when_the_flush_fails() {
 #[tokio::test]
 async fn verifies_streaming_integrity_algorithms() {
     let file = tempfile::NamedTempFile::new().unwrap();
-    std::fs::write(file.path(), b"axolotl download").unwrap();
+    std::fs::write(file.path(), b"warden download").unwrap();
     let integrity = Integrity {
         size: Some(16),
         sha1: Some("90e438ead880c77ea2d7e726b5aa74e6d21a805f".to_string()),

@@ -79794,16 +79794,16 @@
             "layer0": "minecraft:item/arrow"
         }
     },
-    "item/axolotl_bucket": {
+    "item/warden_bucket": {
         "parent": "minecraft:item/generated",
         "textures": {
-            "layer0": "minecraft:item/axolotl_bucket"
+            "layer0": "minecraft:item/warden_bucket"
         }
     },
-    "item/axolotl_spawn_egg": {
+    "item/warden_spawn_egg": {
         "parent": "minecraft:item/generated",
         "textures": {
-            "layer0": "minecraft:item/axolotl_spawn_egg"
+            "layer0": "minecraft:item/warden_spawn_egg"
         }
     },
     "item/azure_bluet": {

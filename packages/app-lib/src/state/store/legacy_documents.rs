@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Read-only handover coordination for independent authorities. Legacy account
@@ -37,7 +37,7 @@ pub(crate) async fn copy_existing_documents(root: &Path) -> crate::Result<()> {
     for (legacy, target) in [
         ("instance_groups.json", layout::INSTANCE_GROUPS),
         ("favorite_groups.json", layout::FAVORITE_GROUPS),
-        ("axolotl_config.json", "data/user-state/axolotl_config.json"),
+        ("warden_config.json", "data/user-state/warden_config.json"),
     ] {
         copy_existing_document(&root.join(legacy), &root.join(target)).await?;
     }
@@ -87,9 +87,9 @@ async fn copy_existing_document(
 pub(crate) async fn ensure_cleanup_supported(root: &Path) -> crate::Result<()> {
     let persistence = Persistence::new(root);
     for (path, protocol) in [
-        (crate::state::layout::ACCOUNTS, "axolotl-accounts"),
-        (crate::state::layout::TELEMETRY, "axolotl-telemetry"),
-        (crate::state::layout::MEDIA, "axolotl-media"),
+        (crate::state::layout::ACCOUNTS, "warden-accounts"),
+        (crate::state::layout::TELEMETRY, "warden-telemetry"),
+        (crate::state::layout::MEDIA, "warden-media"),
     ] {
         let read = persistence.document(path, protocol, 1)?.read().await?;
         if !matches!(
@@ -100,7 +100,7 @@ pub(crate) async fn ensure_cleanup_supported(root: &Path) -> crate::Result<()> {
             return Err(crate::ErrorKind::InputError("Cleanup is paused because independent state cannot be interpreted".into()).into());
         }
         let snapshot = read.snapshot.expect("readable document");
-        if protocol == "axolotl-media" {
+        if protocol == "warden-media" {
             let data = snapshot.data().expect("readable payload");
             crate::state::media::validate(data)?;
             for name in ["screenshots", "groups", "textures", "offline_skins"] {
@@ -275,9 +275,9 @@ async fn initialize_domain(
         crate::state::layout::TELEMETRY
     };
     let protocol = if domain == "accounts" {
-        "axolotl-accounts"
+        "warden-accounts"
     } else {
-        "axolotl-telemetry"
+        "warden-telemetry"
     };
     let document = persistence.document(target, protocol, 1)?;
     let credentials = super::secrets::access();

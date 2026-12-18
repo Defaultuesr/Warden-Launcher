@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::api::Result;
@@ -158,7 +158,7 @@ pub async fn install_import_instance(
     // after the import; a symlink into it would dangle immediately.
     if symlink
         && base_path
-            .starts_with(std::env::temp_dir().join("axolotl-launcher-import"))
+            .starts_with(std::env::temp_dir().join("warden-launcher-import"))
     {
         return Err(theseus::Error::from(theseus::ErrorKind::InputError(
             "Symbolic-link import is unavailable for extracted archives: \

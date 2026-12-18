@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <template>
@@ -730,7 +730,7 @@ const { formatMessage } = useVIntl()
 const formatBytes = useFormatBytes()
 const formatDate = useFormatDateTime({ dateStyle: 'medium', timeStyle: 'short' })
 const downloadSettingsHref = '/settings?target=resources-force-multiconnection#content-downloads'
-const hideSlowDownloadsHint = useLocalStorage('axolotl:downloads:hide-slow-downloads-hint', false, {
+const hideSlowDownloadsHint = useLocalStorage('warden:downloads:hide-slow-downloads-hint', false, {
     writeDefaults: false,
 })
 const slowDownloadsHintClosed = ref(false)

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use serde::Serialize;
@@ -36,7 +36,7 @@ struct TrayLabels {
 fn tray_labels(locale: &str) -> TrayLabels {
     if locale.eq_ignore_ascii_case("zh-CN") {
         TrayLabels {
-            show_launcher: "显示 Axolotl 启动器",
+            show_launcher: "显示 Warden 启动器",
             launch_instance: "启动实例",
             launch_failed: "无法启动实例",
             lightweight_mode: "轻量模式",
@@ -45,7 +45,7 @@ fn tray_labels(locale: &str) -> TrayLabels {
         }
     } else if locale.eq_ignore_ascii_case("zh-TW") {
         TrayLabels {
-            show_launcher: "顯示 Axolotl 啟動器",
+            show_launcher: "顯示 Warden 啟動器",
             launch_instance: "啟動實例",
             launch_failed: "無法啟動實例",
             lightweight_mode: "輕量模式",
@@ -54,7 +54,7 @@ fn tray_labels(locale: &str) -> TrayLabels {
         }
     } else {
         TrayLabels {
-            show_launcher: "Show Axolotl Launcher",
+            show_launcher: "Show Warden Launcher",
             launch_instance: "Launch instance",
             launch_failed: "Could not launch instance",
             lightweight_mode: "Lightweight mode",
@@ -719,7 +719,7 @@ fn destroy_main_window(app: &AppHandle) -> Result<(), String> {
 fn create_lightweight_host_window(app: &AppHandle) -> Result<(), String> {
     if app.get_window(LIGHTWEIGHT_HOST_WINDOW_LABEL).is_none() {
         WindowBuilder::new(app, LIGHTWEIGHT_HOST_WINDOW_LABEL)
-            .title("Axolotl Launcher")
+            .title("Warden Launcher")
             .visible(false)
             .focused(false)
             .focusable(false)
@@ -751,7 +751,7 @@ fn create_main_window(app: &AppHandle, route: &str) -> Result<(), String> {
             MAIN_WINDOW_LABEL,
             WebviewUrl::App(route.into()),
         )
-        .title("Axolotl Launcher")
+        .title("Warden Launcher")
         .inner_size(1280.0, 800.0)
         .min_inner_size(1100.0, 700.0)
         .resizable(true)
@@ -894,7 +894,7 @@ pub fn init(app: &AppHandle) {
 mod tests {
     use super::{LightweightMode, keep_running_on_exit, opened_url_command};
 
-    const WORLD_SHORTCUT: &str = "axolotl://launch?instance_id=local%3Aexample&server=example.org%3A25565";
+    const WORLD_SHORTCUT: &str = "warden://launch?instance_id=local%3Aexample&server=example.org%3A25565";
 
     #[test]
     fn game_window_classes_cover_legacy_and_sdl_clients() {

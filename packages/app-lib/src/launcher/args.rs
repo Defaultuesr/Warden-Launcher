@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Minecraft CLI argument logic
@@ -907,7 +907,7 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    fn pcl_ce_jvm_arguments_expand_before_axolotl_runtime_options() {
+    fn pcl_ce_jvm_arguments_expand_before_warden_runtime_options() {
         let directory = tempfile::tempdir().unwrap();
         let path = directory.path();
         let manifest = [

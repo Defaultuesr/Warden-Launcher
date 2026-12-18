@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::{Access, Entry, entry, page, text, version};
@@ -11,7 +11,7 @@ pub(super) fn entries() -> Vec<Entry> {
         json!({"type":"integer","minimum":1,"maximum":4294967295_u64});
     let mut scan = page();
     scan["limit"] = json!({"type":"integer","minimum":1,"maximum":64});
-    scan["launcher"] = json!({"type":"string","enum":["axolotl","multimc","prism","atlauncher","gdlauncher","curseforge","modrinth","pcl2","pcl2ce","hmcl","generic"]});
+    scan["launcher"] = json!({"type":"string","enum":["warden","multimc","prism","atlauncher","gdlauncher","curseforge","modrinth","pcl2","pcl2ce","hmcl","generic"]});
     scan["base_path"] = text(4096);
     let mut get = page();
     get["plan_id"] = handle.clone();

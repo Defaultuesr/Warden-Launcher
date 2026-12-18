@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -239,7 +239,7 @@ function confirmRemove(pack: InstalledThemePack) {
                                         ·
                                         {{
                                             formatMessage(themeSuiteMessages.engineLabel, {
-                                                version: pack.manifest.engines.axolotl,
+                                                version: pack.manifest.engines.warden,
                                             })
                                         }}
                                     </span>

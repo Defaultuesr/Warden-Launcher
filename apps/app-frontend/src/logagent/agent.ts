@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { AIMessage, type BaseMessage, ToolMessage } from '@langchain/core/messages'
@@ -11,7 +11,7 @@ import { LogAgentModel } from './model.ts'
 import { LOGAGENT_PROMPT } from './prompts.ts'
 import type { AgentGateway, LocalProgress, PreparedSession } from './types.ts'
 
-registerHarnessProfile('axolotl-logagent', {
+registerHarnessProfile('warden-logagent', {
     excludedTools: [
         'ls',
         'read_file',

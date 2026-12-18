@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
@@ -27,7 +27,7 @@ function deferred() {
 
 for (const kind of ['text', 'nbt'] as const) {
     it(`deleting a dirty ${kind} document cannot recreate its file`, async () => {
-        const directory = await mkdtemp(join(tmpdir(), 'axolotl-studio-'))
+        const directory = await mkdtemp(join(tmpdir(), 'warden-studio-'))
         const path = join(directory, 'document')
         try {
             await writeFile(path, 'saved')

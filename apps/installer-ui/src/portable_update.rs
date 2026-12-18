@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! A signed portable package is staged before exit and activated by a headless worker.
@@ -29,10 +29,10 @@ use windows::Win32::{
 };
 
 type Result<T> = std::result::Result<T, String>;
-const MAIN: &str = "Axolotl Launcher.exe";
-const HELPER: &str = "axolotl-updater.exe";
-const MARKER: &str = ".axolotl-portable-update.json";
-const PREFIX: &str = ".axolotl-update-";
+const MAIN: &str = "Warden Launcher.exe";
+const HELPER: &str = "warden-updater.exe";
+const MARKER: &str = ".warden-portable-update.json";
+const PREFIX: &str = ".warden-update-";
 const MAX_FILES: usize = 20_000;
 const MAX_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 
@@ -234,13 +234,13 @@ pub(crate) fn prepare(
                 "Portable archive contains a link or special file".into()
             );
         }
-        if trimmed == "Axolotl" && entry.is_dir() {
+        if trimmed == "Warden" && entry.is_dir() {
             continue;
         }
         let relative = trimmed
-            .strip_prefix("Axolotl/")
+            .strip_prefix("Warden/")
             .ok_or("Unexpected portable archive root")?;
-        if relative == ".Axolotl" && entry.is_dir() && entry.size() == 0 {
+        if relative == ".Warden" && entry.is_dir() && entry.size() == 0 {
             continue;
         }
         if entry.is_dir() {
@@ -290,7 +290,7 @@ pub(crate) fn prepare(
         || !files
             .iter()
             .any(|name| name.starts_with("resources/blockbench-skin/"))
-        || !files.contains("resources/seed-map/axolotl-cubiomes.dll")
+        || !files.contains("resources/seed-map/warden-cubiomes.dll")
     {
         return Err("Portable archive is missing required program files".into());
     }
@@ -338,7 +338,7 @@ fn read_json<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T> {
 
 fn ownership(root: &Path) -> Result<File> {
     OpenOptions::new().read(true).write(true).create(true).truncate(false).share_mode(0)
-        .open(root.join(".axolotl-install.lock"))
+        .open(root.join(".warden-install.lock"))
         .map_err(|error| format!("Another installation or portable update is in progress: {error}"))
 }
 
@@ -408,7 +408,7 @@ fn validate_journal(root: &Path, journal: &Journal) -> Result<PathBuf> {
         || !journal
             .items
             .iter()
-            .any(|item| item.path == "resources/seed-map/axolotl-cubiomes.dll")
+            .any(|item| item.path == "resources/seed-map/warden-cubiomes.dll")
         || !journal
             .items
             .iter()
@@ -502,7 +502,7 @@ pub(crate) fn recover(executable: &Path) -> Result<()> {
     let root = executable
         .parent()
         .ok_or("Portable executable has no directory")?;
-    if !root.join(".Axolotl").is_dir() && !root.join(MARKER).exists() {
+    if !root.join(".Warden").is_dir() && !root.join(MARKER).exists() {
         return Ok(());
     }
     let _ownership = ownership(root)?;
@@ -578,7 +578,7 @@ fn activate(root: &Path, stage: &Path, executable: &Path) -> Result<()> {
             checkpoint("resource");
         }
         let mut staged_main = tempfile::Builder::new()
-            .prefix(".axolotl-next-")
+            .prefix(".warden-next-")
             .suffix(".exe")
             .tempfile_in(root)
             .map_err(|error| error.to_string())?;
@@ -617,7 +617,7 @@ fn activate(root: &Path, stage: &Path, executable: &Path) -> Result<()> {
 #[inline]
 fn checkpoint(_name: &str) {
     #[cfg(test)]
-    if std::env::var("AXOLOTL_PORTABLE_TEST_STOP").as_deref() == Ok(_name) {
+    if std::env::var("WARDEN_PORTABLE_TEST_STOP").as_deref() == Ok(_name) {
         std::process::exit(91);
     }
 }
@@ -718,14 +718,14 @@ mod tests {
         let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
         let executable = pe(2);
         for (name, bytes) in [
-            ("Axolotl/Axolotl Launcher.exe", executable.as_slice()),
-            ("Axolotl/axolotl-updater.exe", executable.as_slice()),
+            ("Warden/Warden Launcher.exe", executable.as_slice()),
+            ("Warden/warden-updater.exe", executable.as_slice()),
             (
-                "Axolotl/resources/blockbench-skin/index.html",
+                "Warden/resources/blockbench-skin/index.html",
                 b"new resources".as_slice(),
             ),
             (
-                "Axolotl/resources/seed-map/axolotl-cubiomes.dll",
+                "Warden/resources/seed-map/warden-cubiomes.dll",
                 b"new native".as_slice(),
             ),
         ]
@@ -745,13 +745,13 @@ mod tests {
 
     fn installation() -> tempfile::TempDir {
         let root = tempfile::Builder::new()
-            .prefix("Axolotl portable 中文 ")
+            .prefix("Warden portable 中文 ")
             .tempdir()
             .unwrap();
         fs::write(root.path().join(MAIN), pe(1)).unwrap();
         fs::write(root.path().join(HELPER), pe(1)).unwrap();
-        fs::create_dir(root.path().join(".Axolotl")).unwrap();
-        fs::write(root.path().join(".Axolotl/app.db"), b"user database")
+        fs::create_dir(root.path().join(".Warden")).unwrap();
+        fs::write(root.path().join(".Warden/app.db"), b"user database")
             .unwrap();
         fs::write(root.path().join("user-file.txt"), b"unrelated").unwrap();
         fs::create_dir_all(root.path().join("resources/blockbench-skin"))
@@ -771,7 +771,7 @@ mod tests {
 
     fn assert_user_data(root: &Path) {
         assert_eq!(
-            fs::read(root.join(".Axolotl/app.db")).unwrap(),
+            fs::read(root.join(".Warden/app.db")).unwrap(),
             b"user database"
         );
         assert_eq!(fs::read(root.join("user-file.txt")).unwrap(), b"unrelated");
@@ -786,18 +786,18 @@ mod tests {
         let root = installation();
         let executable = root.path().join(MAIN);
         for name in [
-            "Axolotl/.Axolotl/app.db",
-            "Axolotl/licenses/other.txt",
-            "Axolotl/licenses/Hongshi-2.1-MIT.txt.exe",
-            "Axolotl/../outside",
-            "Axolotl/resources/seed-map/../file",
-            "Axolotl/resources/seed-map/CON.txt",
-            "Axolotl/resources/seed-map/file.",
-            "Axolotl/resources/seed-map/file:stream",
-            "Axolotl\\resources\\evil",
-            "/Axolotl/evil",
+            "Warden/.Warden/app.db",
+            "Warden/licenses/other.txt",
+            "Warden/licenses/Hongshi-2.1-MIT.txt.exe",
+            "Warden/../outside",
+            "Warden/resources/seed-map/../file",
+            "Warden/resources/seed-map/CON.txt",
+            "Warden/resources/seed-map/file.",
+            "Warden/resources/seed-map/file:stream",
+            "Warden\\resources\\evil",
+            "/Warden/evil",
             "Other/file",
-            "Axolotl/resources/seed-map/AXOLOTL-CUBIOMES.DLL",
+            "Warden/resources/seed-map/WARDEN-CUBIOMES.DLL",
         ] {
             assert!(
                 prepare(&archive(&[(name, b"malicious")]), executable.clone())
@@ -808,8 +808,8 @@ mod tests {
         assert!(
             prepare(
                 &archive(&[
-                    ("Axolotl/resources/seed-map/Extra/file", b"one"),
-                    ("Axolotl/resources/seed-map/extra/other", b"two"),
+                    ("Warden/resources/seed-map/Extra/file", b"one"),
+                    ("Warden/resources/seed-map/extra/other", b"two"),
                 ]),
                 executable.clone()
             )
@@ -824,8 +824,8 @@ mod tests {
         let root = installation();
         let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
         zip.add_symlink(
-            "Axolotl/resources/seed-map/link",
-            "../../../.Axolotl",
+            "Warden/resources/seed-map/link",
+            "../../../.Warden",
             SimpleFileOptions::default(),
         )
         .unwrap();
@@ -833,7 +833,7 @@ mod tests {
         assert!(prepare(&bytes, root.path().join(MAIN)).is_err());
         let mut zip = zip::ZipWriter::new(Cursor::new(Vec::new()));
         zip.start_file(
-            "Axolotl/Axolotl Launcher.exe",
+            "Warden/Warden Launcher.exe",
             SimpleFileOptions::default(),
         )
         .unwrap();
@@ -856,8 +856,8 @@ mod tests {
             let target = root.path().join(MAIN);
             let relative = format!("{directory}/Hongshi-2.1-MIT.txt");
             let bytes = archive(&[
-                (&format!("Axolotl/{directory}/"), b""),
-                (&format!("Axolotl/{relative}"), license),
+                (&format!("Warden/{directory}/"), b""),
+                (&format!("Warden/{relative}"), license),
             ]);
             let prepared = prepare(&bytes, target.clone()).unwrap();
             let _lock = ownership(root.path()).unwrap();
@@ -874,7 +874,7 @@ mod tests {
     fn activation_preserves_user_files_and_keeps_previous_program_bytes() {
         let root = installation();
         let target = root.path().join(MAIN);
-        let older_backup = root.path().join(".axolotl-previous-Old001.exe");
+        let older_backup = root.path().join(".warden-previous-Old001.exe");
         fs::write(&older_backup, pe(3)).unwrap();
         let prepared = prepare(&archive(&[]), target.clone()).unwrap();
         let _lock = ownership(root.path()).unwrap();
@@ -888,7 +888,7 @@ mod tests {
                 entry
                     .file_name()
                     .to_string_lossy()
-                    .starts_with(".axolotl-previous-")
+                    .starts_with(".warden-previous-")
             })
             .collect::<Vec<_>>();
         assert_eq!(backups.len(), 1);
@@ -948,11 +948,11 @@ mod tests {
 
     #[test]
     fn interrupted_activation_recovers_the_executable_resource_family() {
-        const DIRECTORY: &str = "AXOLOTL_PORTABLE_TEST_ROOT";
+        const DIRECTORY: &str = "WARDEN_PORTABLE_TEST_ROOT";
         if let Some(directory) = std::env::var_os(DIRECTORY) {
             let root = PathBuf::from(directory);
             let stage = PathBuf::from(
-                std::env::var_os("AXOLOTL_PORTABLE_TEST_STAGE").unwrap(),
+                std::env::var_os("WARDEN_PORTABLE_TEST_STAGE").unwrap(),
             );
             let _lock = ownership(&root).unwrap();
             activate(&root, &stage, &root.join(MAIN)).unwrap();
@@ -967,13 +967,13 @@ mod tests {
         ] {
             let root = installation();
             let target = root.path().join(MAIN);
-            let older_backup = root.path().join(".axolotl-previous-Old001.exe");
+            let older_backup = root.path().join(".warden-previous-Old001.exe");
             fs::write(&older_backup, pe(3)).unwrap();
             let prepared = prepare(&archive(&[]), target.clone()).unwrap();
             let status = Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "portable_update::tests::interrupted_activation_recovers_the_executable_resource_family", "--nocapture"])
-                .env(DIRECTORY, root.path()).env("AXOLOTL_PORTABLE_TEST_STAGE", prepared.stage.path())
-                .env("AXOLOTL_PORTABLE_TEST_STOP", point).stdout(Stdio::null()).status().unwrap();
+                .env(DIRECTORY, root.path()).env("WARDEN_PORTABLE_TEST_STAGE", prepared.stage.path())
+                .env("WARDEN_PORTABLE_TEST_STOP", point).stdout(Stdio::null()).status().unwrap();
             assert_eq!(status.code(), Some(91), "cut point {point}");
             recover(&target).unwrap();
             recover(&target).unwrap();
@@ -997,7 +997,7 @@ mod tests {
             );
             assert_eq!(
                 root.path()
-                    .join("resources/seed-map/axolotl-cubiomes.dll")
+                    .join("resources/seed-map/warden-cubiomes.dll")
                     .exists(),
                 committed
             );
@@ -1029,8 +1029,8 @@ mod tests {
 
     #[test]
     fn worker_waits_for_actual_parent_and_quit_does_not_relaunch() {
-        const ROLE: &str = "AXOLOTL_PORTABLE_WORKER_TEST_ROLE";
-        const ROOT: &str = "AXOLOTL_PORTABLE_WORKER_TEST_ROOT";
+        const ROLE: &str = "WARDEN_PORTABLE_WORKER_TEST_ROLE";
+        const ROOT: &str = "WARDEN_PORTABLE_WORKER_TEST_ROOT";
         if let Some(role) = std::env::var_os(ROLE) {
             let root = PathBuf::from(std::env::var_os(ROOT).unwrap());
             if role == "parent" {
@@ -1038,12 +1038,12 @@ mod tests {
                 wait_for(&root.join("parent-release"));
             } else {
                 let parent: u32 =
-                    std::env::var("AXOLOTL_PORTABLE_WORKER_TEST_PARENT")
+                    std::env::var("WARDEN_PORTABLE_WORKER_TEST_PARENT")
                         .unwrap()
                         .parse()
                         .unwrap();
                 let stage = PathBuf::from(
-                    std::env::var_os("AXOLOTL_PORTABLE_WORKER_TEST_STAGE")
+                    std::env::var_os("WARDEN_PORTABLE_WORKER_TEST_STAGE")
                         .unwrap(),
                 );
                 worker(&stage, &root.join(MAIN), parent, false).unwrap();
@@ -1056,8 +1056,8 @@ mod tests {
         let spawn = |role: &str, parent: u32| {
             OwnedChild(Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "portable_update::tests::worker_waits_for_actual_parent_and_quit_does_not_relaunch", "--nocapture"])
-                .env(ROLE, role).env(ROOT, root.path()).env("AXOLOTL_PORTABLE_WORKER_TEST_PARENT", parent.to_string())
-                .env("AXOLOTL_PORTABLE_WORKER_TEST_STAGE", prepared.stage.path())
+                .env(ROLE, role).env(ROOT, root.path()).env("WARDEN_PORTABLE_WORKER_TEST_PARENT", parent.to_string())
+                .env("WARDEN_PORTABLE_WORKER_TEST_STAGE", prepared.stage.path())
                 .stdout(Stdio::null()).spawn().unwrap())
         };
         let mut parent = spawn("parent", 0);

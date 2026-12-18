@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::{Domain, ensure_supported, key, supported};
@@ -12,11 +12,11 @@ pub(crate) fn domain(persistence: &Persistence) -> Domain {
     Domain::new(
         persistence,
         "resource_favorites",
-        "axolotl-resource-favorites",
+        "warden-resource-favorites",
     )
 }
 pub(crate) fn pins(persistence: &Persistence) -> Domain {
-    Domain::new(persistence, "instance_pins", "axolotl-instance-pins")
+    Domain::new(persistence, "instance_pins", "warden-instance-pins")
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub(crate) struct Favorite {

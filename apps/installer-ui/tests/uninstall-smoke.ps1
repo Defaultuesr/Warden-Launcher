@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 param([string]$TestRoot = (Join-Path $PSScriptRoot '../../../target/uninstall-verification'))
@@ -7,10 +7,10 @@ $ErrorActionPreference = 'Stop'
 $testRoot = [System.IO.Path]::GetFullPath($TestRoot)
 $install = Join-Path $testRoot '安装目录 with spaces'
 $status = Join-Path $testRoot 'uninstall.status'
-$bundle = 'red.ghs.axolotl.uninstall-fixture'
+$bundle = 'red.ghs.warden.uninstall-fixture'
 $roaming = Join-Path $env:APPDATA $bundle
 $local = Join-Path $env:LOCALAPPDATA $bundle
-$reg = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Axolotl Uninstall Fixture'
+$reg = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Warden Uninstall Fixture'
 function Run-Core([string]$file, [string]$arguments) {
   $info = [System.Diagnostics.ProcessStartInfo]::new($file, $arguments)
   $info.UseShellExecute = $false
@@ -21,9 +21,9 @@ function Run-Core([string]$file, [string]$arguments) {
 function Install-Fixture {
   $code = Run-Core (Join-Path $testRoot 'setup.exe') ('/S /NO_RUN_AFTER_INSTALL /INSTALL_DIR="' + $install + '"')
   if ($code -ne 0) { throw "Install failed: $code" }
-  if (!(Test-Path (Join-Path $install 'AxolotlUninstallFixture.exe'))) { throw 'Missing main binary' }
+  if (!(Test-Path (Join-Path $install 'WardenUninstallFixture.exe'))) { throw 'Missing main binary' }
   if (!(Test-Path $reg)) { throw 'Missing uninstall registration' }
-  $script:shortcutPaths = @((Join-Path $env:APPDATA 'Microsoft/Windows/Start Menu/Programs/Axolotl Uninstall Fixture.lnk'), (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Axolotl Uninstall Fixture.lnk'))
+  $script:shortcutPaths = @((Join-Path $env:APPDATA 'Microsoft/Windows/Start Menu/Programs/Warden Uninstall Fixture.lnk'), (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Warden Uninstall Fixture.lnk'))
   if (!($script:shortcutPaths | Where-Object { Test-Path $_ })) { throw 'Fixture did not create any shortcuts' }
   Copy-Item (Join-Path $install 'uninstall.exe') (Join-Path $testRoot 'core.exe') -Force
 }
@@ -33,7 +33,7 @@ function Uninstall-Fixture([string]$options = '') {
 Install-Fixture
 $classes = 'HKCU:\Software\Classes'
 $packIcon = Join-Path $classes 'axlfixturepack\DefaultIcon'
-$schematicIcon = Join-Path $classes 'AxolotlFixtureSchematic\DefaultIcon'
+$schematicIcon = Join-Path $classes 'WardenFixtureSchematic\DefaultIcon'
 $packIconPath = Join-Path $install 'resources\file-icons\mrpack.ico'
 $schematicIconPath = Join-Path $install 'resources\file-icons\schem.ico'
 $packExtension = Join-Path $classes '.axlfixturepack'
@@ -42,31 +42,31 @@ if (!(Test-Path -LiteralPath $packIconPath) -or !(Test-Path -LiteralPath $schema
 if ((Get-Item -LiteralPath $packIcon).GetValue('') -ne "$packIconPath,0") { throw 'Incorrect modpack icon' }
 if ((Get-Item -LiteralPath $schematicIcon).GetValue('') -ne "$schematicIconPath,0") { throw 'Incorrect schematic icon' }
 foreach ($extension in $schematicExtensions) {
-  if ((Get-Item -LiteralPath (Join-Path $classes ".$extension")).GetValue('') -ne 'AxolotlFixtureSchematic') {
+  if ((Get-Item -LiteralPath (Join-Path $classes ".$extension")).GetValue('') -ne 'WardenFixtureSchematic') {
     throw "Incorrect schematic association for .$extension"
   }
 }
 
-$legacyIcon = (Join-Path $install 'AxolotlUninstallFixture.exe') + ',0'
+$legacyIcon = (Join-Path $install 'WardenUninstallFixture.exe') + ',0'
 Set-Item -LiteralPath $packIcon -Value $legacyIcon
 Set-Item -LiteralPath $schematicIcon -Value $legacyIcon
 Remove-ItemProperty -LiteralPath $reg -Name SchematicFileAssociation
 $competingExtension = Join-Path $classes '.axlfixtureschem'
-Set-Item -LiteralPath $competingExtension -Value 'AxolotlFixtureOtherHandler'
+Set-Item -LiteralPath $competingExtension -Value 'WardenFixtureOtherHandler'
 $code = Run-Core (Join-Path $testRoot 'setup.exe') ('/S /UPDATE /ELEVATED /NO_RUN_AFTER_INSTALL /INSTALL_DIR="' + $install + '"')
 if ($code -ne 0) { throw "Upgrade failed: $code" }
 if ((Get-Item -LiteralPath $packIcon).GetValue('') -ne "$packIconPath,0") { throw 'Upgrade did not refresh the modpack icon' }
 if ((Get-Item -LiteralPath $schematicIcon).GetValue('') -ne "$schematicIconPath,0") { throw 'Upgrade did not refresh the schematic icon' }
 if ((Get-Item -LiteralPath $packExtension).GetValue('') -ne 'axlfixturepack') { throw 'Upgrade changed the modpack ProgID' }
-if ((Get-Item -LiteralPath $competingExtension).GetValue('') -ne 'AxolotlFixtureOtherHandler') { throw 'Upgrade replaced the selected schematic handler' }
+if ((Get-Item -LiteralPath $competingExtension).GetValue('') -ne 'WardenFixtureOtherHandler') { throw 'Upgrade replaced the selected schematic handler' }
 foreach ($extension in $schematicExtensions) {
   $openWith = Join-Path $classes ".$extension\OpenWithProgids"
-  if ((Get-Item -LiteralPath $openWith).GetValueNames() -notcontains 'AxolotlFixtureSchematic') {
+  if ((Get-Item -LiteralPath $openWith).GetValueNames() -notcontains 'WardenFixtureSchematic') {
     throw "Upgrade did not add the Open With entry for .$extension"
   }
 }
-Set-Item -LiteralPath $competingExtension -Value 'AxolotlFixtureSchematic'
-Remove-ItemProperty -LiteralPath $competingExtension -Name AxolotlFixtureSchematic_backup
+Set-Item -LiteralPath $competingExtension -Value 'WardenFixtureSchematic'
+Remove-ItemProperty -LiteralPath $competingExtension -Name WardenFixtureSchematic_backup
 Write-Output 'PASS: clean install and silent upgrade use both document icons and preserve the selected handler'
 
 New-Item -ItemType Directory -Path $roaming,$local -Force | Out-Null
@@ -75,7 +75,7 @@ Set-Content (Join-Path $local 'keep.txt') 'cache'
 Set-Content (Join-Path $install 'unrelated.txt') 'user-owned file'
 $code = Uninstall-Fixture
 if ($code -ne 0 -or (Get-Content $status -Raw) -ne '100') { throw "Uninstall failed: $code, $(Get-Content $status)" }
-if (Test-Path (Join-Path $install 'AxolotlUninstallFixture.exe')) { throw 'Main binary remains' }
+if (Test-Path (Join-Path $install 'WardenUninstallFixture.exe')) { throw 'Main binary remains' }
 if (Test-Path (Join-Path $install 'resources\resource.txt')) { throw 'Resource remains' }
 if ((Test-Path -LiteralPath $packIconPath) -or (Test-Path -LiteralPath $schematicIconPath)) { throw 'Document icon files remain' }
 if ((Test-Path -LiteralPath $packIcon) -or (Test-Path -LiteralPath $schematicIcon)) { throw 'Document icon registrations remain' }
@@ -114,7 +114,7 @@ try {
   $code = Uninstall-Fixture '/DELETE_APP_DATA'
   $failure = Get-Content $status -Raw
   if ($code -ne 3 -or !$failure.Contains($lockedData) -or !$failure.Contains('32')) { throw "Missing locked data diagnostic: $code $failure" }
-  if (!(Test-Path $reg) -or !(Test-Path (Join-Path $install 'AxolotlUninstallFixture.exe'))) { throw 'Data failure removed the launcher' }
+  if (!(Test-Path $reg) -or !(Test-Path (Join-Path $install 'WardenUninstallFixture.exe'))) { throw 'Data failure removed the launcher' }
   $code = Uninstall-Fixture
   if ($code -ne 0 -or !(Test-Path $lockedData)) { throw 'Retry did not keep the locked file' }
 } finally { $lock.Dispose() }
@@ -123,7 +123,7 @@ Write-Output 'PASS: locked data reports its name and permits retry without optio
 # Access denied must behave like any other failed deletion, even when directory creation succeeds.
 Install-Fixture
 $principal = [System.Security.Principal.WindowsIdentity]::GetCurrent().User.Value
-$mainPath = Join-Path $install 'AxolotlUninstallFixture.exe'
+$mainPath = Join-Path $install 'WardenUninstallFixture.exe'
 & icacls $mainPath /deny ('*' + $principal + ':(D)') | Out-Null
 if ($LASTEXITCODE -ne 0) { throw 'Failed to set file permissions for test' }
 & icacls $install /deny ('*' + $principal + ':(DC)') | Out-Null

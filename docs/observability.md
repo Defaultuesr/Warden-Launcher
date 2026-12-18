@@ -1,9 +1,9 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Observability and OTLP
 
-Axolotl exports traces, metrics, and structured events through the OpenTelemetry
+Warden exports traces, metrics, and structured events through the OpenTelemetry
 Protocol (OTLP). Export is **off by default** and is currently a developer /
 diagnostics facility, not a user-facing privacy setting. It shares no endpoint
 or consent with the existing anonymous heartbeat in
@@ -14,7 +14,7 @@ or consent with the existing anonymous heartbeat in
 Set the master switch and an OTLP/HTTP endpoint before starting the app:
 
 ```sh
-AXOLOTL_OBSERVABILITY=1
+WARDEN_OBSERVABILITY=1
 OTEL_EXPORTER_OTLP_ENDPOINT=http://127.0.0.1:4318
 ```
 
@@ -34,8 +34,8 @@ Logs are a separate opt-in because tracing messages can contain paths and user
 content:
 
 ```sh
-AXOLOTL_OBSERVABILITY_LOGS=1      # structured events use the OTLP logs signal
-AXOLOTL_OBSERVABILITY_RAW_LOGS=1  # also bridge WARN/ERROR tracing events
+WARDEN_OBSERVABILITY_LOGS=1      # structured events use the OTLP logs signal
+WARDEN_OBSERVABILITY_RAW_LOGS=1  # also bridge WARN/ERROR tracing events
 ```
 
 When the logs signal is off, structured events travel as short trace spans, so
@@ -50,7 +50,7 @@ on port 4318. The launcher does not ship a collector or a bundled endpoint.
 - Every Tauri IPC command has an `INFO` span carrying no arguments
   (`#[tracing::instrument(skip_all, level = "info")]`). A parity test
   (`apps/app/tests/command_observability_parity.rs`) keeps new commands covered.
-- `axolotl.ipc.duration` is recorded for command spans; `axolotl.errors` counts
+- `warden.ipc.duration` is recorded for command spans; `warden.errors` counts
   failures by stable `domain` and `error.kind`.
 - Startup, updates, installs and downloads, instance launch, network requests,
   authentication, database operations, theme packs, and MCP tools are covered
@@ -81,7 +81,7 @@ OTLP export is one consumer of the contract; local diagnostics are another. When
 the developer setting **Observability MCP** is enabled, the launcher installs an
 in-process capture sink and starts a second MCP server on `127.0.0.1:5220/mcp`,
 next to the launcher tools MCP on 5219. It needs no collector and no
-`AXOLOTL_OBSERVABILITY` switch.
+`WARDEN_OBSERVABILITY` switch.
 
 - `packages/app-lib/src/observability/capture.rs` keeps the last 512 structured
   events (configurable down, hard ceiling 4096), a counter sum and a histogram

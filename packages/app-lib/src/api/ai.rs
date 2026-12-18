@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! AI provider catalog, credentials, and text-generation adapters.
@@ -300,7 +300,7 @@ const PROVIDERS: &[AiProviderDefinition] = &[
         true,
         ["account_id"]
     ),
-    // Sponsored listing; scripts/axolotl/sync-lobehub-models.mjs syncs its
+    // Sponsored listing; scripts/warden/sync-lobehub-models.mjs syncs its
     // models from CodeFlow's public pricing API instead of LobeHub. See
     // SPONSORED_PROVIDERS.
     provider!(
@@ -834,7 +834,7 @@ const PROVIDERS: &[AiProviderDefinition] = &[
 ];
 
 /// Sponsored provider ids. These listings are part of paid partnerships and
-/// must survive LobeHub model syncing; scripts/axolotl/sync-lobehub-models.mjs
+/// must survive LobeHub model syncing; scripts/warden/sync-lobehub-models.mjs
 /// refuses to rewrite ai.rs when any of them is missing.
 const SPONSORED_PROVIDERS: &[&str] = &["codeflow", "fastai"];
 
@@ -1388,7 +1388,7 @@ fn credential_entry(
 ) -> crate::Result<Entry> {
     provider_definition(provider_id)?;
     // Same name the data directory uses, so a build with its own directory
-    // (AXOLOTL_DATA_DIR_SUFFIX) also keeps its own credentials. A release
+    // (WARDEN_DATA_DIR_SUFFIX) also keeps its own credentials. A release
     // resolves to the plain identifier and is unaffected.
     Entry::new(
         &crate::brand::app_data_dir_identifier(crate::brand::BUNDLE_IDENTIFIER),
@@ -3090,7 +3090,7 @@ pub async fn test_provider(
         provider_id,
         model_id,
         system_prompt: "Reply with a short plain-text greeting.".to_string(),
-        user_prompt: "Hello from Axolotl Launcher".to_string(),
+        user_prompt: "Hello from Warden Launcher".to_string(),
         mode: AiTextMode::Default,
         response_format: AiTextResponseFormat::Text,
     })

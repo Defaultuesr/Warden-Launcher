@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { readFileSync } from 'node:fs'
@@ -194,7 +194,7 @@ it('developer-only settings stay out of the normal search categories', () => {
     ).toBe(true)
 })
 
-it('settings navigation groups preserve the intended Axolotl information architecture', () => {
+it('settings navigation groups preserve the intended Warden information architecture', () => {
     const categoriesForGroup = (
         group: 'launcher' | 'game' | 'data-privacy' | 'support' | 'developer',
         developerMode = false,

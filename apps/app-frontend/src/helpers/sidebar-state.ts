@@ -1,7 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
-const SIDEBAR_EXPANDED_STORAGE_KEY = 'axolotl-right-sidebar-expanded'
+const SIDEBAR_EXPANDED_STORAGE_KEY = 'warden-right-sidebar-expanded'
 
 export function getSidebarExpanded(): boolean {
     const value = localStorage.getItem(SIDEBAR_EXPANDED_STORAGE_KEY)

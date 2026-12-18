@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Prepare desktop release caches
@@ -14,7 +14,7 @@ on:
       - '**/.cargo/config.toml'
       - .github/actions/setup-desktop-rust/**
       - .github/actions/setup-mold/**
-      - .github/workflows/axolotl-release.yml
+      - .github/workflows/warden-release.yml
       - .github/workflows/prepare-rust-cache.yml
 
 permissions:
@@ -80,5 +80,5 @@ jobs:
           if [ -n "$BUILD_TARGET" ]; then args+=(--target "$BUILD_TARGET"); fi
           cargo chef cook "${args[@]}" --package theseus_gui --features updater,tauri/custom-protocol
           if [ "$RUNNER_OS" = Windows ]; then
-            cargo chef cook "${args[@]}" --package axolotl-installer-ui
+            cargo chef cook "${args[@]}" --package warden-installer-ui
           fi

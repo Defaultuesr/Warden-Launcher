@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 export type ServerTypeId = 'vanilla' | 'fabric' | 'paper' | 'forge' | 'neoforge' | 'quilt'
@@ -65,7 +65,7 @@ export interface ResolveServerJarInput {
 
 export type ServerStatus = 'created' | 'eula_pending' | 'ready' | 'starting' | 'running' | 'crashed'
 
-/** Persisted server manifest, stored as `axolotl-server.json` in the server directory. */
+/** Persisted server manifest, stored as `warden-server.json` in the server directory. */
 export interface ManagedServerManifest {
     id: string
     name: string

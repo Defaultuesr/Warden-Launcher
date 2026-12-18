@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { flushPromises, mount } from '@vue/test-utils'
@@ -79,7 +79,7 @@ vi.mock('@modrinth/ui', async () => {
     }
 })
 
-beforeEach(() => localStorage.removeItem('axolotl.lab.recipe-generator.v1'))
+beforeEach(() => localStorage.removeItem('warden.lab.recipe-generator.v1'))
 
 it('row clone and delete operate on that row while another recipe is selected', async () => {
     const wrapper = mount(LabRecipeGenerator, {

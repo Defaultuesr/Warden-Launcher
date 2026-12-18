@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Unified content-type classifier for dropped / imported files.
@@ -351,16 +351,16 @@ impl ZipEntrySet {
         })
     }
 
-    /// Whether `axolotl_config.json` exists under `base`.
-    fn has_axolotl_config(&self, base: &str) -> bool {
-        self.has_file(base, "axolotl_config.json")
+    /// Whether `warden_config.json` exists under `base`.
+    fn has_warden_config(&self, base: &str) -> bool {
+        self.has_file(base, "warden_config.json")
     }
 
-    /// Whether a direct child folder under `base` has `axolotl_config.json`
-    /// (a container of Axolotl instances).
-    fn has_direct_axolotl_config(&self, base: &str) -> bool {
+    /// Whether a direct child folder under `base` has `warden_config.json`
+    /// (a container of Warden instances).
+    fn has_direct_warden_config(&self, base: &str) -> bool {
         self.child_folders(base).iter().any(|child| {
-            self.has_file(&format!("{base}{child}/"), "axolotl_config.json")
+            self.has_file(&format!("{base}{child}/"), "warden_config.json")
         })
     }
 
@@ -727,10 +727,10 @@ fn classify_zip_entries<R: std::io::Read + std::io::Seek>(
     // 2. Compressed instances / `.minecraft`. Checked before the content
     //    markers because instances embed resource packs, shader packs and
     //    worlds.
-    let launcher_type = if entries.has_axolotl_config(base)
-        || entries.has_direct_axolotl_config(base)
+    let launcher_type = if entries.has_warden_config(base)
+        || entries.has_direct_warden_config(base)
     {
-        Some(ImportLauncherType::Axolotl)
+        Some(ImportLauncherType::Warden)
     } else if entries.has_file(base, "multimc.cfg") {
         Some(ImportLauncherType::MultiMC)
     } else if entries.has_file(base, "prismlauncher.cfg") {
@@ -1659,9 +1659,9 @@ fn classify_folder_content_inner(
     }
 
     // Check launcher signatures in priority order.
-    if is_axolotl_folder(path) {
+    if is_warden_folder(path) {
         return DroppedItemType::Launcher {
-            launcher_type: ImportLauncherType::Axolotl,
+            launcher_type: ImportLauncherType::Warden,
             base_path: path.to_path_buf(),
             inner_base: None,
         };
@@ -2386,24 +2386,24 @@ fn has_direct_version_json(path: &Path) -> bool {
     })
 }
 
-/// Whether `path` is an Axolotl instance root or a container whose direct
-/// child folders are Axolotl instances.
-fn is_axolotl_folder(path: &Path) -> bool {
-    path.join("axolotl_config.json").is_file()
-        || has_direct_axolotl_config(path)
-        || has_direct_axolotl_config(
+/// Whether `path` is an Warden instance root or a container whose direct
+/// child folders are Warden instances.
+fn is_warden_folder(path: &Path) -> bool {
+    path.join("warden_config.json").is_file()
+        || has_direct_warden_config(path)
+        || has_direct_warden_config(
             &path.join(crate::state::INSTANCES_FOLDER_NAME),
         )
 }
 
-/// Whether a direct child folder of `path` has `axolotl_config.json`.
-fn has_direct_axolotl_config(path: &Path) -> bool {
+/// Whether a direct child folder of `path` has `warden_config.json`.
+fn has_direct_warden_config(path: &Path) -> bool {
     let Ok(entries) = std::fs::read_dir(path) else {
         return false;
     };
     entries.flatten().any(|entry| {
         let child = entry.path();
-        child.is_dir() && child.join("axolotl_config.json").is_file()
+        child.is_dir() && child.join("warden_config.json").is_file()
     })
 }
 

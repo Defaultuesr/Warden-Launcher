@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import type { ClassificationResult } from '@modrinth/ui'
@@ -73,7 +73,7 @@ vi.mock('@/helpers/instance-icons', () => ({ getDisplayInstanceIcon: vi.fn() }))
 
 beforeEach(() => {
     vi.resetAllMocks()
-    localStorage.removeItem('axolotl-minecraft-directories')
+    localStorage.removeItem('warden-minecraft-directories')
 })
 
 function setup() {
@@ -533,7 +533,7 @@ it('adds the root only after accepting the prompt and preserves configured root 
         base_path: path,
     }
     const existing = { path: 'D:\\Existing\\.minecraft', mode: 'shared' }
-    localStorage.setItem('axolotl-minecraft-directories', JSON.stringify([existing]))
+    localStorage.setItem('warden-minecraft-directories', JSON.stringify([existing]))
     vi.mocked(syncConfiguredDirectLinks).mockResolvedValue({
         imported: 1,
         updated: 0,
@@ -545,7 +545,7 @@ it('adds the root only after accepting the prompt and preserves configured root 
     await flow.handleDropConfirm('dot_minecraft')
 
     expect(syncConfiguredDirectLinks).toHaveBeenCalledWith([existing, { path, mode: 'automatic' }])
-    expect(JSON.parse(localStorage.getItem('axolotl-minecraft-directories')!)).toEqual([
+    expect(JSON.parse(localStorage.getItem('warden-minecraft-directories')!)).toEqual([
         existing,
         { path, mode: 'automatic' },
     ])
@@ -562,7 +562,7 @@ it('reports failed folder additions without saving the directory or reporting su
 
     await flow.handleDropConfirm('dot_minecraft')
 
-    expect(localStorage.getItem('axolotl-minecraft-directories')).toBeNull()
+    expect(localStorage.getItem('warden-minecraft-directories')).toBeNull()
     expect(addNotification).toHaveBeenCalledWith(
         expect.objectContaining({ type: 'error', text: 'Cannot read game directory' }),
     )

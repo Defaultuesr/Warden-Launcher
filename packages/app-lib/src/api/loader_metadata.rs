@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::State;
@@ -66,8 +66,8 @@ static NEOFORGE_LEGACY_METADATA: LazyLock<MetadataCache<MavenMetadata>> =
     LazyLock::new(MetadataCache::default);
 static LOADER_MANIFESTS: LazyLock<LoaderManifestCache> =
     LazyLock::new(LoaderManifestCache::default);
-const INSTALLER_URL_KEY: &str = "AXOLOTL_INSTALLER_URL";
-const INSTALLER_ENTRY_KEY_PREFIX: &str = "AXOLOTL_INSTALLER_ENTRY_";
+const INSTALLER_URL_KEY: &str = "WARDEN_INSTALLER_URL";
+const INSTALLER_ENTRY_KEY_PREFIX: &str = "WARDEN_INSTALLER_ENTRY_";
 
 #[derive(Deserialize)]
 struct MetaGameVersion {
@@ -2178,7 +2178,7 @@ fn parse_installer(
             .and_then(|extension| extension.to_str())
             .unwrap_or("bin");
         let coordinate = format!(
-            "com.axolotl.loader-installer:embedded:{}:{}-{}@{}",
+            "com.warden.loader-installer:embedded:{}:{}-{}@{}",
             sanitize_coordinate_part(&partial.id),
             sanitize_coordinate_part(&key),
             side,
@@ -3377,7 +3377,7 @@ mod tests {
             library.name == "example:generated:1.0" && !library.downloadable
         }));
         let data = parsed.profile.data.unwrap();
-        assert!(data["BINPATCH"].client.starts_with("[com.axolotl."));
+        assert!(data["BINPATCH"].client.starts_with("[com.warden."));
         assert_eq!(
             data[INSTALLER_URL_KEY].client,
             "https://example.com/installer.jar"

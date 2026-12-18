@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! SQL is only the read-only old sync importer and coordinator decision record.
@@ -41,7 +41,7 @@ async fn initialize_inner(
     let shared = sync_state::root(&persistence).await?;
     let target = persistence.document(
         layout::SYNC_AUTHORITY,
-        "axolotl-sync-authority",
+        "warden-sync-authority",
         1,
     )?;
     let source_root = root.to_owned();
@@ -440,7 +440,7 @@ pub(crate) async fn authority(
     persistence: &Persistence,
 ) -> crate::Result<std::path::PathBuf> {
     let read = persistence
-        .document(layout::SYNC_AUTHORITY, "axolotl-sync-authority", 1)?
+        .document(layout::SYNC_AUTHORITY, "warden-sync-authority", 1)?
         .read()
         .await?;
     if !matches!(
@@ -534,7 +534,7 @@ pub(crate) async fn cleanup_history(
     let _lock = sync_state::gc::lock(&root).await?;
     let authority = read_envelope(
         &persistence.root().join(layout::SYNC_AUTHORITY),
-        "axolotl-sync-authority",
+        "warden-sync-authority",
     )
     .await?
     .ok_or_else(|| {

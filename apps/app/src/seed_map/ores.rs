@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Versioned ore candidates computed exclusively by xpple/cubiomes.
@@ -173,7 +173,7 @@ pub(super) fn scan_ores_with_budget_cancellable(
             }
             let count = unsafe {
                 if let Some((id, check)) = cancellation {
-                    super::axolotl_seed_map_scan_ores_cancellable(
+                    super::warden_seed_map_scan_ores_cancellable(
                         seed,
                         mc,
                         request.edition.generator_flags(),
@@ -187,7 +187,7 @@ pub(super) fn scan_ores_with_budget_cancellable(
                         check,
                     )
                 } else {
-                    super::axolotl_seed_map_scan_ores(
+                    super::warden_seed_map_scan_ores(
                         seed,
                         mc,
                         request.edition.generator_flags(),

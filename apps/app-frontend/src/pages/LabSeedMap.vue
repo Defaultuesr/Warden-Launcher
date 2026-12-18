@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -2591,7 +2591,7 @@ async function copyTeleport() {
 async function copyShareLink() {
     try {
         const query = new URLSearchParams(createShareQuery(workspace))
-        await navigator.clipboard.writeText(`axolotl://lab/seed-map?${query.toString()}`)
+        await navigator.clipboard.writeText(`warden://lab/seed-map?${query.toString()}`)
         addNotification({ type: 'success', title: formatMessage(messages.shareCopied) })
     } catch (error) {
         handleError(error)

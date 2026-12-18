@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Theseus error type
@@ -309,7 +309,7 @@ impl Error {
         ) = self.raw.as_ref()
         {
             return format!(
-                "The app database was created by a newer Axolotl build (migration {version} is missing from this build), so this build cannot open it. Install the newer build again, or downgrade the database before starting this build."
+                "The app database was created by a newer Warden build (migration {version} is missing from this build), so this build cannot open it. Install the newer build again, or downgrade the database before starting this build."
             );
         }
         self.to_string()
@@ -366,7 +366,7 @@ mod tests {
         let message = error.user_facing_message();
 
         assert!(
-            message.contains("was created by a newer Axolotl build"),
+            message.contains("was created by a newer Warden build"),
             "the frontend matches on this wording, got: {message}"
         );
         assert!(

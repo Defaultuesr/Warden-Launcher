@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { describe, expect, it } from 'vitest'
@@ -82,8 +82,8 @@ describe('skin editor preferences', () => {
     })
 
     it('always suggests a local PNG filename for export', () => {
-        expect(normalizeExportFilename('Axolotl')).toBe('Axolotl.png')
-        expect(normalizeExportFilename('Axolotl.PNG')).toBe('Axolotl.PNG')
+        expect(normalizeExportFilename('Warden')).toBe('Warden.png')
+        expect(normalizeExportFilename('Warden.PNG')).toBe('Warden.PNG')
         expect(normalizeExportFilename('   ')).toBe('skin.png')
     })
 })
@@ -92,16 +92,16 @@ describe('skin editor messages', () => {
     it('accepts recovery metadata and rejects malformed timestamps', () => {
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-theme-ready',
-                recovery: { updatedAt: 42, name: 'Axolotl.png' },
+                type: 'warden-skin-theme-ready',
+                recovery: { updatedAt: 42, name: 'Warden.png' },
             }),
         ).toEqual({
-            type: 'axolotl-skin-theme-ready',
-            recovery: { updatedAt: 42, name: 'Axolotl.png' },
+            type: 'warden-skin-theme-ready',
+            recovery: { updatedAt: 42, name: 'Warden.png' },
         })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-theme-ready',
+                type: 'warden-skin-theme-ready',
                 recovery: { updatedAt: '42' },
             }),
         ).toBeNull()
@@ -110,36 +110,36 @@ describe('skin editor messages', () => {
     it('validates export requests and editor state', () => {
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-export-request',
+                type: 'warden-skin-export-request',
                 requestId: 'request',
                 name: 'skin.png',
                 dataUrl: 'data:image/png;base64,iVBORw0KGgo=',
                 reason: 'manual',
             }),
-        ).toMatchObject({ type: 'axolotl-skin-export-request', requestId: 'request' })
+        ).toMatchObject({ type: 'warden-skin-export-request', requestId: 'request' })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-state',
+                type: 'warden-skin-state',
                 dirty: true,
                 autoSave: 'saved',
                 lastSavedAt: 42,
             }),
         ).toEqual({
-            type: 'axolotl-skin-state',
+            type: 'warden-skin-state',
             dirty: true,
             autoSave: 'saved',
             lastSavedAt: 42,
         })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-state',
+                type: 'warden-skin-state',
                 dirty: true,
                 autoSave: 'unknown',
             }),
         ).toBeNull()
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-export-request',
+                type: 'warden-skin-export-request',
                 requestId: 'request',
                 name: 'skin.png',
                 dataUrl: 'https://example.com/skin.png',
@@ -148,7 +148,7 @@ describe('skin editor messages', () => {
         ).toBeNull()
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-export-request',
+                type: 'warden-skin-export-request',
                 requestId: 'request',
                 name: 'skin.png',
                 dataUrl: 'data:image/png;base64,AA==',
@@ -160,20 +160,20 @@ describe('skin editor messages', () => {
     it('accepts settings changes and unsaved prompt results from the embedded editor', () => {
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-settings-change',
+                type: 'warden-skin-settings-change',
                 autoSaveEnabled: false,
                 autoSaveIntervalSeconds: 45,
                 warnBeforeLeave: true,
             }),
         ).toEqual({
-            type: 'axolotl-skin-settings-change',
+            type: 'warden-skin-settings-change',
             autoSaveEnabled: false,
             autoSaveIntervalSeconds: 45,
             warnBeforeLeave: true,
         })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-settings-change',
+                type: 'warden-skin-settings-change',
                 autoSaveEnabled: false,
                 autoSaveIntervalSeconds: '45',
                 warnBeforeLeave: true,
@@ -181,18 +181,18 @@ describe('skin editor messages', () => {
         ).toBeNull()
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-prompt-result',
+                type: 'warden-skin-prompt-result',
                 requestId: 'request',
                 choice: 'discard',
             }),
         ).toEqual({
-            type: 'axolotl-skin-prompt-result',
+            type: 'warden-skin-prompt-result',
             requestId: 'request',
             choice: 'discard',
         })
         expect(
             parseSkinEditorMessage({
-                type: 'axolotl-skin-prompt-result',
+                type: 'warden-skin-prompt-result',
                 requestId: 'request',
                 choice: 'maybe',
             }),

@@ -1,7 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
-//! Stable, transport-free telemetry contract for Axolotl extensions.
+//! Stable, transport-free telemetry contract for Warden extensions.
 //!
 //! The launcher installs one or more [`TelemetrySink`] implementations at
 //! runtime. When no sink is installed every operation is a cheap no-op, so

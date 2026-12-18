@@ -1,13 +1,13 @@
 ; SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-; SPDX-FileCopyrightText: 2026 Axolotl Team
+; SPDX-FileCopyrightText: 2026 Warden Team
 ; SPDX-License-Identifier: GPL-3.0-only
 
 ; https://nsis.sourceforge.io/ShellExecWait
 !ifndef AXL_INSTALLER_UI_PATH
-  !if /FileExists "$%AXOLOTL_INSTALLER_UI_PATH%"
-    !define AXL_INSTALLER_UI_PATH "$%AXOLOTL_INSTALLER_UI_PATH%"
+  !if /FileExists "$%WARDEN_INSTALLER_UI_PATH%"
+    !define AXL_INSTALLER_UI_PATH "$%WARDEN_INSTALLER_UI_PATH%"
   !else
-    !define AXL_INSTALLER_UI_PATH "${__FILEDIR__}\..\..\..\target\release\axolotl-installer-ui.exe"
+    !define AXL_INSTALLER_UI_PATH "${__FILEDIR__}\..\..\..\target\release\warden-installer-ui.exe"
   !endif
 !endif
 
@@ -75,7 +75,7 @@ Var /GLOBAL OldInstallDir
         UserInfo::GetAccountType
         Pop $0
         ${If} $0 != "Admin"
-            MessageBox MB_ICONINFORMATION|MB_OK "An old installation of the Axolotl Launcher was detected that requires administrator permission to update from. You will be prompted with an admin prompt shortly."
+            MessageBox MB_ICONINFORMATION|MB_OK "An old installation of the Warden Launcher was detected that requires administrator permission to update from. You will be prompted with an admin prompt shortly."
         ${EndIf}
 
         ReadRegStr $4 SHCTX "${MANUPRODUCTKEY}" ""
@@ -113,15 +113,15 @@ Var /GLOBAL OldInstallDir
         ; Run before removing the application. On failure the user can retry
         ; with cleanup unchecked and still has a working uninstaller.
         InitPluginsDir
-        File "/oname=$PLUGINSDIR\AxolotlUninstallData.exe" "${AXL_INSTALLER_UI_PATH}"
+        File "/oname=$PLUGINSDIR\WardenUninstallData.exe" "${AXL_INSTALLER_UI_PATH}"
         retry_data_cleanup:
-        Delete "$PLUGINSDIR\AxolotlUninstallData.error"
+        Delete "$PLUGINSDIR\WardenUninstallData.error"
         ClearErrors
-        ExecWait '"$PLUGINSDIR\AxolotlUninstallData.exe" --remove-app-data "${BUNDLEID}"' $0
+        ExecWait '"$PLUGINSDIR\WardenUninstallData.exe" --remove-app-data "${BUNDLEID}"' $0
         ${If} ${Errors}
         ${OrIf} $0 != 0
             StrCpy $UninstallFailure "Could not remove application data."
-            FileOpen $0 "$PLUGINSDIR\AxolotlUninstallData.error" r
+            FileOpen $0 "$PLUGINSDIR\WardenUninstallData.error" r
             ${IfNot} ${Errors}
                 FileReadUTF16LE $0 $1
                 FileClose $0

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! A document is published and verified before its durable handover marker.
@@ -11,7 +11,7 @@ use serde_json::{Map, Value, json};
 use std::future::Future;
 use std::path::Path;
 
-const PROTOCOL: &str = "axolotl-import";
+const PROTOCOL: &str = "warden-import";
 
 pub(crate) struct Import {
     marker: Document,

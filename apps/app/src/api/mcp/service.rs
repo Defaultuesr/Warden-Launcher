@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::config::{Preferences, config_path};
@@ -57,7 +57,7 @@ impl Controller {
         let revision_base = self.revision_base;
         let token = if self.preferences.require_auth {
             let credential = keyring::Entry::new(
-                "Axolotl Launcher MCP",
+                "Warden Launcher MCP",
                 &app.config().identifier,
             )
             .map_err(|error| error.to_string())?;

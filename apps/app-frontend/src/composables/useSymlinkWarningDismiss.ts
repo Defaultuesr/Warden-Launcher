@@ -1,10 +1,10 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import type { MaybeRef } from '@vueuse/core'
 import { computed, inject, provide, ref, unref, watch } from 'vue'
 
-const STORAGE_KEY = 'axolotl:symlink-warning-dismissed'
+const STORAGE_KEY = 'warden:symlink-warning-dismissed'
 const PROVIDE_KEY = Symbol('symlinkWarningDismiss')
 
 function loadDismissed(): Set<string> {

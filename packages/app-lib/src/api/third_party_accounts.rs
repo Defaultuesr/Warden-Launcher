@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Third-party grants stay in the native runtime; webviews receive only account summaries.
@@ -16,9 +16,9 @@ use uuid::Uuid;
 use crate::state::store::secrets;
 use crate::util::oauth_credentials::{self, Store};
 
-const REDIRECT_URI: &str = "axolotl://oauth/callback";
+const REDIRECT_URI: &str = "warden://oauth/callback";
 const HOST: &str = "https://www.mcimg.com";
-const CLIENT_ID: &str = "axolotl";
+const CLIENT_ID: &str = "warden";
 const FLOW_TTL: u64 = 300;
 const FLOW_CREDENTIAL: &str = "pending-authorization";
 static SESSION: LazyLock<Mutex<Session>> = LazyLock::new(Mutex::default);
@@ -423,13 +423,13 @@ pub fn is_callback(command: &str) -> bool {
 /// Includes malformed OAuth links so rejected callbacks never expose codes in logs.
 pub fn is_callback_candidate(command: &str) -> bool {
     Url::parse(command).is_ok_and(|url| {
-        url.scheme() == "axolotl" && url.host_str() == Some("oauth")
+        url.scheme() == "warden" && url.host_str() == Some("oauth")
     })
 }
 
 fn callback_url(command: &str) -> Option<Url> {
     let url = Url::parse(command).ok()?;
-    (url.scheme() == "axolotl"
+    (url.scheme() == "warden"
         && url.host_str() == Some("oauth")
         && url.path() == "/callback"
         && url.username().is_empty()

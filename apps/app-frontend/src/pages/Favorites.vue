@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -593,7 +593,7 @@ function projectTitleKey(project: FavoriteProject) {
 }
 
 function displayTitle(project: SavedFavoriteProject) {
-    if (project.provider === 'axolotl') return project.title
+    if (project.provider === 'warden') return project.title
     return localizedTitles.value.get(projectTitleKey(project)) ?? project.title
 }
 
@@ -898,7 +898,7 @@ function favoriteKeyOf(project: FavoriteProject) {
 
 function matchesGroup(project: SavedFavoriteProject, group: FavoriteGroupFilter) {
     if (group === GROUP_ALL) return true
-    if (project.provider === 'axolotl') return group === GROUP_NONE
+    if (project.provider === 'warden') return group === GROUP_NONE
     const groups = favoriteGroups.groupsFor(favoriteKeyOf(project))
     if (group === GROUP_NONE) return groups.length === 0
     return groups.includes(group)
@@ -913,7 +913,7 @@ function matchesFilter(
 ) {
     if (
         kind !== 'all' &&
-        (project.provider === 'axolotl' || project.favorite.content_type !== kind)
+        (project.provider === 'warden' || project.favorite.content_type !== kind)
     ) {
         return false
     }
@@ -1628,7 +1628,7 @@ onMounted(() => {
                     >
                         <ProjectCardSkeleton v-if="!row.project" :layout="displayMode" />
                         <SundialCard
-                            v-else-if="row.project.provider === 'axolotl'"
+                            v-else-if="row.project.provider === 'warden'"
                             :layout="displayMode"
                         />
                         <ProjectCard

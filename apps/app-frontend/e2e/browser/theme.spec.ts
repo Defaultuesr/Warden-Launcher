@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { browser, expect } from '@wdio/globals'
@@ -19,7 +19,7 @@ describe('desktop theme persistence', () => {
                 async () =>
                     (
                         await browser.execute(() =>
-                            JSON.parse(localStorage.getItem('axolotl-e2e-settings') ?? '{}'),
+                            JSON.parse(localStorage.getItem('warden-e2e-settings') ?? '{}'),
                         )
                     ).theme === mode,
                 { timeoutMsg: `Settings never saved the ${mode} theme` },

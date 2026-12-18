@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::super::business_error;
@@ -44,7 +44,7 @@ async fn metadata_targets(
         path.push(part);
         no_link(&path).await?;
     }
-    for suffix in ["_old", ".axolotl-tmp"] {
+    for suffix in ["_old", ".warden-tmp"] {
         let mut candidate = path.as_os_str().to_owned();
         candidate.push(suffix);
         no_link(Path::new(&candidate)).await?;

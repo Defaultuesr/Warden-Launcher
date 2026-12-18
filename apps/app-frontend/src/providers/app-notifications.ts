@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import {
@@ -14,9 +14,9 @@ import { webNotificationKey } from './notification-keys.ts'
 
 export class AppNotificationManager extends AbstractWebNotificationManager {
     public errorTextFormatter?: (error: unknown) => string | null
-    private static readonly STORAGE_KEY = 'axolotl:active-web-notifications-v1'
-    private static readonly DISMISSED_STORAGE_KEY = 'axolotl:dismissed-web-notifications-v2'
-    private static readonly LEGACY_DISMISSED_STORAGE_KEY = 'axolotl:dismissed-web-notifications'
+    private static readonly STORAGE_KEY = 'warden:active-web-notifications-v1'
+    private static readonly DISMISSED_STORAGE_KEY = 'warden:dismissed-web-notifications-v2'
+    private static readonly LEGACY_DISMISSED_STORAGE_KEY = 'warden:dismissed-web-notifications'
     private static readonly MAX_NOTIFICATIONS = 100
     private static readonly MAX_NOTIFICATION_AGE_MS = 30 * 24 * 60 * 60 * 1000
     private static readonly MAX_SUPPORT_DATA_BYTES = 32 * 1024

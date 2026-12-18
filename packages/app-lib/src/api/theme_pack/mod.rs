@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Theme packs: the launcher's built-in palettes, extended by a signed-off
@@ -6,7 +6,7 @@
 //!
 //! This module owns the on-disk contract. It does not know about Tauri: the
 //! desktop layer resolves the directories, exposes commands and registers the
-//! `axolotl-theme` protocol, and every entry point here assumes the caller
+//! `warden-theme` protocol, and every entry point here assumes the caller
 //! handed it a path it can trust as a directory, never as user content.
 
 pub mod archive;

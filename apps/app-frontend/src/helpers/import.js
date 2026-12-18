@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 /**
@@ -15,7 +15,7 @@ import {
     install_start_import_plan,
 } from './install'
 
-/** Create an Axolotl record that directly manages an external version folder. */
+/** Create an Warden record that directly manages an external version folder. */
 export async function create_direct_link_instance(
     name,
     launcherType,

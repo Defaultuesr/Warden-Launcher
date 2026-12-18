@@ -1,12 +1,12 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { pathToFileURL } from 'node:url'
 
 export const telemetryRule = {
     action: 'block',
-    ref: 'axolotl_telemetry_ingress',
-    description: 'Axolotl telemetry batch ingress limit',
+    ref: 'warden_telemetry_ingress',
+    description: 'Warden telemetry batch ingress limit',
     enabled: true,
     expression:
         'http.host eq "telemetry.axlmc.org" and http.request.method eq "POST" and http.request.uri.path eq "/v1/batch"',
@@ -51,7 +51,7 @@ export async function configureRateLimit({
             method: 'POST',
             body: JSON.stringify({
                 kind: 'zone',
-                name: 'Axolotl rate limits',
+                name: 'Warden rate limits',
                 phase: 'http_ratelimit',
                 rules: [telemetryRule],
             }),
@@ -71,5 +71,5 @@ export async function configureRateLimit({
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     const result = await configureRateLimit()
-    console.log(`${result} the Axolotl telemetry batch rate-limit rule`)
+    console.log(`${result} the Warden telemetry batch rate-limit rule`)
 }

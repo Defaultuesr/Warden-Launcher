@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { invoke } from '@tauri-apps/api/core'
@@ -27,7 +27,7 @@ it('rejects as soon as the request is aborted and asks the native side to stop i
     vi.mocked(invoke).mockReset()
     const request = pending<unknown>()
     vi.mocked(invoke).mockImplementation((command) =>
-        command === 'plugin:axolotl-resources|resource_get'
+        command === 'plugin:warden-resources|resource_get'
             ? request.promise
             : Promise.resolve(undefined),
     )
@@ -42,7 +42,7 @@ it('rejects as soon as the request is aborted and asks the native side to stop i
     await expect(result).rejects.toMatchObject({ name: 'AbortError' })
     const requestId = (vi.mocked(invoke).mock.calls[0][1] as { requestId?: string } | undefined)
         ?.requestId
-    expect(vi.mocked(invoke)).toHaveBeenCalledWith('plugin:axolotl-resources|resource_cancel', {
+    expect(vi.mocked(invoke)).toHaveBeenCalledWith('plugin:warden-resources|resource_cancel', {
         requestId,
     })
 })
@@ -70,7 +70,7 @@ it('closes the session of an export scan that finishes after it was aborted', as
     vi.mocked(invoke).mockReset()
     const scan = pending<unknown>()
     vi.mocked(invoke).mockImplementation((command) =>
-        command === 'plugin:axolotl-resources|resource_export_scan'
+        command === 'plugin:warden-resources|resource_export_scan'
             ? scan.promise
             : Promise.resolve(undefined),
     )
@@ -79,13 +79,13 @@ it('closes the session of an export scan that finishes after it was aborted', as
     controller.abort()
     await expect(result).rejects.toMatchObject({ name: 'AbortError' })
     expect(vi.mocked(invoke)).not.toHaveBeenCalledWith(
-        'plugin:axolotl-resources|resource_export_close',
+        'plugin:warden-resources|resource_export_close',
         expect.anything(),
     )
     scan.resolve({ sessionId: 'late-session' })
     await vi.waitFor(() =>
         expect(vi.mocked(invoke)).toHaveBeenCalledWith(
-            'plugin:axolotl-resources|resource_export_close',
+            'plugin:warden-resources|resource_export_close',
             { sessionId: 'late-session' },
         ),
     )
@@ -96,7 +96,7 @@ it('a deadline asks native analysis to stop and ignores progress and results arr
     vi.mocked(invoke).mockReset()
     const request = pending<unknown>()
     vi.mocked(invoke).mockImplementation((command) =>
-        command === 'plugin:axolotl-resources|resource_revise_plan'
+        command === 'plugin:warden-resources|resource_revise_plan'
             ? request.promise
             : Promise.resolve(undefined),
     )
@@ -123,7 +123,7 @@ it('a deadline asks native analysis to stop and ignores progress and results arr
         expect(progress).toHaveBeenCalledOnce()
         await vi.advanceTimersByTimeAsync(1)
         await finished
-        expect(invoke).toHaveBeenCalledWith('plugin:axolotl-resources|resource_cancel', {
+        expect(invoke).toHaveBeenCalledWith('plugin:warden-resources|resource_cancel', {
             requestId: args.requestId,
         })
         report(2)

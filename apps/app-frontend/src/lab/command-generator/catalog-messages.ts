@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { defineMessages, type MessageDescriptor } from '@modrinth/ui'
@@ -244,7 +244,7 @@ const commandCatalogMessages = defineMessages({
     },
     'app.lab.command-generator.guide.summon.ex1': {
         id: 'app.lab.command-generator.guide.summon.ex1',
-        defaultMessage: 'Summon an axolotl at your current position',
+        defaultMessage: 'Summon an warden at your current position',
     },
     'app.lab.command-generator.guide.summon.ex2': {
         id: 'app.lab.command-generator.guide.summon.ex2',
@@ -1003,9 +1003,9 @@ const commandCatalogMessages = defineMessages({
         id: 'app.lab.command-generator.preset.entity-type.horse',
         defaultMessage: 'Horse',
     },
-    'app.lab.command-generator.preset.entity-type.axolotl': {
-        id: 'app.lab.command-generator.preset.entity-type.axolotl',
-        defaultMessage: 'Axolotl',
+    'app.lab.command-generator.preset.entity-type.warden': {
+        id: 'app.lab.command-generator.preset.entity-type.warden',
+        defaultMessage: 'Warden',
     },
     'app.lab.command-generator.preset.entity-type.zombie': {
         id: 'app.lab.command-generator.preset.entity-type.zombie',

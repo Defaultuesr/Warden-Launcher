@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::*;
@@ -134,7 +134,7 @@ fn source() -> Arc<dyn Source> {
         ],
         counters: vec![
             CounterSeries {
-                name: "axolotl.errors".into(),
+                name: "warden.errors".into(),
                 value: 3,
                 attributes: Map::default(),
             },
@@ -145,7 +145,7 @@ fn source() -> Arc<dyn Source> {
             },
         ],
         histograms: vec![HistogramSeries {
-            name: "axolotl.ipc.duration".into(),
+            name: "warden.ipc.duration".into(),
             count: 2,
             min: 1.0,
             max: 3.0,
@@ -341,11 +341,11 @@ async fn filters_events_metrics_and_spans() {
     assert_eq!(events[0]["name"], "install.job");
 
     let metrics = client
-        .tool("observability_metrics", json!({"name_prefix": "axolotl."}))
+        .tool("observability_metrics", json!({"name_prefix": "warden."}))
         .await;
     let metrics: Value = serde_json::from_str(&result_text(&metrics)).unwrap();
     assert_eq!(metrics["counters"].as_array().unwrap().len(), 1);
-    assert_eq!(metrics["counters"][0]["name"], "axolotl.errors");
+    assert_eq!(metrics["counters"][0]["name"], "warden.errors");
     assert_eq!(metrics["histograms"][0]["count"], 2);
 
     let spans = client

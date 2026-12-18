@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { I18N_INJECTION_KEY, provideNotificationManager } from '@modrinth/ui'
@@ -9,7 +9,7 @@ import { mountThemed } from '@/test/visual-harness'
 
 import SundialCard from './SundialCard.vue'
 
-const storageKey = 'axolotl:favorite:project-sundial'
+const storageKey = 'warden:favorite:project-sundial'
 
 function mountCard(layout: 'grid' | 'list', handleError = vi.fn()) {
     const Host = defineComponent({
@@ -41,7 +41,7 @@ it('renders the bundled project with the same destination for details and instal
     try {
         const wrapper = await mountCard('grid')
         try {
-            const url = 'https://github.com/Axolotl-Launcher/Project-Sundial'
+            const url = 'https://github.com/Warden-Launcher/Project-Sundial'
             expect(wrapper.get('a[aria-label="Project Sundial"]').attributes('href')).toBe(url)
             const install = wrapper.findAll('a').find((link) => link.text() === 'Install')
             expect(install?.attributes('href')).toBe(url)
@@ -52,7 +52,7 @@ it('renders the bundled project with the same destination for details and instal
             expect(getComputedStyle(wrapper.get('img.avatar').element).objectFit).toBe('cover')
             for (const text of [
                 'New Journey',
-                'Axolotl',
+                'Warden',
                 'Lightweight',
                 'Optimization',
                 'Client',

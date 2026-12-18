@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import '@/test/visual-styles.scss'
@@ -195,7 +195,7 @@ function downloadingJob(provider: InstallJobSnapshot['provider']): InstallJobSna
 }
 
 it('links the slow-download hint to settings and distinguishes temporary and persistent dismissal', async () => {
-    const storageKey = 'axolotl:downloads:hide-slow-downloads-hint'
+    const storageKey = 'warden:downloads:hide-slow-downloads-hint'
     const previousPreference = localStorage.getItem(storageKey)
     localStorage.removeItem(storageKey)
     fixture.locale = 'zh-CN'

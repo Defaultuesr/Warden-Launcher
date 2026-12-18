@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::multiplayer::SESSION_TEST;
@@ -429,7 +429,7 @@ struct TestDirectory(PathBuf);
 impl TestDirectory {
     fn new() -> Self {
         let path = std::env::temp_dir()
-            .join(format!("axolotl-hongshi-test-{}", uuid::Uuid::new_v4()));
+            .join(format!("warden-hongshi-test-{}", uuid::Uuid::new_v4()));
         std::fs::create_dir_all(&path).unwrap();
         Self(path)
     }
@@ -677,11 +677,11 @@ fn parses_hongshi21_json_and_custom_relay_addresses() {
 #[test]
 #[ignore = "subprocess worker for the embedded kernel integration test"]
 fn embedded_kernel_child() {
-    let Some(control) = std::env::var_os("AXOLOTL_HONGSHI_TEST_CONTROL_PORT")
+    let Some(control) = std::env::var_os("WARDEN_HONGSHI_TEST_CONTROL_PORT")
     else {
         return;
     };
-    let game = std::env::var_os("AXOLOTL_HONGSHI_TEST_GAME_PORT").unwrap();
+    let game = std::env::var_os("WARDEN_HONGSHI_TEST_GAME_PORT").unwrap();
     println!();
     std::process::exit(run_embedded_kernel(&[
         "127.0.0.1".into(),
@@ -735,11 +735,11 @@ async fn embedded_kernel_forwards_to_minecraft_and_releases_the_room() {
             "--nocapture",
         ])
         .env(
-            "AXOLOTL_HONGSHI_TEST_CONTROL_PORT",
+            "WARDEN_HONGSHI_TEST_CONTROL_PORT",
             control_port.to_string(),
         )
         .env(
-            "AXOLOTL_HONGSHI_TEST_GAME_PORT",
+            "WARDEN_HONGSHI_TEST_GAME_PORT",
             game.local_addr().unwrap().port().to_string(),
         )
         .stdin(Stdio::piped())

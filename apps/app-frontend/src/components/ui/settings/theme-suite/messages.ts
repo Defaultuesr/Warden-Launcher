@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { defineMessages } from '@modrinth/ui'
@@ -19,7 +19,7 @@ export const themeSuiteMessages = defineMessages({
     builtInDescription: {
         id: 'app.theme-suite.built-in-description',
         defaultMessage:
-            'The default Axolotl colors, following the selected light, dark or OLED mode.',
+            'The default Warden colors, following the selected light, dark or OLED mode.',
     },
     installedTitle: { id: 'app.theme-suite.installed-title', defaultMessage: 'Installed packs' },
     noPacks: {
@@ -136,7 +136,7 @@ export const themeSuiteMessages = defineMessages({
     versionLabel: { id: 'app.theme-suite.version-label', defaultMessage: 'Version {version}' },
     engineLabel: {
         id: 'app.theme-suite.engine-label',
-        defaultMessage: 'Requires Axolotl {version}',
+        defaultMessage: 'Requires Warden {version}',
     },
     back: { id: 'app.theme-suite.back', defaultMessage: 'Back' },
     loading: { id: 'app.theme-suite.loading', defaultMessage: 'Loading theme packs…' },

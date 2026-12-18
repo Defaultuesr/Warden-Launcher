@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Bounded in-process capture of the telemetry the launcher already records.
@@ -468,10 +468,10 @@ mod tests {
     fn aggregates_metrics_instead_of_keeping_samples() {
         let capture = Capture::new(8);
         let attributes = [Attribute::new("command", "instance_list")];
-        capture.add_counter("axolotl.ipc.duration", 2, &attributes);
-        capture.add_counter("axolotl.ipc.duration", 3, &attributes);
-        capture.record_histogram("axolotl.ipc.duration", 10.0, &attributes);
-        capture.record_histogram("axolotl.ipc.duration", 4.0, &attributes);
+        capture.add_counter("warden.ipc.duration", 2, &attributes);
+        capture.add_counter("warden.ipc.duration", 3, &attributes);
+        capture.record_histogram("warden.ipc.duration", 10.0, &attributes);
+        capture.record_histogram("warden.ipc.duration", 4.0, &attributes);
 
         let counters = capture.counters();
         assert_eq!(counters.len(), 1);

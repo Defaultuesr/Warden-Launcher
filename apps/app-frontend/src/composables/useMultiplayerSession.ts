@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { injectNotificationManager, useVIntl } from '@modrinth/ui'
@@ -161,7 +161,7 @@ export function useMultiplayerSession() {
         isExportingReport.value = true
         try {
             const report = await terracotta.getDiagnosticReport()
-            await exportErrorLogs(report, 'Axolotl multiplayer error report')
+            await exportErrorLogs(report, 'Warden multiplayer error report')
         } catch (error: unknown) {
             handleError(error)
         } finally {

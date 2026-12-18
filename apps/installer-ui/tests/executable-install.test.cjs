@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 const assert = require('node:assert/strict')
@@ -12,17 +12,17 @@ const { setTimeout: delay } = require('node:timers/promises')
 
 const root = path.resolve(__dirname, '../../..')
 const windows = process.platform === 'win32'
-const configuredHelper = process.env.AXOLOTL_INSTALLER_UI_PATH
+const configuredHelper = process.env.WARDEN_INSTALLER_UI_PATH
 // makensis's File takes everything after the last backslash as the file name, so
-// CI's mixed-separator D:\a\Axolotl\Axolotl/target/ci/... path would match nothing.
+// CI's mixed-separator D:\a\Warden\Warden/target/ci/... path would match nothing.
 const helper = configuredHelper
     ? path.resolve(configuredHelper)
     : ['ci', 'debug', 'release']
-          .map((profile) => path.join(root, 'target', profile, 'axolotl-installer-ui.exe'))
+          .map((profile) => path.join(root, 'target', profile, 'warden-installer-ui.exe'))
           .find((candidate) => fs.existsSync(candidate))
 const compiler = path.join(process.env.LOCALAPPDATA || '', 'tauri/NSIS/makensis.exe')
 const directory = windows
-    ? fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-executable-test-'))
+    ? fs.mkdtempSync(path.join(os.tmpdir(), 'warden-executable-test-'))
     : undefined
 after(() => {
     if (directory) {
@@ -34,7 +34,7 @@ after(() => {
 function fixture(label, { source = helper, metadata = '', pause = false, crc = 'force' } = {}) {
     assert.ok(
         helper && fs.existsSync(helper),
-        'Build axolotl-installer-ui before running native tests',
+        'Build warden-installer-ui before running native tests',
     )
     assert.ok(fs.existsSync(compiler), 'Install Tauri NSIS before running native tests')
     const installer = path.join(directory, `${label}.exe`)
@@ -54,7 +54,7 @@ function fixture(label, { source = helper, metadata = '', pause = false, crc = '
             `!include "${path.join(root, 'apps/app/nsis/executable-install.nsh')}"`,
             `!insertmacro AxlExecutableMetadata "${source}"`,
             metadata,
-            'Name "Axolotl executable replacement fixture"',
+            'Name "Warden executable replacement fixture"',
             `OutFile "${installer}"`,
             `InstallDir "${directory}"`,
             'Section',
@@ -109,15 +109,15 @@ test('both package variants use protected executable publication', () => {
 test('valid extraction retains only the latest executable backup', { skip: !windows }, async () => {
     const installer = fixture('complete')
     const target = installDirectory('complete')
-    const older = path.join(target, '.axolotl-previous-Old001.exe')
-    const oldest = path.join(target, '.axolotl-previous-Old002.exe')
-    const unrelated = path.join(target, '.axolotl-previous-manual-backup.exe')
-    const subdirectory = path.join(target, '.axolotl-previous-Sub001.exe')
+    const older = path.join(target, '.warden-previous-Old001.exe')
+    const oldest = path.join(target, '.warden-previous-Old002.exe')
+    const unrelated = path.join(target, '.warden-previous-manual-backup.exe')
+    const subdirectory = path.join(target, '.warden-previous-Sub001.exe')
     fs.writeFileSync(older, 'older executable')
     fs.writeFileSync(oldest, 'oldest executable')
     fs.writeFileSync(unrelated, 'unrelated file')
     fs.mkdirSync(subdirectory)
-    fs.writeFileSync(path.join(subdirectory, '.axolotl-previous-Old003.exe'), 'nested file')
+    fs.writeFileSync(path.join(subdirectory, '.warden-previous-Old003.exe'), 'nested file')
     const old = fs.readFileSync(path.join(target, 'launcher.exe'))
     assert.equal(await completion(launch(installer, target)), 0)
     assert.deepEqual(fs.readFileSync(path.join(target, 'launcher.exe')), fs.readFileSync(helper))
@@ -125,13 +125,13 @@ test('valid extraction retains only the latest executable backup', { skip: !wind
         .readdirSync(target, { withFileTypes: true })
         .filter(
             (entry) =>
-                entry.isFile() && /^\.axolotl-previous-[0-9A-Za-z]{6}\.exe$/.test(entry.name),
+                entry.isFile() && /^\.warden-previous-[0-9A-Za-z]{6}\.exe$/.test(entry.name),
         )
     assert.equal(backups.length, 1)
     assert.deepEqual(fs.readFileSync(path.join(target, backups[0].name)), old)
     assert.equal(fs.readFileSync(unrelated, 'utf8'), 'unrelated file')
     assert.equal(
-        fs.readFileSync(path.join(subdirectory, '.axolotl-previous-Old003.exe'), 'utf8'),
+        fs.readFileSync(path.join(subdirectory, '.warden-previous-Old003.exe'), 'utf8'),
         'nested file',
     )
 })
@@ -148,7 +148,7 @@ test(
         })
         const target = installDirectory('bad-hash')
         const original = fs.readFileSync(path.join(target, 'launcher.exe'))
-        const previous = path.join(target, '.axolotl-previous-Old001.exe')
+        const previous = path.join(target, '.warden-previous-Old001.exe')
         fs.writeFileSync(previous, 'older executable')
         assert.notEqual(await completion(launch(installer, target)), 0)
         assert.deepEqual(fs.readFileSync(path.join(target, 'launcher.exe')), original)
@@ -167,7 +167,7 @@ test(
             source,
             Buffer.concat([
                 fs.readFileSync(helper),
-                Buffer.from('AXOLOTL_UNIQUE_EXTRACTION_FAULT'),
+                Buffer.from('WARDEN_UNIQUE_EXTRACTION_FAULT'),
             ]),
         )
         const installer = fixture('extraction-failure', { source, crc: 'off' })

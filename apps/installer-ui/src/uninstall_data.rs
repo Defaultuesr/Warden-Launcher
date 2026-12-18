@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::{
@@ -31,7 +31,7 @@ pub(crate) fn dispatch(
         let bundle = args.next().ok_or("Missing application ID")?;
         if !matches!(
             bundle.to_str(),
-            Some("red.ghs.axolotl" | "red.ghs.axolotl.uninstall-fixture")
+            Some("red.ghs.warden" | "red.ghs.warden.uninstall-fixture")
         ) || args.next().is_some()
         {
             return Err("Unexpected application ID".into());

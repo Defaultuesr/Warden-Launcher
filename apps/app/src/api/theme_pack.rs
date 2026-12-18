@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::collections::BTreeMap;
@@ -236,7 +236,7 @@ const THEME_PAGE_API: &str = r#"
     window.__TAURI_INTERNALS__.invoke('plugin:theme-pack|theme_pack_page_request', {
       request: { method: method, params: params || {} },
     });
-  Object.defineProperty(window, 'axolotlTheme', {
+  Object.defineProperty(window, 'wardenTheme', {
     value: Object.freeze({
       request: call,
       network: {
@@ -641,7 +641,7 @@ fn export_snapshot_archive(
     let sequence = SNAPSHOT_SEQUENCE.fetch_add(1, Ordering::Relaxed);
     let nonce = nanos ^ (u128::from(sequence) << 64);
     let temporary = parent.join(format!(
-        ".axolotl-theme-snapshot-{}-{nonce}.tmp",
+        ".warden-theme-snapshot-{}-{nonce}.tmp",
         std::process::id()
     ));
     match write_snapshot_archive(
@@ -769,7 +769,7 @@ fn snapshot_manifest(
         "id": format!("snapshot-{exported_at}-{nonce}"),
         "name": { "en-US": "Appearance snapshot" },
         "version": "1.0.0",
-        "engines": { "axolotl": ">=1.0.0" },
+        "engines": { "warden": ">=1.0.0" },
         "capabilities": ["tokens"],
         "tokens": {
             "light": &snapshot.tokens_light,
@@ -1265,9 +1265,9 @@ pub fn theme_pack_port(pack_id: &str) -> u16 {
 pub fn theme_origin_for(pack_id: &str) -> String {
     let port = theme_pack_port(pack_id);
     if cfg!(windows) {
-        format!("http://axolotl-theme.localhost:{port}")
+        format!("http://warden-theme.localhost:{port}")
     } else {
-        format!("axolotl-theme://localhost:{port}")
+        format!("warden-theme://localhost:{port}")
     }
 }
 
@@ -1408,9 +1408,9 @@ const ALLOWED_THEME_ORIGINS: [&str; 7] = [
     "http://tauri.localhost",
     "https://tauri.localhost",
     "tauri://localhost",
-    "axolotl-theme://localhost",
-    "http://axolotl-theme.localhost",
-    "axolotl-skin://localhost",
+    "warden-theme://localhost",
+    "http://warden-theme.localhost",
+    "warden-skin://localhost",
 ];
 
 fn is_allowed_origin(origin: &str) -> bool {
@@ -1419,8 +1419,8 @@ fn is_allowed_origin(origin: &str) -> bool {
     })
 }
 
-/// Matches the per-pack origins (`http://axolotl-theme.localhost:<port>` on
-/// Windows, `axolotl-theme://localhost:<port>` elsewhere) without accepting a
+/// Matches the per-pack origins (`http://warden-theme.localhost:<port>` on
+/// Windows, `warden-theme://localhost:<port>` elsewhere) without accepting a
 /// path or arbitrary suffix.
 fn is_theme_origin(origin: &str) -> bool {
     fn valid_port_suffix(rest: &str) -> bool {
@@ -1431,17 +1431,17 @@ fn is_theme_origin(origin: &str) -> bool {
             })
     }
     origin
-        .strip_prefix("http://axolotl-theme.localhost")
+        .strip_prefix("http://warden-theme.localhost")
         .is_some_and(valid_port_suffix)
         || origin
-            .strip_prefix("axolotl-theme://localhost")
+            .strip_prefix("warden-theme://localhost")
             .is_some_and(valid_port_suffix)
 }
 
 fn is_allowed_theme_request(request: &tauri::http::Request<Vec<u8>>) -> bool {
     if !matches!(
         request.uri().host(),
-        Some("localhost" | "axolotl-theme.localhost")
+        Some("localhost" | "warden-theme.localhost")
     ) {
         return false;
     }
@@ -1910,7 +1910,7 @@ mod tests {
             "id": "aurora",
             "name": { "en-US": "Aurora" },
             "version": "2.1.0",
-            "engines": { "axolotl": ">=1.0.0" },
+            "engines": { "warden": ">=1.0.0" },
             "capabilities": ["tokens"],
             "tokens": {
                 "light": {
@@ -2019,7 +2019,7 @@ mod tests {
                 .as_str()
                 .expect("the CSP must declare frame-src");
             assert!(
-                !frame.contains("axolotl-theme"),
+                !frame.contains("warden-theme"),
                 "theme pages are hosted in a child webview, not framed: {frame}"
             );
         }

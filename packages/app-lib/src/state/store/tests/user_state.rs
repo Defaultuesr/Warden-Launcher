@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Domain handover and failure isolation using disposable databases only.
@@ -515,7 +515,7 @@ async fn missing_existing_records_format_row_is_not_seeded_as_a_known_version()
     )
     .await
     .unwrap();
-    sqlx::query("DELETE FROM axolotl_records_format")
+    sqlx::query("DELETE FROM warden_records_format")
         .execute(&mut db)
         .await
         .unwrap();
@@ -541,7 +541,7 @@ async fn missing_existing_records_format_row_is_not_seeded_as_a_known_version()
     .unwrap();
     assert_eq!(
         sqlx::query_scalar::<_, i64>(
-            "SELECT COUNT(*) FROM axolotl_records_format"
+            "SELECT COUNT(*) FROM warden_records_format"
         )
         .fetch_one(&mut db)
         .await

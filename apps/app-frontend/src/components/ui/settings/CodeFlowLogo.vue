@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-FileCopyrightText: CodeFlow -->
 <!-- SPDX-License-Identifier: GPL-3.0-only AND LicenseRef-Third-Party-Assets -->
 

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { flushPromises, mount } from '@vue/test-utils'
@@ -432,7 +432,7 @@ it('groups by game directory, keeps the full-set badge threshold, and persists c
 
     let sections = wrapper.findAll('[data-instance-section]')
     expect(sections.map((section) => section.attributes('data-group-name'))).toEqual([
-        'Axolotl data directory',
+        'Warden data directory',
         String.raw`D:\Minecraft\.minecraft`,
     ])
     expect(sections.map((section) => section.attributes('data-count'))).toEqual(['1', '2'])
@@ -447,7 +447,7 @@ it('groups by game directory, keeps the full-set badge threshold, and persists c
     await wrapper.get('input[type="text"]').setValue('Managed')
     sections = wrapper.findAll('[data-instance-section]')
     expect(sections).toHaveLength(1)
-    expect(sections[0].attributes('data-group-name')).toBe('Axolotl data directory')
+    expect(sections[0].attributes('data-group-name')).toBe('Warden data directory')
     expect(sections[0].attributes('data-count')).toBe('1')
     expect(sections[0].attributes('data-show-game-directory')).toBe('true')
 
@@ -517,5 +517,5 @@ it('offers the detailed list view and passes it to every instance section', asyn
             .findAll('[data-instance-section]')
             .every((section) => section.attributes('data-display-mode') === 'list'),
     ).toBe(true)
-    expect(localStorage.getItem('axolotl-instance-library-display-mode')).toBe('list')
+    expect(localStorage.getItem('warden-instance-library-display-mode')).toBe('list')
 })

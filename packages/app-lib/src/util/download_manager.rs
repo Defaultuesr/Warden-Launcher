@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::util::download::constants::DOWNLOAD_INITIAL_SPEED_FLOOR as INITIAL_SPEED_FLOOR;

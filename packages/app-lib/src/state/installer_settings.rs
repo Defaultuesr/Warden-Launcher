@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 #[cfg(target_os = "windows")]
@@ -9,7 +9,7 @@ mod windows {
     use winreg::RegKey;
     use winreg::enums::{HKEY_CURRENT_USER, KEY_READ, KEY_SET_VALUE};
 
-    const INSTALLER_REGISTRY_KEY: &str = "Software\\ghs\\Axolotl Launcher";
+    const INSTALLER_REGISTRY_KEY: &str = "Software\\ghs\\Warden Launcher";
     const PENDING_RESOURCE_DIRECTORY_VALUE: &str = "PendingResourceDirectory";
 
     #[derive(Debug, Eq, PartialEq)]
@@ -160,20 +160,20 @@ mod windows {
         use super::*;
 
         fn default_directory() -> PathBuf {
-            PathBuf::from(r"C:\Users\Test\AppData\Roaming\red.ghs.axolotl")
+            PathBuf::from(r"C:\Users\Test\AppData\Roaming\red.ghs.warden")
         }
 
         #[test]
         fn applies_a_custom_installer_directory() {
             assert_eq!(
                 decide_pending_directory(
-                    Some(r"D:\Minecraft\Axolotl"),
+                    Some(r"D:\Minecraft\Warden"),
                     &default_directory(),
                     false,
                     false,
                 ),
                 PendingDirectoryDecision::Apply {
-                    custom_dir: r"D:\Minecraft\Axolotl".to_string(),
+                    custom_dir: r"D:\Minecraft\Warden".to_string(),
                     prev_custom_dir: default_directory()
                         .to_string_lossy()
                         .to_string(),
@@ -185,7 +185,7 @@ mod windows {
         fn clears_a_default_installer_directory() {
             assert_eq!(
                 decide_pending_directory(
-                    Some(r"C:\Users\Test\AppData\Roaming\red.ghs.axolotl\"),
+                    Some(r"C:\Users\Test\AppData\Roaming\red.ghs.warden\"),
                     &default_directory(),
                     false,
                     false,
@@ -198,7 +198,7 @@ mod windows {
         fn does_not_override_existing_settings() {
             assert_eq!(
                 decide_pending_directory(
-                    Some(r"D:\Minecraft\Axolotl"),
+                    Some(r"D:\Minecraft\Warden"),
                     &default_directory(),
                     true,
                     false,
@@ -226,7 +226,7 @@ mod windows {
         fn portable_mode_leaves_the_pending_value_for_the_installed_app() {
             assert_eq!(
                 decide_pending_directory(
-                    Some(r"D:\Minecraft\Axolotl"),
+                    Some(r"D:\Minecraft\Warden"),
                     &default_directory(),
                     false,
                     true,
@@ -241,7 +241,7 @@ mod windows {
                 custom_dir: _,
                 prev_custom_dir,
             } = decide_pending_directory(
-                Some(r"D:\Minecraft\Axolotl"),
+                Some(r"D:\Minecraft\Warden"),
                 &default_directory(),
                 false,
                 false,

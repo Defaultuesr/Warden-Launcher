@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::path::PathBuf;
@@ -145,7 +145,7 @@ pub async fn import_curseforge(
             let message = if loader_name.eq_ignore_ascii_case("labymod")
                 || loader_name.to_ascii_lowercase().starts_with("labymod-")
             {
-                "Unsupported loader LabyMod: Axolotl does not install, update, or repair LabyMod instances".to_string()
+                "Unsupported loader LabyMod: Warden does not install, update, or repair LabyMod instances".to_string()
             } else {
                 format!(
                     "Unsupported loader {loader_name}: the instance was not imported as Vanilla"

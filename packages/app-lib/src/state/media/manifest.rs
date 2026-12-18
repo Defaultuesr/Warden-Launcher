@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Screenshot identities are user relationships, not a persisted file index.
@@ -26,7 +26,7 @@ pub(crate) struct ScreenshotIdentity {
 impl ScreenshotIdentity {
     pub(crate) fn for_file(instance_id: &str, file_name: &str) -> Self {
         let digest = Sha256::digest(format!(
-            "axolotl-screenshot-v1\0{instance_id}\0{file_name}"
+            "warden-screenshot-v1\0{instance_id}\0{file_name}"
         ));
         let mut bytes: [u8; 16] =
             digest[..16].try_into().expect("digest prefix");

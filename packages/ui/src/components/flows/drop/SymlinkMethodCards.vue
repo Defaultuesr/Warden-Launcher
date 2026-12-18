@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <template>
@@ -527,7 +527,7 @@ const messages = defineMessages({
     },
     statsCacheTooltip: {
         id: 'drop.symlink_method.stats_cache_tooltip',
-        defaultMessage: 'Axolotl cache',
+        defaultMessage: 'Warden cache',
     },
     statsLocal: {
         id: 'drop.symlink_method.stats_local',

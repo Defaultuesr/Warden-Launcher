@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Process-wide observability wiring for the launcher runtime.
@@ -42,7 +42,7 @@ pub fn is_enabled() -> bool {
 ///
 /// The log filter uses this rather than [`is_enabled`]: widening the file log to
 /// INFO domain spans is a cost the operator opted into with
-/// `AXOLOTL_OBSERVABILITY`, not something a local diagnostics toggle should
+/// `WARDEN_OBSERVABILITY`, not something a local diagnostics toggle should
 /// change behind their back.
 pub fn otlp_enabled() -> bool {
     GUARD.get().is_some_and(Option::is_some)
@@ -76,12 +76,12 @@ pub fn signals() -> &'static [&'static str] {
     SIGNALS.get().copied().unwrap_or(&["metrics", "traces"])
 }
 
-/// Record one failed operation in the `axolotl.errors` counter.
+/// Record one failed operation in the `warden.errors` counter.
 ///
 /// `kind` must be a stable category such as `timeout` or `io`, never a raw
 /// error message; `domain` is the subsystem, such as `instance` or `network`.
 pub fn record_error(domain: &'static str, kind: &'static str) {
-    telemetry().counter("axolotl.errors").add(
+    telemetry().counter("warden.errors").add(
         1,
         &[
             Attribute::new(attrs::OUTCOME, "error"),
@@ -115,7 +115,7 @@ pub fn start(app_identifier: &str) -> Option<ObservabilityGuard> {
                 Ok(Some(config)) => config,
                 Ok(None) => return None,
                 Err(error) => {
-                    eprintln!("axolotl: observability is disabled: {error}");
+                    eprintln!("warden: observability is disabled: {error}");
                     return None;
                 }
             };
@@ -142,7 +142,7 @@ pub fn start(app_identifier: &str) -> Option<ObservabilityGuard> {
                 }
                 Err(error) => {
                     eprintln!(
-                        "axolotl: failed to start observability: {error}"
+                        "warden: failed to start observability: {error}"
                     );
                     None
                 }

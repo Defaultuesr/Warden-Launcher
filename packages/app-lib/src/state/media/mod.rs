@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! User media organization is independent of SQL; picture bodies stay files.
@@ -24,7 +24,7 @@ impl Media {
         Self {
             persistence: persistence.clone(),
             document: persistence
-                .document(crate::state::layout::MEDIA, "axolotl-media", 1)
+                .document(crate::state::layout::MEDIA, "warden-media", 1)
                 .expect("constant media document path"),
         }
     }

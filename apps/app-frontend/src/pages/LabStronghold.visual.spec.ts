@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import '@/test/visual-styles.scss'
@@ -35,7 +35,7 @@ const second = '/execute in minecraft:overworld run tp @s 196.49 69.00 -69.35 59
 const wrappers: ReturnType<typeof mount>[] = []
 
 beforeEach(() => {
-    sessionStorage.removeItem('axolotl.lab.stronghold.sectors.v1')
+    sessionStorage.removeItem('warden.lab.stronghold.sectors.v1')
     if (!document.getElementById('teleports')) {
         const target = document.createElement('div')
         target.id = 'teleports'
@@ -193,7 +193,7 @@ it('clicks map chunks, distinguishes drags, pans and zooms, and persists inputs'
     await dispatch('pointerdown', adjacent)
     await dispatch('pointerup', adjacent)
     expect(wrapper.get('[data-testid="best-chunk"]').text()).not.toBe(selected)
-    const saved = JSON.parse(sessionStorage.getItem('axolotl.lab.stronghold.sectors.v1')!)
+    const saved = JSON.parse(sessionStorage.getItem('warden.lab.stronghold.sectors.v1')!)
     expect(saved.observations).toHaveLength(7)
     expect(saved.sigma).toBe('5')
 })
@@ -238,8 +238,8 @@ for (const theme of ['dark', 'light', 'oled'] as const)
         canvas.element.scrollIntoView({ block: 'center' })
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
         expect(canvas.element.getBoundingClientRect().width).toBeGreaterThan(300)
-        if (import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE)
+        if (import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE)
             await page.screenshot({
-                path: `${import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE}/sectors-${theme}.png`,
+                path: `${import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE}/sectors-${theme}.png`,
             })
     })

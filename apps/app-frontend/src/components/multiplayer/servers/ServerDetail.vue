@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -281,7 +281,7 @@ async function shareOnline() {
         if (!window.confirm(formatMessage(messages.switchWarning))) return
         if (!(await multiplayerSession.switchProvider('hongshi'))) return
     }
-    localStorage.setItem('axolotl-multiplayer-provider', 'hongshi')
+    localStorage.setItem('warden-multiplayer-provider', 'hongshi')
     const pending = multiplayerSession.hostHongshi(port, null, null)
     await router.push({
         path: '/multiplayer/rooms',

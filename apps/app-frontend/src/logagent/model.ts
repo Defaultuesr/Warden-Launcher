@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import {
@@ -41,7 +41,7 @@ function serializeMessage(message: BaseMessage): ModelMessage {
 
 /** Keeps credentials and transport in Rust while preserving opaque provider state. */
 export class LogAgentModel extends BaseChatModel<ModelOptions> {
-    modelName = 'axolotl-logagent:diagnostics'
+    modelName = 'warden-logagent:diagnostics'
     private gateway: AgentGateway
 
     constructor(gateway: AgentGateway) {
@@ -50,7 +50,7 @@ export class LogAgentModel extends BaseChatModel<ModelOptions> {
     }
 
     _llmType() {
-        return 'axolotl-logagent'
+        return 'warden-logagent'
     }
 
     get callKeys() {

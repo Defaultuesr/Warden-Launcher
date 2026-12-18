@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { defineMessages } from '@modrinth/ui'
@@ -9,7 +9,7 @@ import { fetch as tauriFetch } from '@tauri-apps/plugin-http'
 import { type as getOsType } from '@tauri-apps/plugin-os'
 import { LRUCache } from 'lru-cache'
 
-import { AxolotlBrandConfig } from '@/config'
+import { WardenBrandConfig } from '@/config'
 import { invoke } from '@/helpers/invoke'
 
 import {
@@ -104,7 +104,7 @@ export async function getTranslationSettings(): Promise<TranslationSettings> {
     return await invoke('plugin:translation|translation_get_settings')
 }
 
-const AUTO_TRANSLATE_HINT_STORAGE_KEY = 'axolotl.auto-translate-hint-shown'
+const AUTO_TRANSLATE_HINT_STORAGE_KEY = 'warden.auto-translate-hint-shown'
 const AUTO_TRANSLATE_HINT_CLICK_THRESHOLD = 3
 let manualTranslateClickCount = 0
 
@@ -412,11 +412,11 @@ let mirrorUserAgent: Promise<string> | undefined
 
 /**
  * MCIM may only serve launchers whose User-Agent is registered with it, so its
- * requests carry Axolotl's registered one instead of the HTTP plugin's default.
+ * requests carry Warden's registered one instead of the HTTP plugin's default.
  */
 function getMirrorUserAgent(): Promise<string> {
     mirrorUserAgent ??= Promise.all([getVersion(), getOsType()])
-        .then(([version, os]) => AxolotlBrandConfig.userAgent(version, os))
+        .then(([version, os]) => WardenBrandConfig.userAgent(version, os))
         .catch((error) => {
             mirrorUserAgent = undefined
             throw error

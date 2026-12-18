@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Shared helpers for extracting content from local modpack archives.
@@ -1166,10 +1166,10 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "Set AXOLOTL_TEST_MULTIMC_ARCHIVE to a local GTNH MultiMC export"]
+    #[ignore = "Set WARDEN_TEST_MULTIMC_ARCHIVE to a local GTNH MultiMC export"]
     fn real_gtnh_archive_extracts_all_files() {
         let archive_path = PathBuf::from(
-            std::env::var_os("AXOLOTL_TEST_MULTIMC_ARCHIVE")
+            std::env::var_os("WARDEN_TEST_MULTIMC_ARCHIVE")
                 .expect("local archive path"),
         );
         let root = tempfile::tempdir().unwrap();

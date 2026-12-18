@@ -1,6 +1,6 @@
 #![cfg_attr(
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
     all(not(debug_assertions), target_os = "windows"),
@@ -171,7 +171,7 @@ fn is_allowed_blockbench_skin_request(
 ) -> bool {
     if !matches!(
         request.uri().host(),
-        Some("localhost" | "axolotl-skin.localhost")
+        Some("localhost" | "warden-skin.localhost")
     ) {
         return false;
     }
@@ -181,8 +181,8 @@ fn is_allowed_blockbench_skin_request(
         "http://tauri.localhost",
         "https://tauri.localhost",
         "tauri://localhost",
-        "axolotl-skin://localhost",
-        "http://axolotl-skin.localhost",
+        "warden-skin://localhost",
+        "http://warden-skin.localhost",
     ];
     let is_allowed_source = |value: &str| {
         ALLOWED_ORIGINS.iter().any(|origin| {
@@ -886,7 +886,7 @@ fn main() {
             .show();
         return;
     }
-    // Initialize portable mode first (checks .Axolotl folder and sets THESEUS_CONFIG_DIR)
+    // Initialize portable mode first (checks .Warden folder and sets THESEUS_CONFIG_DIR)
     // SAFETY: Called at the start of main() before any threads or tokio runtime are spawned
     let _portable = unsafe { portable::init_portable_mode() };
 
@@ -979,7 +979,7 @@ fn main() {
         &tauri_context.config().identifier,
     );
 
-    tracing::info!("Initialized tracing subscriber. Loading Axolotl Launcher!");
+    tracing::info!("Initialized tracing subscriber. Loading Warden Launcher!");
 
     let mut builder = tauri::Builder::default()
         .manage(lightweight_mode::LightweightMode::with_opening_command(
@@ -988,7 +988,7 @@ fn main() {
                 .map(|arg| arg.to_string_lossy().into_owned()),
         ))
         .register_uri_scheme_protocol(
-            "axolotl-skin",
+            "warden-skin",
             move |context, request| {
                 if !is_allowed_blockbench_skin_request(&request) {
                     return Response::builder()
@@ -1008,7 +1008,7 @@ fn main() {
             },
         )
         .register_uri_scheme_protocol(
-            "axolotl-theme",
+            "warden-theme",
             move |context, request| {
                 api::theme_pack::protocol_response(
                     context.app_handle(),
@@ -1406,7 +1406,7 @@ fn main() {
                     DialogBuilder::message()
                         .set_level(MessageLevel::Error)
                         .set_title("Initialization error")
-                        .set_text("Your Microsoft Edge WebView2 installation is corrupt.\n\nMicrosoft Edge WebView2 is required to run Axolotl Launcher.\n\nRepair or reinstall the Microsoft Edge WebView2 Runtime, then start Axolotl again.")
+                        .set_text("Your Microsoft Edge WebView2 installation is corrupt.\n\nMicrosoft Edge WebView2 is required to run Warden Launcher.\n\nRepair or reinstall the Microsoft Edge WebView2 Runtime, then start Warden again.")
                         .alert()
                         .show()
                         .unwrap();

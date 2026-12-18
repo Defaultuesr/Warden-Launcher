@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 // Compile the real NSIS template with an isolated product, registry key and data directory.
@@ -36,10 +36,10 @@ Handlebars.registerHelper('no-escape', (value) => new Handlebars.SafeString(valu
 Handlebars.registerHelper('or', (a, b) => a || b)
 Handlebars.registerHelper('association-description', (a, b) => a || b)
 const helper = path.resolve(
-    options['installer-helper'] || path.join(root, 'target/release/axolotl-installer-ui.exe'),
+    options['installer-helper'] || path.join(root, 'target/release/warden-installer-ui.exe'),
 )
 fs.copyFileSync(helper, path.join(out, 'fixture.exe'))
-fs.copyFileSync(helper, path.join(out, 'AxolotlUninstallFixture.exe'))
+fs.copyFileSync(helper, path.join(out, 'WardenUninstallFixture.exe'))
 fs.writeFileSync(path.join(out, 'resource.txt'), 'fixture resource')
 const hook = fs
     .readFileSync(path.join(root, 'apps/app/nsis/hooks.nsi'), 'utf8')
@@ -57,16 +57,16 @@ for (const file of ['utils.nsh', 'FileAssociation.nsh']) {
 }
 const values = {
     compression: 'none',
-    manufacturer: 'AxolotlUninstallTest',
-    product_name: 'Axolotl Uninstall Fixture',
+    manufacturer: 'WardenUninstallTest',
+    product_name: 'Warden Uninstall Fixture',
     version: '1.0.0',
     version_with_build: '1.0.0.0',
     install_mode: 'currentUser',
     installer_icon: path.join(root, 'apps/app/icons/icon.ico'),
     uninstaller_icon: path.join(root, 'apps/app/icons/icon.ico'),
-    main_binary_name: 'AxolotlUninstallFixture',
-    main_binary_path: path.join(out, 'AxolotlUninstallFixture.exe'),
-    bundle_id: 'red.ghs.axolotl.uninstall-fixture',
+    main_binary_name: 'WardenUninstallFixture',
+    main_binary_path: path.join(out, 'WardenUninstallFixture.exe'),
+    bundle_id: 'red.ghs.warden.uninstall-fixture',
     out_file: path.join(out, 'setup.exe'),
     arch: 'x64',
     additional_plugins_path: path.join(nsis, 'Plugins/x86-unicode/additional'),
@@ -74,7 +74,7 @@ const values = {
     display_language_selector: 'false',
     install_webview2_mode: 'skip',
     installer_hooks: path.join(out, 'hooks.nsi'),
-    start_menu_folder: 'Axolotl Uninstall Fixture',
+    start_menu_folder: 'Warden Uninstall Fixture',
     languages: ['English', 'SimpChinese'],
     language_files: ['English.nsh', 'SimpChinese.nsh'].map((file) => path.join(languageRoot, file)),
     resources: { [path.join(out, 'resource.txt')]: ['resources', 'resources\\resource.txt'] },
@@ -85,7 +85,7 @@ const values = {
         { ext: ['axlfixturepack'] },
         {
             ext: ['axlfixtureschem', 'axlfixturelitematic', 'axlfixtureschematic'],
-            name: 'AxolotlFixtureSchematic',
+            name: 'WardenFixtureSchematic',
         },
     ],
     deep_link_protocols: [],

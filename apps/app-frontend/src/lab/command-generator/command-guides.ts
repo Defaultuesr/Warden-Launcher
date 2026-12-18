@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 export interface CommandGuideEntry {
@@ -33,7 +33,7 @@ export const COMMAND_GUIDES: CommandGuideEntry[] = [
         summaryKey: 'app.lab.command-generator.guide.summon.summary',
         examples: [
             {
-                command: '/summon minecraft:axolotl ~ ~ ~',
+                command: '/summon minecraft:warden ~ ~ ~',
                 explanationKey: 'app.lab.command-generator.guide.summon.ex1',
             },
             {

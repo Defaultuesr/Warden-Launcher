@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import {
@@ -81,9 +81,9 @@ let userAgentPromise: Promise<string> | null = null
  */
 function launcherUserAgent(): Promise<string> {
     userAgentPromise ??= Promise.all([getVersion(), osType()]).then(
-        ([version, platform]) => `Axolotl-Launcher/${version} (${platform})`,
+        ([version, platform]) => `Warden-Launcher/${version} (${platform})`,
     )
-    userAgentPromise = userAgentPromise.catch(() => 'Axolotl-Launcher/unknown (unknown)')
+    userAgentPromise = userAgentPromise.catch(() => 'Warden-Launcher/unknown (unknown)')
     return userAgentPromise
 }
 

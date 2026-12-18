@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import type {
@@ -68,8 +68,8 @@ it('legacy popup keys dismiss notifications with and without progress items', ()
     const notification = popupNotification(progressItems('job-1'))
     const dismissed = readDismissals(
         {
-            'axolotl:dismissed-popup-notifications-v2': [],
-            'axolotl:dismissed-popup-notifications': {
+            'warden:dismissed-popup-notifications-v2': [],
+            'warden:dismissed-popup-notifications': {
                 keys: [legacyPopupNotificationKey(notification)],
             },
         },
@@ -85,10 +85,10 @@ it('six-field popup v2 keys migrate to seven fields without hiding another progr
     const notification = popupNotification()
     const dismissed = readDismissals(
         {
-            'axolotl:dismissed-popup-notifications-v2': {
+            'warden:dismissed-popup-notifications-v2': {
                 keys: [JSON.stringify(['安装完成', '实例已安装', 'success', '', '', ''])],
             },
-            'axolotl:dismissed-popup-notifications': {},
+            'warden:dismissed-popup-notifications': {},
         },
         7,
         3,
@@ -103,7 +103,7 @@ it('six-field popup v2 keys migrate to seven fields without hiding another progr
 it('seven-field popup keys sort progress ids and distinguish different sets', () => {
     const dismissed = readDismissals(
         {
-            'axolotl:dismissed-popup-notifications-v2': {
+            'warden:dismissed-popup-notifications-v2': {
                 keys: [
                     JSON.stringify([
                         '安装完成',
@@ -139,11 +139,11 @@ it('clearedAt and web notification records remain compatible', () => {
     }
     const dismissed = readDismissals(
         {
-            'axolotl:dismissed-web-notifications-v2': {
+            'warden:dismissed-web-notifications-v2': {
                 clearedAt: Date.now() + 1000,
                 keys: [webNotificationKey(webNotification)],
             },
-            'axolotl:dismissed-web-notifications': {
+            'warden:dismissed-web-notifications': {
                 keys: [JSON.stringify(['legacy', 'content', 'error', 'E_TEST'])],
             },
         },

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 export type RemoteAnnouncement = {
@@ -83,5 +83,5 @@ export function announcementKey(item: RemoteAnnouncement) {
     return item.id + ':' + item.published_at
 }
 
-export const REMOTE_ANNOUNCEMENTS_UPDATED_EVENT = 'axolotl:remote-announcements-updated'
-export const OPEN_REMOTE_ANNOUNCEMENT_CENTER_EVENT = 'axolotl:open-remote-announcement-center'
+export const REMOTE_ANNOUNCEMENTS_UPDATED_EVENT = 'warden:remote-announcements-updated'
+export const OPEN_REMOTE_ANNOUNCEMENT_CENTER_EVENT = 'warden:open-remote-announcement-center'

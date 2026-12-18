@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import java.io.File
@@ -16,12 +16,12 @@ plugins {
     id("com.gradleup.shadow") version "9.2.2"
 }
 
-providers.gradleProperty("axolotlBuildDir").orNull?.let {
+providers.gradleProperty("wardenBuildDir").orNull?.let {
     layout.buildDirectory.set(file(it))
 }
 
 repositories {
-    providers.environmentVariable("AXOLOTL_MAVEN_CENTRAL_MIRROR").orNull?.let { mirror ->
+    providers.environmentVariable("WARDEN_MAVEN_CENTRAL_MIRROR").orNull?.let { mirror ->
         maven { url = uri(mirror) }
     }
     mavenCentral()
@@ -156,7 +156,7 @@ val authlibInjector by tasks.registering(DownloadPinnedAgent::class) {
     expectedSha256.set("9c7f4343e6c82034958ffb48c14a2cb0c85928be7283103ce17da00c6d5a7b10")
     offline.set(gradle.startParameter.isOffline)
     destination.set(layout.buildDirectory.file("libs/authlib-injector.jar"))
-    val cacheDirectory = File(gradle.gradleUserHomeDir, "caches/axolotl/authlib-injector")
+    val cacheDirectory = File(gradle.gradleUserHomeDir, "caches/warden/authlib-injector")
     cacheFile.fileProvider(expectedSha256.map {
         File(cacheDirectory, "$it.jar")
     })

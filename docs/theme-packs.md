@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Theme packs
@@ -31,7 +31,7 @@ device names, and symlinks are rejected.
   "name": { "en-US": "Example theme", "zh-CN": "示例主题" },
   "version": "1.0.0",
   "description": { "en-US": "A short description" },
-  "engines": { "axolotl": ">=1.11.0" },
+  "engines": { "warden": ">=1.11.0" },
   "capabilities": ["tokens", "styles", "pages"],
   "tokens": {
     "light": { "--surface-1": "#ebebeb", "--surface-3": "#ffffff", "--color-text-primary": "#1a202c" },
@@ -55,8 +55,8 @@ device names, and symlinks are rejected.
 }
 ```
 
-- `id` uses `[a-z0-9._-]`, starts with a letter or digit, does not end with `.`, is not a Windows device name, and the `axolotl-` prefix is reserved.
-- `engines.axolotl` is a semver requirement checked against the running
+- `id` uses `[a-z0-9._-]`, starts with a letter or digit, does not end with `.`, is not a Windows device name, and the `warden-` prefix is reserved.
+- `engines.warden` is a semver requirement checked against the running
   launcher version.
 - `tokens` must contain at least `--surface-1`, `--surface-3`, and
   `--color-text-primary` for both modes. Values cannot contain `url()`,
@@ -70,7 +70,7 @@ device names, and symlinks are rejected.
 - `network.allow` accepts exact hosts and `*.` subdomain wildcards. Bare `*`,
   non-HTTPS URLs, ports other than 443, and private/loopback addresses are
   rejected.
-- CSS may reference local pack files, `data:` URLs, and `axolotl-theme:`
+- CSS may reference local pack files, `data:` URLs, and `warden-theme:`
   assets. Remote URLs and `@import` are rejected.
 
 ## Permissions and the page bridge
@@ -83,15 +83,15 @@ separately gated by the `app` capability, which only the main launcher webview
 receives. The CSP also forbids direct network access; every request must go
 through the launcher.
 
-Pages call the frozen `window.axolotlTheme` object:
+Pages call the frozen `window.wardenTheme` object:
 
 ```js
-const state = await window.axolotlTheme.storage.read('state')
-const results = await window.axolotlTheme.network.fetch({
+const state = await window.wardenTheme.storage.read('state')
+const results = await window.wardenTheme.network.fetch({
   url: 'https://api.example.com/items',
   method: 'GET',
 })
-const logs = await window.axolotlTheme.instances.logs(instanceId)
+const logs = await window.wardenTheme.instances.logs(instanceId)
 ```
 
 Available methods:
@@ -113,15 +113,15 @@ same-origin exact entry document that was opened, without a query or
 fragment, so a page cannot navigate to another origin or to a page with a
 different `requires` list.
 
-Each pack gets its own deterministic origin: `http://axolotl-theme.localhost:<port>`
-on Windows and `axolotl-theme://localhost:<port>` elsewhere, where the port is
+Each pack gets its own deterministic origin: `http://warden-theme.localhost:<port>`
+on Windows and `warden-theme://localhost:<port>` elsewhere, where the port is
 derived from the pack id. The protocol rejects a request whose port does not
 belong to the pack in its path, and installing a pack whose id would derive an
 already-used port is refused. Browser storage (`localStorage`,
 `sessionStorage`, IndexedDB) is therefore isolated per pack. Cross-origin
 reads of another pack's stylesheets or scripts are blocked by the browser;
 static assets are still public by nature, so do not put secrets in a pack
-archive. Keep persistent page state in `axolotlTheme.storage`.
+archive. Keep persistent page state in `wardenTheme.storage`.
 
 ## Limits
 
@@ -133,9 +133,9 @@ archive. Keep persistent page state in `axolotlTheme.storage`.
 | Stylesheet | 4 MiB per file |
 | Served asset | 64 MiB per response |
 
-Override with `AXOLOTL_THEME_MAX_ARCHIVE_MB`,
-`AXOLOTL_THEME_MAX_UNCOMPRESSED_MB` (both in megabytes), and
-`AXOLOTL_THEME_MAX_ENTRIES`.
+Override with `WARDEN_THEME_MAX_ARCHIVE_MB`,
+`WARDEN_THEME_MAX_UNCOMPRESSED_MB` (both in megabytes), and
+`WARDEN_THEME_MAX_ENTRIES`.
 
 ## Installing and exporting
 

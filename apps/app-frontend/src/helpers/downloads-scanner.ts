@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 export interface DownloadsScanLoopOptions<T> {
@@ -18,7 +18,7 @@ export interface MissingContentScannerSettings {
 
 type ScannerSettingsStorage = Pick<Storage, 'getItem' | 'setItem'>
 
-const MISSING_CONTENT_SCANNER_SETTINGS_KEY = 'axolotl-missing-content-scanner'
+const MISSING_CONTENT_SCANNER_SETTINGS_KEY = 'warden-missing-content-scanner'
 
 export function getMissingContentScannerSettings(
     storage: ScannerSettingsStorage = localStorage,

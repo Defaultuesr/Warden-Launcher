@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Construction and lifetime of the OpenTelemetry providers.
@@ -29,7 +29,7 @@ use opentelemetry_sdk::trace::{
 use super::config::{ObservabilityConfig, SamplerMode, SignalConfig};
 
 /// Instrumentation scope shared by every launcher signal.
-pub(crate) const SCOPE_NAME: &str = "axolotl-launcher";
+pub(crate) const SCOPE_NAME: &str = "warden-launcher";
 
 /// Owns the providers for as long as export should stay active.
 ///
@@ -288,7 +288,7 @@ mod tests {
         // Building an exporter must not contact the network; with a loopback
         // endpoint the provider builds and flushes without a live collector.
         let env = std::collections::HashMap::from([
-            ("AXOLOTL_OBSERVABILITY".to_owned(), "1".to_owned()),
+            ("WARDEN_OBSERVABILITY".to_owned(), "1".to_owned()),
             (
                 "OTEL_EXPORTER_OTLP_ENDPOINT".to_owned(),
                 "http://127.0.0.1:4318".to_owned(),

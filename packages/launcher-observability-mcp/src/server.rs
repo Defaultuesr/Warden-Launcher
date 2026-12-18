@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Loopback HTTP transport for the observability MCP.
@@ -213,7 +213,7 @@ impl ServerHandler for Handler {
     fn get_info(&self) -> ServerConfig {
         let mut info = ServerConfig::default();
         info.server_info = Implementation::new(
-            "axolotl-observability",
+            "warden-observability",
             self.shared.version.clone(),
         );
         info.capabilities =

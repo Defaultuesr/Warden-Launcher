@@ -1643,31 +1643,31 @@
         64,
         64
     ],
-    "entity/axolotl/axolotl_lucy": [
+    "entity/warden/warden_lucy": [
         1232,
         1152,
         64,
         64
     ],
-    "entity/axolotl/axolotl_gold": [
+    "entity/warden/warden_gold": [
         1296,
         1152,
         64,
         64
     ],
-    "entity/axolotl/axolotl_blue": [
+    "entity/warden/warden_blue": [
         1360,
         1152,
         64,
         64
     ],
-    "entity/axolotl/axolotl_wild": [
+    "entity/warden/warden_wild": [
         1424,
         1152,
         64,
         64
     ],
-    "entity/axolotl/axolotl_cyan": [
+    "entity/warden/warden_cyan": [
         1488,
         1152,
         64,
@@ -4685,31 +4685,31 @@
         32,
         32
     ],
-    "entity/axolotl/axolotl_cyan_baby": [
+    "entity/warden/warden_cyan_baby": [
         1920,
         1824,
         32,
         32
     ],
-    "entity/axolotl/axolotl_blue_baby": [
+    "entity/warden/warden_blue_baby": [
         1952,
         1824,
         32,
         32
     ],
-    "entity/axolotl/axolotl_wild_baby": [
+    "entity/warden/warden_wild_baby": [
         1984,
         1824,
         32,
         32
     ],
-    "entity/axolotl/axolotl_lucy_baby": [
+    "entity/warden/warden_lucy_baby": [
         2016,
         1824,
         32,
         32
     ],
-    "entity/axolotl/axolotl_gold_baby": [
+    "entity/warden/warden_gold_baby": [
         128,
         1840,
         32,
@@ -12635,13 +12635,13 @@
         16,
         16
     ],
-    "item/axolotl_bucket": [
+    "item/warden_bucket": [
         1312,
         2016,
         16,
         16
     ],
-    "item/axolotl_spawn_egg": [
+    "item/warden_spawn_egg": [
         1328,
         2016,
         16,

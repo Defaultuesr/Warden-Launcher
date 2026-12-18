@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use serde::Serialize;
@@ -13,7 +13,7 @@ pub struct LauncherInfo {
 impl LauncherInfo {
     pub fn new(version: impl Into<String>) -> Self {
         Self {
-            name: "Axolotl Launcher".into(),
+            name: "Warden Launcher".into(),
             version: version.into(),
             platform: std::env::consts::OS.into(),
         }

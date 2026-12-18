@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Unpacking a theme pack zip without trusting anything inside it.
@@ -63,14 +63,14 @@ impl ThemePackLimits {
         };
         Self {
             max_archive_bytes: read_mb(
-                "AXOLOTL_THEME_MAX_ARCHIVE_MB",
+                "WARDEN_THEME_MAX_ARCHIVE_MB",
                 default.max_archive_bytes,
             ),
             max_uncompressed_bytes: read_mb(
-                "AXOLOTL_THEME_MAX_UNCOMPRESSED_MB",
+                "WARDEN_THEME_MAX_UNCOMPRESSED_MB",
                 default.max_uncompressed_bytes,
             ),
-            max_entries: std::env::var("AXOLOTL_THEME_MAX_ENTRIES")
+            max_entries: std::env::var("WARDEN_THEME_MAX_ENTRIES")
                 .ok()
                 .and_then(|value| value.parse::<usize>().ok())
                 .filter(|value| *value > 0)
@@ -375,7 +375,7 @@ mod tests {
                     "id": "test-pack",
                     "name": {"en-US": "Test"},
                     "version": "1.0.0",
-                    "engines": {"axolotl": ">=1.0.0"},
+                    "engines": {"warden": ">=1.0.0"},
                     "capabilities": ["tokens"],
                     "tokens": {
                         "light": {"--surface-1": "#ffffff", "--surface-3": "#f5f5f5", "--color-text-primary": "#101215"},
@@ -449,7 +449,7 @@ mod tests {
                 "id": "test-pack",
                 "name": {"en-US": "Test"},
                 "version": "1.0.0",
-                "engines": {"axolotl": ">=1.0.0"},
+                "engines": {"warden": ">=1.0.0"},
                 "capabilities": ["tokens", "pages"],
                 "tokens": {
                     "light": {"--surface-1": "#ffffff", "--surface-3": "#f5f5f5", "--color-text-primary": "#101215"},

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::resources::ExportCategory;
@@ -232,7 +232,7 @@ const RULES: &[Rule] = &[
 ];
 
 const FORBIDDEN: &[&str] = &[
-    "**/.axolotl-export-*.tmp",
+    "**/.warden-export-*.tmp",
     "assets/",
     "versions/",
     "libraries/",
@@ -259,7 +259,7 @@ const FORBIDDEN: &[&str] = &[
     "accounts.json",
     "launcher_accounts.json",
     "launcher_profiles.json",
-    ".axolotl/",
+    ".warden/",
     ".theseus/",
 ];
 

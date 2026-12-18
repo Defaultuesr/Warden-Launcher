@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Metadata reachability uses only local files and read-only channel databases.
@@ -202,7 +202,7 @@ impl References {
         match parts.as_slice() {
             ["versions", version, name] => (name == &format!("{version}.jar")
                 || name == &format!("{version}.json")
-                || name == &format!("{version}.json.axolotl-format"))
+                || name == &format!("{version}.json.warden-format"))
                 .then_some(false),
             ["natives", _, ..] => Some(false),
             ["libraries", ..]

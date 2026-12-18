@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import {
@@ -31,7 +31,7 @@ export type GradientTextLabState = {
 
 type StorageLike = Pick<Storage, 'getItem' | 'setItem'>
 
-export const GRADIENT_TEXT_STORAGE_KEY = 'axolotl.lab.gradient-text.v1'
+export const GRADIENT_TEXT_STORAGE_KEY = 'warden.lab.gradient-text.v1'
 
 export function createDefaultGradientTextState(): GradientTextLabState {
     return {

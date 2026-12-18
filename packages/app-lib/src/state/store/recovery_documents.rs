@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Immutable filesystem recovery payloads selected by compact core decisions.
@@ -632,7 +632,7 @@ async fn write_inner<T: Serialize>(
                 {
                     profile_storage = Some(base);
                     boundary = actual.clone();
-                    directory = actual.join(".axolotl/operations");
+                    directory = actual.join(".warden/operations");
                 }
             }
         }
@@ -1443,7 +1443,7 @@ pub(crate) async fn rebind_copied_history(
                         profile,
                     )
                     .ok()?
-                    .join(".axolotl/operations")
+                    .join(".warden/operations")
                     .join(filename);
                     old_path.ends_with(profiles_dir.join(&relative)).then(
                         || {
@@ -1724,7 +1724,7 @@ pub(crate) async fn restore_references(
                             .is_symlink()
                     {
                         boundary = actual.clone();
-                        destination = actual.join(".axolotl/operations");
+                        destination = actual.join(".warden/operations");
                     }
                 }
             }
@@ -2040,7 +2040,7 @@ mod tests {
      {
         let (root, pool, profile) = removal_fixture().await;
         let previous = tempfile::tempdir().unwrap();
-        let managed = profile.join(".axolotl/operations");
+        let managed = profile.join(".warden/operations");
         let external = Path::new(crate::state::layout::EXTERNAL_OPERATIONS)
             .join(crate::state::instances::manifest::id_key("other"))
             .join("operations");
@@ -2053,7 +2053,7 @@ mod tests {
             (
                 "managed",
                 "first",
-                PathBuf::from("profiles/first/.axolotl/operations"),
+                PathBuf::from("profiles/first/.warden/operations"),
                 false,
                 false,
             ),
@@ -2061,14 +2061,14 @@ mod tests {
             (
                 "pending",
                 "first",
-                PathBuf::from("profiles/first/.axolotl/operations"),
+                PathBuf::from("profiles/first/.warden/operations"),
                 true,
                 false,
             ),
             (
                 "corrupt",
                 "first",
-                PathBuf::from("profiles/first/.axolotl/operations"),
+                PathBuf::from("profiles/first/.warden/operations"),
                 false,
                 true,
             ),
@@ -2111,7 +2111,7 @@ mod tests {
 
         let next = tempfile::tempdir().unwrap();
         let relative =
-            Path::new("profiles/first/.axolotl/operations/managed.json");
+            Path::new("profiles/first/.warden/operations/managed.json");
         let next_path = next.path().join(relative);
         let hash: String = sqlx::query_scalar(
             "SELECT sha256 FROM main.operation_publications WHERE id='managed'",
@@ -2238,7 +2238,7 @@ mod tests {
         let new_file =
             resolve_path(&portable, source.path(), destination.path()).unwrap();
         let legacy =
-            tokio::fs::canonicalize(profile.join(".axolotl/operations"))
+            tokio::fs::canonicalize(profile.join(".warden/operations"))
                 .await
                 .unwrap()
                 .join("legacy.json");
@@ -2846,7 +2846,7 @@ mod tests {
                     .join(crate::state::layout::EXTERNAL_OPERATIONS)
             )
         );
-        assert!(!external.path().join(".axolotl").exists());
+        assert!(!external.path().join(".warden").exists());
     }
 }
 

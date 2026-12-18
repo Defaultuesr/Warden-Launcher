@@ -1,9 +1,9 @@
 # SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 {
-  description = "Axolotl Launcher: Your last launcher.";
+  description = "Warden Launcher: Your last launcher.";
 
   nixConfig = {
     extra-substituters = [
@@ -37,8 +37,8 @@
           default = pkgs.callPackage ./nix/devShell.nix { inherit inputs; };
         }) legacyPackages;
         packages = builtins.mapAttrs (system: pkgs: rec {
-          default = axolotl-launcher;
-          axolotl-launcher = pkgs.callPackage ./nix/package.nix { inherit inputs; };
+          default = warden-launcher;
+          warden-launcher = pkgs.callPackage ./nix/package.nix { inherit inputs; };
         }) legacyPackages;
         homeModules = import ./nix/home-module.nix { inherit inputs legacyPackages; };
       }

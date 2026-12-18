@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Complete, bounded recovery copies. Healthy SQL always remains authoritative.
@@ -14,7 +14,7 @@ use sqlx::SqlitePool;
 use std::io::{Read, Write};
 use std::path::Path;
 
-const PROTOCOL: &str = "axolotl-instance-recovery";
+const PROTOCOL: &str = "warden-instance-recovery";
 const SHARD_BYTES: usize = 1024 * 1024;
 const MAX_TOTAL_BYTES: usize = 64 * 1024 * 1024;
 const MAX_SHARDS: usize = 4096;
@@ -90,7 +90,7 @@ pub(crate) async fn publish(
                     mark_unrepresentable(&target, id, revision).await?;
                     if let Some(path)=super::adapters::sqlite::instance_rows::get_instance_path_by_id(id,pool).await? {
                         let profile=dirs.instances_dir().join(path);
-                        let mirror=profile.join(".axolotl/recovery");
+                        let mirror=profile.join(".warden/recovery");
                         if let Ok(canonical)=tokio::fs::canonicalize(&profile).await
                             && canonical.starts_with(tokio::fs::canonicalize(dirs.instances_dir()).await?)
                             && managed_destination(&canonical,&mirror).await?
@@ -113,7 +113,7 @@ pub(crate) async fn publish(
             mirror = Some(
                 dirs.instances_dir()
                     .join(&metadata.instance.path)
-                    .join(".axolotl/recovery"),
+                    .join(".warden/recovery"),
             );
         }
         let generation = uuid::Uuid::new_v4().to_string();
@@ -383,7 +383,7 @@ pub(crate) async fn tombstone(
     {
         let profile = dirs.instances_dir().join(&metadata.instance.path);
         if let Ok(canonical) = tokio::fs::canonicalize(&profile).await {
-            let mirror = profile.join(".axolotl/recovery");
+            let mirror = profile.join(".warden/recovery");
             let root = match tokio::fs::canonicalize(dirs.instances_dir()).await
             {
                 Ok(root) => Some(root),
@@ -797,7 +797,7 @@ mod tests {
         assert_eq!(saved.metadata.instance.id, "one");
         assert!(
             dirs.instances_dir()
-                .join("one/.axolotl/recovery/recovery.json")
+                .join("one/.warden/recovery/recovery.json")
                 .is_file()
         );
         let recovery = databases::open_recovery(root.path()).await.unwrap();
@@ -895,7 +895,7 @@ mod tests {
             .unwrap();
         publish(&dirs, &pool, "one").await.unwrap();
         assert!(read(root.path(), "one").await.unwrap().is_some());
-        assert!(!dirs.instances_dir().join("one/.axolotl").exists());
+        assert!(!dirs.instances_dir().join("one/.warden").exists());
         assert!(std::fs::read_dir(external.path()).unwrap().next().is_none());
     }
     #[tokio::test]

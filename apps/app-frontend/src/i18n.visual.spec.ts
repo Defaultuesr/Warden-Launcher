@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { expect, it } from 'vitest'
@@ -32,5 +32,5 @@ it('reuses a cached explicit preference before the database becomes available', 
     await setAppLocale('en-US')
     await initializeLocale()
     expect(i18n.global.locale.value).toBe('de-DE')
-    localStorage.removeItem('axolotl.startup-locale')
+    localStorage.removeItem('warden.startup-locale')
 })

@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::data::ModLoader;
@@ -1515,7 +1515,7 @@ mod tests {
             assert_eq!(get_full_path(&instance.id).await.unwrap(), game_dir);
             write_world(&game_dir, 1_900_000_000_000 - index as i64 * 100_000);
             if label == "managed" {
-                // Axolotl's instance timestamp can be newer even when a
+                // Warden's instance timestamp can be newer even when a
                 // linked world has been played more recently through PCL.
                 sqlx::query(
                     "UPDATE instances SET last_played = ? WHERE id = ?",

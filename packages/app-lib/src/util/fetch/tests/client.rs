@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Fetch client tests.
@@ -489,8 +489,8 @@ async fn custom_connect_proxy_multiplexes_native_asset_batch_and_preserves_direc
 #[tokio::test]
 async fn detected_system_proxy_preserves_reqwest_and_native_http2_and_no_proxy_bypass()
  {
-    const CHILD_URL: &str = "AXOLOTL_H2_SYSTEM_TEST_URL";
-    const CHILD_BYPASS: &str = "AXOLOTL_H2_SYSTEM_TEST_BYPASS";
+    const CHILD_URL: &str = "WARDEN_H2_SYSTEM_TEST_URL";
+    const CHILD_BYPASS: &str = "WARDEN_H2_SYSTEM_TEST_BYPASS";
     if let Ok(url) = std::env::var(CHILD_URL) {
         let bypass = std::env::var(CHILD_BYPASS).unwrap() == "true";
         let clients =
@@ -541,7 +541,7 @@ async fn detected_system_proxy_preserves_reqwest_and_native_http2_and_no_proxy_b
                 if bypass {
                     "127.0.0.1"
                 } else {
-                    "axolotl-do-not-bypass.invalid"
+                    "warden-do-not-bypass.invalid"
                 },
             );
         }

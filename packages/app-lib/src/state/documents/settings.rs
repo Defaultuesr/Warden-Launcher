@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! The launcher's own settings live in eight documents rather than one: the
@@ -3444,7 +3444,7 @@ mod tests {
             &beta_handle,
             &beta,
             &crate::util::fetch::IoSemaphore(tokio::sync::Semaphore::new(1)),
-            "red.ghs.axolotl",
+            "red.ghs.warden",
         )
         .await
         .expect("initializing Beta must not write a Release-only instance ID");
@@ -3588,7 +3588,7 @@ mod tests {
             &handle,
             &pool,
             &crate::util::fetch::IoSemaphore(tokio::sync::Semaphore::new(1)),
-            "red.ghs.axolotl",
+            "red.ghs.warden",
         )
         .await
         .expect("directory initialization ignores unrelated snapshot fields");

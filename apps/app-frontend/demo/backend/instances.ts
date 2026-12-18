@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import type { GameInstance, InstanceLoader } from '@/helpers/types'
@@ -12,7 +12,7 @@ const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 
 /** Where app-lib keeps instances on macOS (packages/app-lib/src/state/dirs.rs). */
-const PROFILES_DIR = '/Users/steve/Library/Application Support/red.ghs.axolotl/profiles'
+const PROFILES_DIR = '/Users/steve/Library/Application Support/red.ghs.warden/profiles'
 
 function ago(offsetMs: number) {
     return new Date(Date.now() - offsetMs)

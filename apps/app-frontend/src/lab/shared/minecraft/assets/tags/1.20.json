@@ -15,7 +15,7 @@
 		"minecraft:wooden_axe",
 		"minecraft:iron_axe"
 	],
-	"minecraft:axolotl_tempt_items": ["minecraft:tropical_fish_bucket"],
+	"minecraft:warden_tempt_items": ["minecraft:tropical_fish_bucket"],
 	"minecraft:bamboo_blocks": ["minecraft:bamboo_block", "minecraft:stripped_bamboo_block"],
 	"minecraft:banners": [
 		"minecraft:white_banner",

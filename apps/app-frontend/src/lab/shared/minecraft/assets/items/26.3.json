@@ -5918,8 +5918,8 @@
             "texture": "fae5d85a0ddcdeec.png"
         },
         {
-            "id": "minecraft:axolotl_bucket",
-            "readable": "Bucket of Axolotl",
+            "id": "minecraft:warden_bucket",
+            "readable": "Bucket of Warden",
             "texture": "2ba8a52ff0c780d2.png"
         },
         {
@@ -7793,8 +7793,8 @@
             "texture": "34925fca6428c073.png"
         },
         {
-            "id": "minecraft:axolotl_spawn_egg",
-            "readable": "Axolotl Spawn Egg",
+            "id": "minecraft:warden_spawn_egg",
+            "readable": "Warden Spawn Egg",
             "texture": "0822f20bd4b86ca1.png"
         },
         {

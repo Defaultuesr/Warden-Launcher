@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -312,7 +312,7 @@ const messages = defineMessages({
     portHint: {
         id: 'app.multiplayer.hongshi.port-hint',
         defaultMessage:
-            'Open a world to LAN. Axolotl will detect the port automatically; external games can use a manual port.',
+            'Open a world to LAN. Warden will detect the port automatically; external games can use a manual port.',
     },
     node: { id: 'app.multiplayer.hongshi.node', defaultMessage: 'Relay node' },
     customNode: { id: 'app.multiplayer.hongshi.node-custom', defaultMessage: 'Custom relay' },
@@ -404,8 +404,8 @@ const {
     updateTerracotta,
 } = useMultiplayerSession()
 
-const providerStorageKey = 'axolotl-multiplayer-provider'
-const nodeStorageKey = 'axolotl-hongshi-node'
+const providerStorageKey = 'warden-multiplayer-provider'
+const nodeStorageKey = 'warden-hongshi-node'
 const route = useRoute()
 const storedProvider =
     typeof route.query.provider === 'string'

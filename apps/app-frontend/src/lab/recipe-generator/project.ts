@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import type { BrewingState, RecipeGeneratorStore, RecipeState } from './types.ts'
@@ -9,7 +9,7 @@ import {
     LATEST_JAVA_VERSION,
 } from './versions.ts'
 
-export const RECIPE_PROJECT_STORAGE_KEY = 'axolotl.lab.recipe-generator.v1'
+export const RECIPE_PROJECT_STORAGE_KEY = 'warden.lab.recipe-generator.v1'
 
 export function createBrewingState(): BrewingState {
     return {

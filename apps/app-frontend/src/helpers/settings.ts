@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 /**
@@ -90,8 +90,8 @@ export async function setUpdatePreferences(preferences: UpdatePreferences): Prom
 export type BrowseContentSource =
     'all' | 'modrinth' | 'curseforge' | 'mcarchive' | 'planet_minecraft'
 
-const BROWSE_CONTENT_SOURCE_STORAGE_KEY = 'axolotl-browse-content-source'
-const BROWSE_DEFAULT_INSTANCE_STORAGE_KEY = 'axolotl-browse-default-instance'
+const BROWSE_CONTENT_SOURCE_STORAGE_KEY = 'warden-browse-content-source'
+const BROWSE_DEFAULT_INSTANCE_STORAGE_KEY = 'warden-browse-default-instance'
 
 export function getLastBrowseContentSource(): BrowseContentSource | null {
     const value = localStorage.getItem(BROWSE_CONTENT_SOURCE_STORAGE_KEY)

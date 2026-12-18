@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <template>
@@ -278,7 +278,7 @@ function main() {
 
     let mixer: THREE.AnimationMixer | undefined
     async function load() {
-        const axlGLTF = await loadGLTF('/models/axolotl.gltf')
+        const axlGLTF = await loadGLTF('/models/warden.gltf')
         if (disposed) {
             disposeObject(axlGLTF.scene)
             return

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::{plans::OperationDraft, *};
@@ -153,7 +153,7 @@ fn probe_parent(mut parent: &Path) -> std::io::Result<()> {
         return Err(std::io::ErrorKind::PermissionDenied.into());
     }
     tempfile::Builder::new()
-        .prefix(".axolotl-write-check-")
+        .prefix(".warden-write-check-")
         .tempfile_in(parent)?
         .close()
 }

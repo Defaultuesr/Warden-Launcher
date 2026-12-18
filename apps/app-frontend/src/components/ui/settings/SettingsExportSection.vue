@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -43,8 +43,8 @@ const queryClient = useQueryClient()
 const emit = defineEmits<{ changed: [] }>()
 
 const EXPORT_FILE_NAMES: Record<SettingsExportKind, string> = {
-    effective: 'Axolotl Launcher settings',
-    patch: 'Axolotl Launcher settings patch',
+    effective: 'Warden Launcher settings',
+    patch: 'Warden Launcher settings patch',
 }
 
 type SettingsOperation = SettingsExportKind | 'cleanup' | 'import'

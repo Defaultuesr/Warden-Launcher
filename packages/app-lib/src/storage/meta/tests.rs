@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::*;
@@ -442,7 +442,7 @@ async fn cleanup_removes_version_format_markers_and_empty_folders() {
     for (name, bytes) in [
         ("old.jar", 12),
         ("old.json", 8),
-        ("old.json.axolotl-format", 1),
+        ("old.json.warden-format", 1),
     ] {
         fs::write(version.join(name), vec![0; bytes]).await.unwrap();
     }
@@ -481,7 +481,7 @@ async fn an_orphaned_format_marker_can_be_cleaned_without_touching_user_files()
     let directories = directories(temp.path());
     let version = directories.metadata_dir().join("versions/old");
     fs::create_dir_all(&version).await.unwrap();
-    fs::write(version.join("old.json.axolotl-format"), "1")
+    fs::write(version.join("old.json.warden-format"), "1")
         .await
         .unwrap();
     fs::write(version.join("user-notes.txt"), "keep")

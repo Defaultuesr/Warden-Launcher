@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Sync LobeHub models
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Checkout Axolotl Launcher
+      - name: Checkout Warden Launcher
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -43,7 +43,7 @@ jobs:
       - name: Generate model catalog
         run: >-
           node --disable-warning=ExperimentalWarning --experimental-vm-modules
-          scripts/axolotl/sync-lobehub-models.mjs
+          scripts/warden/sync-lobehub-models.mjs
           --upstream "$RUNNER_TEMP/lobehub"
           --commit "${{ steps.upstream.outputs.sha }}"
 

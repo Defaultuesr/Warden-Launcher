@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -36,7 +36,7 @@ const messages = defineMessages({
     intro: {
         id: 'app.privacy-consent.intro',
         defaultMessage:
-            'Choose what Axolotl may send or display. Nothing is sent until you confirm these choices.',
+            'Choose what Warden may send or display. Nothing is sent until you confirm these choices.',
     },
     telemetry: {
         id: 'app.privacy-consent.telemetry',

@@ -21,7 +21,7 @@
       "icons/128x128@2x.png",
       "icons/icon.icns",
       "icons/icon.ico",
-      "icons/AxolotlAssets.car"
+      "icons/WardenAssets.car"
     ],
     "windows": {
       "nsis": {
@@ -64,21 +64,21 @@
       },
       {
         "ext": ["litematic", "schem", "schematic"],
-        "name": "AxolotlSchematic",
+        "name": "WardenSchematic",
         "description": "Minecraft schematic",
         "role": "Editor",
-        "mimeType": "application/x-axolotl-schematic"
+        "mimeType": "application/x-warden-schematic"
       }
     ]
   },
-  "productName": "Axolotl Launcher",
+  "productName": "Warden Launcher",
   "version": "../app-frontend/package.json",
-  "mainBinaryName": "Axolotl Launcher",
-  "identifier": "red.ghs.axolotl",
+  "mainBinaryName": "Warden Launcher",
+  "identifier": "red.ghs.warden",
   "plugins": {
     "deep-link": {
       "desktop": {
-        "schemes": ["axolotl"]
+        "schemes": ["warden"]
       },
       "mobile": []
     }
@@ -93,7 +93,7 @@
         "fullscreen": false,
         "height": 800,
         "resizable": true,
-        "title": "Axolotl Launcher",
+        "title": "Warden Launcher",
         "label": "main",
         "width": 1280,
         "minHeight": 700,
@@ -126,15 +126,15 @@
           "data:",
           "https://cdn-raw.modrinth.com/fonts/",
           "https://cdn.modrinth.com/fonts/",
-          "axolotl-theme:",
-          "http://axolotl-theme.localhost:*"
+          "warden-theme:",
+          "http://warden-theme.localhost:*"
         ],
-        "img-src": "https: 'unsafe-inline' 'self' asset: http://asset.localhost http://textures.minecraft.net blob: data: axolotl-theme: http://axolotl-theme.localhost:*",
-        "style-src": "'unsafe-inline' 'self' axolotl-theme: http://axolotl-theme.localhost:*",
+        "img-src": "https: 'unsafe-inline' 'self' asset: http://asset.localhost http://textures.minecraft.net blob: data: warden-theme: http://warden-theme.localhost:*",
+        "style-src": "'unsafe-inline' 'self' warden-theme: http://warden-theme.localhost:*",
         "script-src": "'self' 'unsafe-eval' 'wasm-unsafe-eval'",
         "worker-src": "'self' blob:",
-        "frame-src": "https://www.youtube.com https://www.youtube-nocookie.com https://discord.com 'self' http://axolotl-skin.localhost axolotl-skin://localhost",
-        "media-src": "'self' data: blob: https://*.githubusercontent.com axolotl-theme: http://axolotl-theme.localhost:*"
+        "frame-src": "https://www.youtube.com https://www.youtube-nocookie.com https://discord.com 'self' http://warden-skin.localhost warden-skin://localhost",
+        "media-src": "'self' data: blob: https://*.githubusercontent.com warden-theme: http://warden-theme.localhost:*"
       },
       "csp": {
         "default-src": "'self' customprotocol: asset:",
@@ -144,15 +144,15 @@
           "data:",
           "https://cdn-raw.modrinth.com/fonts/",
           "https://cdn.modrinth.com/fonts/",
-          "axolotl-theme:",
-          "http://axolotl-theme.localhost:*"
+          "warden-theme:",
+          "http://warden-theme.localhost:*"
         ],
-        "img-src": "https: 'unsafe-inline' 'self' asset: http://asset.localhost http://textures.minecraft.net blob: data: axolotl-theme: http://axolotl-theme.localhost:*",
-        "style-src": "'unsafe-inline' 'self' axolotl-theme: http://axolotl-theme.localhost:*",
+        "img-src": "https: 'unsafe-inline' 'self' asset: http://asset.localhost http://textures.minecraft.net blob: data: warden-theme: http://warden-theme.localhost:*",
+        "style-src": "'unsafe-inline' 'self' warden-theme: http://warden-theme.localhost:*",
         "script-src": "'self' 'unsafe-eval' 'wasm-unsafe-eval'",
         "worker-src": "'self' blob:",
-        "frame-src": "https://www.youtube.com https://www.youtube-nocookie.com https://discord.com 'self' axolotl-skin://localhost http://axolotl-skin.localhost",
-        "media-src": "'self' data: blob: https://*.githubusercontent.com axolotl-theme: http://axolotl-theme.localhost:*"
+        "frame-src": "https://www.youtube.com https://www.youtube-nocookie.com https://discord.com 'self' warden-skin://localhost http://warden-skin.localhost",
+        "media-src": "'self' data: blob: https://*.githubusercontent.com warden-theme: http://warden-theme.localhost:*"
       }
     }
   }

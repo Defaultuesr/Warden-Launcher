@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Installing, listing, resolving and removing theme packs on disk.
@@ -76,8 +76,8 @@ pub async fn install(
                 if !manifest.supports_launcher(&super::launcher_version()) {
                     let _ = std::fs::remove_dir_all(&staging_for_task);
                     return Err(ErrorKind::InputError(format!(
-                        "Theme pack {} requires Axolotl {} and this launcher does not satisfy it",
-                        manifest.id, manifest.engines.axolotl
+                        "Theme pack {} requires Warden {} and this launcher does not satisfy it",
+                        manifest.id, manifest.engines.warden
                     ))
                     .into());
                 }
@@ -283,7 +283,7 @@ pub async fn remove(
     Ok(true)
 }
 
-/// Resolves a file the pack is allowed to serve over `axolotl-theme`, and
+/// Resolves a file the pack is allowed to serve over `warden-theme`, and
 /// reports whether it is one of the pack's declared entry points.
 pub fn asset_path(
     storage: &ThemePackStorage,
@@ -346,7 +346,7 @@ mod tests {
                     "id": "{id}",
                     "name": {{"en-US": "Test"}},
                     "version": "1.0.0",
-                    "engines": {{"axolotl": ">=1.0.0"}},
+                    "engines": {{"warden": ">=1.0.0"}},
                     "capabilities": ["tokens"]
                 }}"##
             ),
@@ -414,7 +414,7 @@ mod tests {
                 .unwrap();
             zip.write_all(
                 format!(
-                    r##"{{"schemaVersion":1,"id":"{id}","name":{{"en-US":"Test"}},"version":"1.0.0","engines":{{"axolotl":">=1.0.0"}},"capabilities":["tokens"],"tokens":{{"light":{{"--surface-1":"#ffffff","--surface-3":"#f5f5f5","--color-text-primary":"#101215"}},"dark":{{"--surface-1":"#101215","--surface-3":"#262b34","--color-text-primary":"#eceff4"}}}}}}"##
+                    r##"{{"schemaVersion":1,"id":"{id}","name":{{"en-US":"Test"}},"version":"1.0.0","engines":{{"warden":">=1.0.0"}},"capabilities":["tokens"],"tokens":{{"light":{{"--surface-1":"#ffffff","--surface-3":"#f5f5f5","--color-text-primary":"#101215"}},"dark":{{"--surface-1":"#101215","--surface-3":"#262b34","--color-text-primary":"#eceff4"}}}}}}"##
                 )
                 .as_bytes(),
             )
@@ -459,7 +459,7 @@ mod tests {
                     "id": "archive-pack",
                     "name": {"en-US": "Archive"},
                     "version": "1.0.0",
-                    "engines": {"axolotl": ">=1.0.0"},
+                    "engines": {"warden": ">=1.0.0"},
                     "capabilities": ["tokens"],
                     "tokens": {
                         "light": {"--surface-1": "#ffffff", "--surface-3": "#f5f5f5", "--color-text-primary": "#101215"},

@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 {
@@ -11,9 +11,9 @@
 }:
 (
   let
-    axolotl = callPackage ./axolotl.nix { inherit inputs; };
+    warden = callPackage ./warden.nix { inherit inputs; };
     update-gradle-deps = writeShellScriptBin "update-gradle-deps" ''
-      ${axolotl.mitmCache.updateScript}
+      ${warden.mitmCache.updateScript}
     '';
     update-pnpm-deps = writeShellScriptBin "update-pnpm-deps" (builtins.readFile ./update-pnpm-deps.sh);
   in

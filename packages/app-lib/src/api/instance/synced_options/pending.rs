@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::orchestration::{SyncedOptionJoinResolution, synced_options_path};
@@ -25,7 +25,7 @@ pub(super) struct PendingChange {
     pub action: PendingAction,
 }
 
-const PROTOCOL: &str = "axolotl-sync-pending";
+const PROTOCOL: &str = "warden-sync-pending";
 const MAX_PENDING_BYTES: u64 = 4 * 1024 * 1024;
 
 fn document(

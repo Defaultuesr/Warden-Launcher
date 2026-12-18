@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { invoke } from '@/helpers/invoke'
@@ -12,7 +12,7 @@ export type ThemePackManifest = {
     name: Record<string, string>
     version: string
     description: Record<string, string>
-    engines: { axolotl: string }
+    engines: { warden: string }
     capabilities: ThemePackCapability[]
     tokens: { light: Record<string, string>; dark: Record<string, string> }
     styles: string[]
@@ -179,7 +179,7 @@ export type ThemePackNavPage = {
 }
 
 /** Fired whenever the active theme source changes so the shell can re-read nav pages. */
-export const THEME_SOURCE_CHANGED_EVENT = 'axolotl-theme-source-changed'
+export const THEME_SOURCE_CHANGED_EVENT = 'warden-theme-source-changed'
 
 export function notifyThemeSourceChanged(source: string): void {
     window.dispatchEvent(new CustomEvent(THEME_SOURCE_CHANGED_EVENT, { detail: source }))
@@ -263,8 +263,8 @@ export function themePackPort(packId: string): number {
 export function themePackOrigin(packId: string): string {
     const port = themePackPort(packId)
     return navigator.userAgent.includes('Windows')
-        ? `http://axolotl-theme.localhost:${port}`
-        : `axolotl-theme://localhost:${port}`
+        ? `http://warden-theme.localhost:${port}`
+        : `warden-theme://localhost:${port}`
 }
 
 /**

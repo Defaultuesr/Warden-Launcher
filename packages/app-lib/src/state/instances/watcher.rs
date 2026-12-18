@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::State;
@@ -1321,9 +1321,9 @@ mod config_file_name_tests {
 
     #[test]
     fn recognizes_sync_config_files_but_not_other_instance_events() {
-        assert!(is_config_sync_file_name(OsStr::new("axolotl_config.json")));
+        assert!(is_config_sync_file_name(OsStr::new("warden_config.json")));
         assert!(is_config_sync_file_name(OsStr::new(
-            "axolotl_config.json.tmp"
+            "warden_config.json.tmp"
         )));
         assert!(!is_config_sync_file_name(OsStr::new("mods")));
         assert!(!is_config_sync_file_name(OsStr::new("servers.dat")));

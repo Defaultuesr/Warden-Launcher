@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import type { CurseForgeCapability } from '@/helpers/curseforge'
@@ -169,22 +169,22 @@ async function documents(
 export const discoverHandlers: Handlers = {
     'plugin:curseforge|curseforge_capability': () => curseForge,
     'plugin:planet-minecraft|planet_minecraft_connector_available': () => false,
-    'plugin:axolotl-resources|resource_favorites': () => [],
+    'plugin:warden-resources|resource_favorites': () => [],
     // Favorites are not recorded in the demo, so groups stay empty and writes are no-ops.
-    'plugin:axolotl-resources|resource_favorite_groups': () => ({
+    'plugin:warden-resources|resource_favorite_groups': () => ({
         groups: [],
         memberships: [],
     }),
-    'plugin:axolotl-resources|resource_favorite_group_create': ({ name }) => ({
+    'plugin:warden-resources|resource_favorite_group_create': ({ name }) => ({
         id: `demo-favorite-group-${String(name)}`,
         name: String(name),
     }),
-    'plugin:axolotl-resources|resource_favorite_group_rename': ({ id, newName }) => ({
+    'plugin:warden-resources|resource_favorite_group_rename': ({ id, newName }) => ({
         id: String(id),
         name: String(newName),
     }),
-    'plugin:axolotl-resources|resource_favorite_group_delete': () => undefined,
-    'plugin:axolotl-resources|resource_favorite_group_update_memberships': () => undefined,
+    'plugin:warden-resources|resource_favorite_group_delete': () => undefined,
+    'plugin:warden-resources|resource_favorite_group_update_memberships': () => undefined,
     // Schematic sites are not recorded: they answer like sources the launcher cannot reach.
     'plugin:schematics|schematics_list': ({ sources }): SchematicPage => ({
         items: [],
@@ -201,15 +201,15 @@ export const discoverHandlers: Handlers = {
         flowId: null,
         authorization: null,
     }),
-    'plugin:axolotl-resources|resource_search': ({ requestId, query, cursor }) =>
+    'plugin:warden-resources|resource_search': ({ requestId, query, cursor }) =>
         search(String(requestId), query as ResourceSearchQuery, (cursor as string | null) ?? null),
-    'plugin:axolotl-resources|resource_locate': async ({ locator }) =>
+    'plugin:warden-resources|resource_locate': async ({ locator }) =>
         projectDocument(await requireProject(String(locator))),
-    'plugin:axolotl-resources|resource_project_documents': ({ projectIds }) =>
+    'plugin:warden-resources|resource_project_documents': ({ projectIds }) =>
         documents(projectIds as string[], projectDocument),
-    'plugin:axolotl-resources|resource_project_protocol': ({ locators }) =>
+    'plugin:warden-resources|resource_project_protocol': ({ locators }) =>
         documents(locators as string[], projectDocumentV3),
-    'plugin:axolotl-resources|resource_release_documents': async ({ releaseIds, projectId }) => {
+    'plugin:warden-resources|resource_release_documents': async ({ releaseIds, projectId }) => {
         const ids = releaseIds as string[]
         const owners = new Set([
             ...(projectId ? [String(projectId)] : []),
@@ -226,7 +226,7 @@ export const discoverHandlers: Handlers = {
             ),
         )
     },
-    'plugin:axolotl-resources|resource_list_releases': async ({
+    'plugin:warden-resources|resource_list_releases': async ({
         requestId,
         reference,
         locator,
@@ -242,7 +242,7 @@ export const discoverHandlers: Handlers = {
             exhaustedSources: [],
         }
     },
-    'plugin:axolotl-resources|resource_get_changelog': async ({ releaseRef }) => {
+    'plugin:warden-resources|resource_get_changelog': async ({ releaseRef }) => {
         const reference = releaseRef as SourceReleaseRef
         const project = await requireProject(reference.project.projectId)
         const version = project.versions.find((entry) => entry.id === reference.releaseId)
@@ -257,7 +257,7 @@ export const discoverHandlers: Handlers = {
         const project = await recordedProject(String(id))
         return project ? teamMembers(project) : []
     },
-    'plugin:axolotl-resources|resource_get': async ({ reference, locator }): Promise<Resource> => {
+    'plugin:warden-resources|resource_get': async ({ reference, locator }): Promise<Resource> => {
         const metadata = projectMetadata(await referencedProject(reference, locator))
         return {
             id: null,

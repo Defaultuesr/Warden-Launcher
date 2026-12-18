@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! The OS credential store boundary. New account writes have no SQL or file
@@ -30,7 +30,7 @@ use super::Handle;
 const MOST: usize = if cfg!(windows) { 1280 } else { 8192 };
 
 /// What every key the launcher stores starts with.
-const PREFIX: &str = "axolotl-account";
+const PREFIX: &str = "warden-account";
 
 /// The name this run's entries are stored under, once the data directory it
 /// belongs to is known.
@@ -857,8 +857,8 @@ mod tests {
     /// neither puts its own path into the name.
     #[test]
     fn a_data_directory_names_its_own_entries() {
-        let release = Path::new("/home/player/.local/share/axolotl");
-        let branch = Path::new("/home/player/.local/share/axolotl-branch");
+        let release = Path::new("/home/player/.local/share/warden");
+        let branch = Path::new("/home/player/.local/share/warden-branch");
 
         assert_eq!(namespace_of(release), namespace_of(release));
         assert_ne!(namespace_of(release), namespace_of(branch));

@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -35,7 +35,7 @@ const { formatMessage } = useVIntl()
 const messages = defineMessages({
     unknownTitle: {
         id: 'app.update-announcement.unknown-title',
-        defaultMessage: 'Axolotl Launcher was updated',
+        defaultMessage: 'Warden Launcher was updated',
     },
     unknownBody: {
         id: 'app.update-announcement.unknown-body',

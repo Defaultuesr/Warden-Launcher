@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::*;
@@ -433,7 +433,7 @@ async fn legacy_repository_and_launcher_files_are_classified_without_root_wrappe
  {
     let temp = tempfile::tempdir().unwrap();
     let directories = DirectoryInfo {
-        settings_dir: temp.path().join("red.ghs.axolotl"),
+        settings_dir: temp.path().join("red.ghs.warden"),
         config_dir: temp.path().join("data"),
         app_identifier: "test".into(),
     };

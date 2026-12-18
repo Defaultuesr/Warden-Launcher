@@ -1,37 +1,37 @@
 <!-- SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors -->
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <div align="center">
-  <!-- <img src="./apps/app/icons/128x128.png" width="128" height="128" alt="Axolotl Launcher Logo" /> -->
-  <img src="./.github/assets/axolotl_cover.png" height="512" alt="Axolotl Launcher" />
-  <h1>Axolotl Launcher</h1>
+  <!-- <img src="./apps/app/icons/128x128.png" width="128" height="128" alt="Warden Launcher Logo" /> -->
+  <img src="./.github/assets/warden_cover.png" height="512" alt="Warden Launcher" />
+  <h1>Warden Launcher</h1>
   <p><strong>次世代 Minecraft 桌面客户端，全能、美观、全平台覆盖。</strong></p>
 
   <p>
-    <a href="https://github.com/Axolotl-Launcher/Axolotl/actions">
-      <img src="https://img.shields.io/github/actions/workflow/status/Axolotl-Launcher/Axolotl/axolotl-ci.yml?style=for-the-badge&logo=github" alt="Desktop CI" />
+    <a href="https://github.com/Warden-Launcher/Warden/actions">
+      <img src="https://img.shields.io/github/actions/workflow/status/Warden-Launcher/Warden/warden-ci.yml?style=for-the-badge&logo=github" alt="Desktop CI" />
     </a>
-    <a href="https://github.com/Axolotl-Launcher/Axolotl/releases">
-      <img src="https://img.shields.io/github/downloads/Axolotl-Launcher/Axolotl/total?style=for-the-badge&logo=github" alt="Downloads" />
+    <a href="https://github.com/Warden-Launcher/Warden/releases">
+      <img src="https://img.shields.io/github/downloads/Warden-Launcher/Warden/total?style=for-the-badge&logo=github" alt="Downloads" />
     </a>
-    <a href="https://github.com/Axolotl-Launcher/Axolotl/stargazers">
-      <img src="https://img.shields.io/github/stars/Axolotl-Launcher/Axolotl?style=for-the-badge&logo=github&color=ffb800" alt="Stars" />
+    <a href="https://github.com/Warden-Launcher/Warden/stargazers">
+      <img src="https://img.shields.io/github/stars/Warden-Launcher/Warden?style=for-the-badge&logo=github&color=ffb800" alt="Stars" />
     </a>
     <a href="COPYING.md">
       <img src="https://img.shields.io/badge/License-GPL_3.0-blue.svg?style=for-the-badge" alt="License" />
     </a>
-    <a href="https://www.gitlink.org.cn/xinvxueyuan/Axolotl">
+    <a href="https://www.gitlink.org.cn/xinvxueyuan/Warden">
       <img src="https://img.shields.io/badge/GitLink-Mirror-2f81f7?style=for-the-badge&logo=git&logoColor=white" alt="GitLink Mirror" />
     </a>
-    <a href="https://cnb.cool/axlmc/Axolotl">
+    <a href="https://cnb.cool/axlmc/Warden">
       <img src="https://img.shields.io/badge/CNB-Mirror-00c2ff?style=for-the-badge&logo=cloud&logoColor=white" alt="CNB Mirror" />
     </a>
   </p>
 
   <p>
     <a href="https://www.axlmc.org">官方网站</a> ｜
-    <a href="https://github.com/Axolotl-Launcher/Axolotl/releases/latest">下载最新版</a> ｜
+    <a href="https://github.com/Warden-Launcher/Warden/releases/latest">下载最新版</a> ｜
     <a href="CONTRIBUTING.md">参与贡献</a>
     ｜ <a href="CODE_OF_CONDUCT.md">行为准则</a>
   </p>
@@ -40,7 +40,7 @@
 <details open>
 <summary><strong>赞助与合作</strong></summary>
 
-感谢以下赞助商与合作伙伴对 Axolotl Launcher 的支持。
+感谢以下赞助商与合作伙伴对 Warden Launcher 的支持。
 
 <table>
   <tr>
@@ -60,17 +60,17 @@
   </tr>
 </table>
 
-- [在爱发电支持 Axolotl Launcher](https://ifdian.net/a/Mystic-Stars) — 你的支持将帮助项目持续维护与改进
+- [在爱发电支持 Warden Launcher](https://ifdian.net/a/Mystic-Stars) — 你的支持将帮助项目持续维护与改进
 
 </details>
 
 ---
 
-**Axolotl Launcher（美西螈启动器）** 是一款免费、开源、跨平台的 Minecraft Java 版第三方启动器，支持在一个客户端中搜索、安装和更新来自 Modrinth 与 CurseForge 的模组、整合包、资源包和光影，并提供实例管理、多种账户认证、个性化外观与 Axolotl 实验室工具。
+**Warden Launcher（监守者启动器）** 是一款免费、开源、跨平台的 Minecraft Java 版第三方启动器，支持在一个客户端中搜索、安装和更新来自 Modrinth 与 CurseForge 的模组、整合包、资源包和光影，并提供实例管理、多种账户认证、个性化外观与 Warden 实验室工具。
 
 本项目基于 [Modrinth App](https://github.com/modrinth/code) 构建，移除了不适用于本项目的商业化模块，专注于提供纯净、无广告的桌面启动体验。
 
-本项目与客户端项目 Axolotl Client 无任何关联。
+本项目与客户端项目 Warden Client 无任何关联。
 
 _(注：本项目是调用 Modrinth 公开 API 的独立客户端，与 Rinth, Inc. 无任何关联。)_
 
@@ -83,13 +83,13 @@ _(注：本项目是调用 Modrinth 公开 API 的独立客户端，与 Rinth, I
 
 ## 核心架构与技术栈
 
-Axolotl Launcher 采用现代化的混合架构（Hybrid Architecture），兼具原生应用的卓越性能与 Web 前端的灵活性：
+Warden Launcher 采用现代化的混合架构（Hybrid Architecture），兼具原生应用的卓越性能与 Web 前端的灵活性：
 
 - **桌面运行时核心 (Rust / Tauri)**：
   - **高效后端 (`packages/app-lib`)**：基于 Rust 构建，提供强类型实例管理、SQLite 状态持久化、迁移控制与多线程并发下载引擎。
   - **安全容器 (`apps/app`)**：基于 Tauri 2 构建的轻量原生壳，实现高效的 IPC 调用与原生系统级集成。
 - **现代化前端界面 (Vue 3 / Tailwind CSS)**：
-  - **桌面客户端 (`apps/app-frontend`)** 使用统一的设计系统 (`packages/ui`)，带来丝滑顺畅的交互体验。官方网站已迁移至独立仓库 `Axolotl-Launcher/Axolotl-Website`。
+  - **桌面客户端 (`apps/app-frontend`)** 使用统一的设计系统 (`packages/ui`)，带来丝滑顺畅的交互体验。官方网站已迁移至独立仓库 `Warden-Launcher/Warden-Website`。
 - **开放内容与生态集成 (`packages/content-management` & `packages/api-client`)**：
   - 深度集成 Modrinth 与 CurseForge 公开 API，支持一键浏览、搜索、安装及自动更新模组、整合包、光影和资源包。
 - **账户与个性化 (`Minecraft Auth` & `Skins`)**：
@@ -99,7 +99,7 @@ Axolotl Launcher 采用现代化的混合架构（Hybrid Architecture），兼�
 
 ## 下载与安装
 
-请前往 [GitHub Releases](https://github.com/Axolotl-Launcher/Axolotl/releases/latest) 下载适合你操作系统的最新安装包。
+请前往 [GitHub Releases](https://github.com/Warden-Launcher/Warden/releases/latest) 下载适合你操作系统的最新安装包。
 已安装的用户每次均可通过内置的 Tauri 签名校验机制，自动在后台完成更新，无需手动下载安装更新。
 
 | 系统平台                | 推荐下载文件                              |
@@ -116,35 +116,35 @@ Axolotl Launcher 采用现代化的混合架构（Hybrid Architecture），兼�
 
 ```bash
 # 源码构建版
-yay -S axolotl-launcher
+yay -S warden-launcher
 
 # 预编译二进制版
-yay -S axolotl-launcher-bin
+yay -S warden-launcher-bin
 ```
 
 **Debian / Ubuntu (APT)**：
 
 ```bash
 curl -fsSL https://ppa.axlmc.org/setup.sh | sudo bash
-sudo apt install axolotl-launcher
+sudo apt install warden-launcher
 ```
 
 **使用 Nix(启用Flake功能) 的任意发行版**：
 
 > 小提示：
-> 由于 Axolotl Launcher 的主分支代码更新较快，可以在下面用到的网址后面加上`/?`和参数来锁定，以免过于频繁地更新。多个参数用`&`连接。
+> 由于 Warden Launcher 的主分支代码更新较快，可以在下面用到的网址后面加上`/?`和参数来锁定，以免过于频繁地更新。多个参数用`&`连接。
 >
 > - 使用`shallow=1`避免克隆历史代码 \
->   `git+https://github.com/Axolotl-Launcher/Axolotl/?shallow=1`
+>   `git+https://github.com/Warden-Launcher/Warden/?shallow=1`
 > - 使用`ref=`指定分支（例如`experiment/linux-cef-runtime`分支）\
->   `git+https://github.com/Axolotl-Launcher/Axolotl/?ref=experiment/linux-cef-runtime`
+>   `git+https://github.com/Warden-Launcher/Warden/?ref=experiment/linux-cef-runtime`
 > - 使用`ref=`指定版本标签（例如`v1.9.7-beta.2`）\
->   `git+https://github.com/Axolotl-Launcher/Axolotl/?ref=refs/tags/v1.9.7-beta.2`
+>   `git+https://github.com/Warden-Launcher/Warden/?ref=refs/tags/v1.9.7-beta.2`
 > - 使用`rev=`指定提交（例如`10827ade74f49958cefaa6fda05961c7502741ef`）\
->   `git+https://github.com/Axolotl-Launcher/Axolotl/?rev=10827ade74f49958cefaa6fda05961c7502741ef`
+>   `git+https://github.com/Warden-Launcher/Warden/?rev=10827ade74f49958cefaa6fda05961c7502741ef`
 
 ```bash
-nix profile add 'git+https://github.com/Axolotl-Launcher/Axolotl'
+nix profile add 'git+https://github.com/Warden-Launcher/Warden'
 ```
 
 **使用 Home-Manager 的任意发行版**
@@ -155,8 +155,8 @@ nix profile add 'git+https://github.com/Axolotl-Launcher/Axolotl'
 # flake.nix
 {
   nixConfig = {
-    # 使用 Axolotl Launcher 的 Cachix 缓存。对安全性有疑问可以审查：
-    # axlmc.cachix.org 以及 github.com/Axolotl-Launcher/Axolotl-Cachix
+    # 使用 Warden Launcher 的 Cachix 缓存。对安全性有疑问可以审查：
+    # axlmc.cachix.org 以及 github.com/Warden-Launcher/Warden-Cachix
     extra-substituters = [
       "https://axlmc.cachix.org"
     ];
@@ -167,18 +167,18 @@ nix profile add 'git+https://github.com/Axolotl-Launcher/Axolotl'
 
   inputs = {
     # nixpkgs home-manager 等其他输入...
-    axolotl-launcher = {
-      url = "git+https://github.com/Axolotl-Launcher/Axolotl";
+    warden-launcher = {
+      url = "git+https://github.com/Warden-Launcher/Warden";
     # inputs.nixpkgs.follows = "nixpkgs";
     # ↑ 通常不建议跟随本地nixpkgs，因为nixpkgs版本不一致会难以命中缓存、从下载缓存回退成本地编译。
     };
   };
-  outputs = { axolotl-launcher, <其他输入>, ... }: {
+  outputs = { warden-launcher, <其他输入>, ... }: {
     homeConfigurations = {
       <用户名> = home-manager.lib.homeManagerConfiguration {
         modules = [
           home.nix
-          axolotl-launcher.homeModules
+          warden-launcher.homeModules
           # 其他模块
         ];
       };
@@ -192,7 +192,7 @@ nix profile add 'git+https://github.com/Axolotl-Launcher/Axolotl'
 ```nix
 # home.nix
 {
-  programs.axolotl-launcher = {
+  programs.warden-launcher = {
     enable = true;
     launchEnv = {
       KEY = "VAL";
@@ -229,17 +229,17 @@ nix profile add 'git+https://github.com/Axolotl-Launcher/Axolotl'
 
 | 键          |  类型   | 默认值  | 说明                             |
 | :---------- | :-----: | :-----: | :------------------------------- |
-| `enable`    | `bool`  | `false` | 设置为`true`以启用美西螈启动器   |
-| `launchEnv` | `attrs` |  `{ }`  | 运行美西螈启动器时额外的环境变量 |
-| `settings`  | `attrs` |  `{ }`  | 提供美西螈启动器设置的默认值     |
+| `enable`    | `bool`  | `false` | 设置为`true`以启用监守者启动器   |
+| `launchEnv` | `attrs` |  `{ }`  | 运行监守者启动器时额外的环境变量 |
+| `settings`  | `attrs` |  `{ }`  | 提供监守者启动器设置的默认值     |
 
 </details>
 
 ## 贡献者
 
-感谢所有为 Axolotl Launcher 做出贡献的开发者与社区伙伴！
+感谢所有为 Warden Launcher 做出贡献的开发者与社区伙伴！
 
-<a href="https://github.com/Axolotl-Launcher/Axolotl/graphs/contributors">
+<a href="https://github.com/Warden-Launcher/Warden/graphs/contributors">
   <img src="https://axlmc.org/contributors.svg" alt="Contributors" />
 </a>
 
@@ -247,7 +247,7 @@ nix profile add 'git+https://github.com/Axolotl-Launcher/Axolotl'
 
 ## 参与项目开发
 
-Axolotl Launcher 的进步离不开社区的反馈与贡献。
+Warden Launcher 的进步离不开社区的反馈与贡献。
 如果遇到 Bug 或有新的功能点子，欢迎提交 Issue。如需搭建本地开发环境或查阅打包发布规范，请阅读详细的 [贡献指南 (CONTRIBUTING.md)](CONTRIBUTING.md)。
 参与社区和贡献代码前，也请先阅读[行为准则 (CODE_OF_CONDUCT.md)](CODE_OF_CONDUCT.md)。
 
@@ -255,10 +255,10 @@ Axolotl Launcher 的进步离不开社区的反馈与贡献。
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=Axolotl-Launcher%2FAxolotl">
+<a href="https://www.star-history.com/?repos=Warden-Launcher%2FWarden">
  <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Axolotl-Launcher/Axolotl&type=date&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Axolotl-Launcher/Axolotl&type=date&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Axolotl-Launcher/Axolotl&type=date&legend=top-left" />
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Warden-Launcher/Warden&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Warden-Launcher/Warden&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=Warden-Launcher/Warden&type=date&legend=top-left" />
  </picture>
 </a>

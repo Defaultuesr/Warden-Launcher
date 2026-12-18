@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { I18N_INJECTION_KEY } from '@modrinth/ui'
@@ -76,7 +76,7 @@ const mounted: ReturnType<typeof mount>[] = []
 afterEach(() => {
     mounted.splice(0).forEach((wrapper) => wrapper.unmount())
     document.getElementById('teleports')?.remove()
-    localStorage.removeItem('axolotl-minecraft-directories')
+    localStorage.removeItem('warden-minecraft-directories')
     vi.clearAllMocks()
 })
 function setup(directories: unknown[] = []) {
@@ -84,7 +84,7 @@ function setup(directories: unknown[] = []) {
     const teleports = document.createElement('div')
     teleports.id = 'teleports'
     document.body.appendChild(teleports)
-    localStorage.setItem('axolotl-minecraft-directories', JSON.stringify(directories))
+    localStorage.setItem('warden-minecraft-directories', JSON.stringify(directories))
     native.join.mockImplementation(async (...parts: string[]) => parts.join('/'))
     const wrapper = mount(ModpackInstallModal, {
         attachTo: document.body,
@@ -128,7 +128,7 @@ it.each(['isolated', 'automatic', 'shared'])(
         const wrapper = setup([{ path: root, mode }])
         await flushPromises()
         expect(document.body.textContent).toContain('Game directory')
-        expect(document.body.textContent).toContain('Axolotl directory')
+        expect(document.body.textContent).toContain('Warden directory')
         button(root).click()
         const input = document.querySelector('input')!
         input.value = '../Pack'
@@ -139,7 +139,7 @@ it.each(['isolated', 'automatic', 'shared'])(
         expect(wrapper.emitted('install')).toEqual([
             ['release', '../Pack', mode === 'shared' ? root : root + '/versions/.._Pack'],
         ])
-        localStorage.setItem('axolotl-minecraft-directories', '[]')
+        localStorage.setItem('warden-minecraft-directories', '[]')
         wrapper.vm.show(data)
         await flushPromises()
         expect(document.body.textContent).not.toContain('Game directory')

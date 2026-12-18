@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 {
@@ -11,16 +11,16 @@
   ...
 }:
 let
-  axolotl = callPackage ./axolotl.nix { inherit inputs; };
+  warden = callPackage ./warden.nix { inherit inputs; };
 in
 buildFHSEnv {
-  name = "axolotl-launcher";
+  name = "warden-launcher";
   targetPkgs =
     pkgs:
     builtins.concatLists [
-      [ axolotl ]
+      [ warden ]
       (with pkgs; [
-        # For Axolotl
+        # For Warden
         libnotify
         gtk3
         webkitgtk_4_1
@@ -63,6 +63,6 @@ buildFHSEnv {
     set +o allexport
   '';
   runScript = ''
-    "${axolotl}/bin/Axolotl Launcher"
+    "${warden}/bin/Warden Launcher"
   '';
 }

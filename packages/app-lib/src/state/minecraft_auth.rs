@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::ErrorKind;
@@ -1235,7 +1235,7 @@ const MICROSOFT_AUTHORIZE_URL: &str =
 const MICROSOFT_TOKEN_URL: &str =
     "https://login.microsoftonline.com/consumers/oauth2/v2.0/token";
 const REQUESTED_SCOPE: &str = "XboxLive.signin offline_access";
-pub const MINECRAFT_SERVICES_USER_AGENT: &str = "Axolotl Launcher";
+pub const MINECRAFT_SERVICES_USER_AGENT: &str = "Warden Launcher";
 
 pub struct RequestWithDate<T> {
     pub date: DateTime<Utc>,

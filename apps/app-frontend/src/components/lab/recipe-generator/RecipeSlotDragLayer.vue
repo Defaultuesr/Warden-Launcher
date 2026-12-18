@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <!-- 由 S4 集成到 LabRecipeGenerator.vue -->
@@ -125,7 +125,7 @@ function handlePointerEnd(event: PointerEvent) {
         const slot = target?.closest<HTMLElement>('[data-recipe-slot]')
         if (slot) {
             slot.dispatchEvent(
-                new CustomEvent('axolotl-recipe-slot-drop', {
+                new CustomEvent('warden-recipe-slot-drop', {
                     detail: { value: current.value },
                     bubbles: true,
                 }),

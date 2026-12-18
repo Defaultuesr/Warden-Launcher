@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 /**
@@ -43,7 +43,7 @@ export const MINECRAFT_DYE_COLORS: readonly DyeColorPreset[] = [
 ]
 
 export const RECENT_COLORS_LIMIT = 8
-export const RECENT_COLORS_STORAGE_KEY = 'axolotl:color-picker:recent'
+export const RECENT_COLORS_STORAGE_KEY = 'warden:color-picker:recent'
 
 /**
  * Accepts `abc`, `#abc`, `aabbcc` and `#aabbcc` and returns the lowercase

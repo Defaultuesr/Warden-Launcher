@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::{
@@ -32,7 +32,7 @@ use crate::{
 };
 
 pub mod atlauncher;
-mod axolotl;
+mod warden;
 pub mod curseforge;
 pub(crate) mod direct_link;
 pub mod gamedir_resolve;
@@ -69,7 +69,7 @@ pub struct ImportableInstance {
 
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
 pub enum ImportLauncherType {
-    Axolotl,
+    Warden,
     MultiMC,
     PrismLauncher,
     ATLauncher,
@@ -87,7 +87,7 @@ pub enum ImportLauncherType {
 impl fmt::Display for ImportLauncherType {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            ImportLauncherType::Axolotl => write!(f, "Axolotl"),
+            ImportLauncherType::Warden => write!(f, "Warden"),
             ImportLauncherType::MultiMC => write!(f, "MultiMC"),
             ImportLauncherType::PrismLauncher => write!(f, "PrismLauncher"),
             ImportLauncherType::ATLauncher => write!(f, "ATLauncher"),
@@ -112,7 +112,7 @@ pub async fn get_importable_instances(
     base_path: PathBuf,
 ) -> crate::Result<Vec<ImportableInstance>> {
     let instances = match launcher_type {
-        ImportLauncherType::Axolotl => get_axolotl_instances(&base_path).await,
+        ImportLauncherType::Warden => get_warden_instances(&base_path).await,
         ImportLauncherType::ModrinthApp => {
             modrinth_app::discover(&base_path).await
         }
@@ -296,14 +296,14 @@ async fn get_hmcl_instances(
     Ok(collector.instances)
 }
 
-/// Collects Axolotl instances from a base path. A base path holding
-/// `axolotl_config.json` is itself an instance; otherwise direct child
-/// folders with their own config are treated as instances. An Axolotl data
+/// Collects Warden instances from a base path. A base path holding
+/// `warden_config.json` is itself an instance; otherwise direct child
+/// folders with their own config are treated as instances. An Warden data
 /// directory keeps those folders under `profiles`.
-async fn get_axolotl_instances(
+async fn get_warden_instances(
     base_path: &Path,
 ) -> crate::Result<Vec<ImportableInstance>> {
-    if base_path.join("axolotl_config.json").is_file() {
+    if base_path.join("warden_config.json").is_file() {
         let name = base_path
             .file_name()
             .map(|n| n.to_string_lossy().to_string())
@@ -315,18 +315,18 @@ async fn get_axolotl_instances(
         }]);
     }
 
-    let instances = scan_axolotl_instances(base_path).await?;
+    let instances = scan_warden_instances(base_path).await?;
     if !instances.is_empty() {
         return Ok(instances);
     }
     let profiles = base_path.join(crate::state::INSTANCES_FOLDER_NAME);
     if profiles.is_dir() {
-        return scan_axolotl_instances(&profiles).await;
+        return scan_warden_instances(&profiles).await;
     }
     Ok(instances)
 }
 
-async fn scan_axolotl_instances(
+async fn scan_warden_instances(
     base_path: &Path,
 ) -> crate::Result<Vec<ImportableInstance>> {
     let mut instances = Vec::new();
@@ -334,7 +334,7 @@ async fn scan_axolotl_instances(
     while let Some(entry) = dir.next_entry().await? {
         let path = entry.path();
         if path.is_dir()
-            && path.join("axolotl_config.json").is_file()
+            && path.join("warden_config.json").is_file()
             && let Some(name) = path.file_name()
         {
             instances.push(ImportableInstance {
@@ -917,8 +917,8 @@ async fn import_via_launcher(
             )
             .await
         }
-        ImportLauncherType::Axolotl => {
-            axolotl::import_axolotl(
+        ImportLauncherType::Warden => {
+            warden::import_warden(
                 instance_path.clone(),
                 instance_id,
                 reporter.clone(),
@@ -1011,7 +1011,7 @@ pub fn get_default_launcher_path(
                 None
             }
         }
-        ImportLauncherType::Axolotl => None,
+        ImportLauncherType::Warden => None,
         ImportLauncherType::HMCL => None,
         ImportLauncherType::Generic => {
             #[cfg(any(target_os = "windows", target_os = "macos"))]
@@ -1105,8 +1105,8 @@ pub async fn is_valid_importable_instance(
             curseforge::is_valid_curseforge(instance_path).await
         }
         ImportLauncherType::ModrinthApp => instance_path.is_dir(),
-        ImportLauncherType::Axolotl => {
-            instance_path.join("axolotl_config.json").is_file()
+        ImportLauncherType::Warden => {
+            instance_path.join("warden_config.json").is_file()
         }
         ImportLauncherType::PCL2
         | ImportLauncherType::PCL2CE
@@ -1253,12 +1253,12 @@ async fn copy_import_file_atomically(
     })?;
     io::create_dir_all(parent).await?;
 
-    let temporary = create_import_temp_path(parent, ".axolotl-import-").await?;
+    let temporary = create_import_temp_path(parent, ".warden-import-").await?;
     io::copy(src, &temporary).await?;
 
     let backup = if tokio::fs::try_exists(dest).await? {
         let backup =
-            create_import_temp_path(parent, ".axolotl-import-backup-").await?;
+            create_import_temp_path(parent, ".warden-import-backup-").await?;
         tokio::fs::remove_file(&backup).await?;
         tokio::fs::rename(dest, &backup).await.map_err(|error| {
             crate::ErrorKind::IOError(IOError::with_path(error, dest))
@@ -1460,7 +1460,7 @@ mod import_copy_tests {
             .unwrap()
             .map(|entry| entry.unwrap().file_name())
             .filter(|name| {
-                name.to_string_lossy().starts_with(".axolotl-import-")
+                name.to_string_lossy().starts_with(".warden-import-")
             })
             .collect();
         assert!(leftovers.is_empty(), "staging files remain: {leftovers:?}");
@@ -2092,7 +2092,7 @@ mod generic_instance_scan_tests {
     use tempfile::tempdir;
 
     #[tokio::test]
-    async fn axolotl_data_root_scans_profiles_not_runtime_metadata() {
+    async fn warden_data_root_scans_profiles_not_runtime_metadata() {
         use crate::api::drop_classifier::{
             DroppedItemType, classify_dropped_item,
         };
@@ -2101,7 +2101,7 @@ mod generic_instance_scan_tests {
         let profiles = root.path().join(crate::state::INSTANCES_FOLDER_NAME);
         let instance = profiles.join("old-instance");
         std::fs::create_dir_all(&instance).unwrap();
-        std::fs::write(instance.join("axolotl_config.json"), "{}").unwrap();
+        std::fs::write(instance.join("warden_config.json"), "{}").unwrap();
         let metadata = root.path().join("meta").join("versions").join("1.21.1");
         std::fs::create_dir_all(&metadata).unwrap();
         std::fs::write(metadata.join("1.21.1.json"), "{}").unwrap();
@@ -2110,12 +2110,12 @@ mod generic_instance_scan_tests {
             assert!(matches!(
                 classify_dropped_item(base),
                 DroppedItemType::Launcher {
-                    launcher_type: ImportLauncherType::Axolotl,
+                    launcher_type: ImportLauncherType::Warden,
                     base_path,
                     inner_base: None,
                 } if base_path == base
             ));
-            let instances = get_axolotl_instances(base).await.unwrap();
+            let instances = get_warden_instances(base).await.unwrap();
             assert_eq!(instances.len(), 1);
             assert_eq!(instances[0].name, "old-instance");
             assert_eq!(instances[0].path, instance.to_string_lossy());
@@ -2155,7 +2155,7 @@ mod generic_instance_scan_tests {
         let version_dir = mc.join("versions").join("1.12.2-Cleanroom");
         std::fs::create_dir_all(&version_dir).unwrap();
         std::fs::write(
-            mc.join("axolotl_config.json"),
+            mc.join("warden_config.json"),
             r#"{"lastVersion":"net.minecraftforge:forge:1.12.2-14.23.5.2864"}"#,
         )
         .unwrap();

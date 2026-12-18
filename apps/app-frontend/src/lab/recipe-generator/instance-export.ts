@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 // 由 S4 集成
@@ -20,7 +20,7 @@ export async function exportDatapackToWorld(
     instanceId: string,
     worldPath: string,
     files: PackFile[],
-    fileName = 'axolotl-recipes.zip',
+    fileName = 'warden-recipes.zip',
 ): Promise<string> {
     const blob = createDatapackBlob(files)
     const bytes = new Uint8Array(await blob.arrayBuffer())

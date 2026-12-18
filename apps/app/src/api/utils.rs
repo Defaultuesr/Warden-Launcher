@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use serde::{Deserialize, Serialize};
@@ -143,7 +143,7 @@ pub async fn export_error_logs(
     let archive = tokio::fs::File::create(&output_path).await?;
     let mut writer = ZipFileWriter::with_tokio(archive);
     let report = format!(
-        "Axolotl Launcher error report\nExported at: {}\n\nError:\n{}\n",
+        "Warden Launcher error report\nExported at: {}\n\nError:\n{}\n",
         chrono::Local::now().to_rfc3339(),
         error_message
     );
@@ -252,7 +252,7 @@ impl LauncherLogArchive {
             .filter(|parent| !parent.as_os_str().is_empty())
             .unwrap_or_else(|| Path::new("."));
         let archive = tempfile::Builder::new()
-            .prefix(".axolotl-log-export-")
+            .prefix(".warden-log-export-")
             .tempfile_in(directory)?;
         let (file, temporary_path) = archive.into_parts();
 
@@ -303,7 +303,7 @@ pub async fn export_launcher_logs(
         write_exported_logs(writer, range, level, &state).await?;
 
     let mut manifest = format!(
-        "Axolotl Launcher log export\n\
+        "Warden Launcher log export\n\
          Exported at: {}\n\
          App version: {}\n\
          Time range: {}\n\
@@ -755,7 +755,7 @@ async fn censor_export_text(
 
 fn build_environment_report() -> String {
     format!(
-        "Axolotl Launcher environment\n\
+        "Warden Launcher environment\n\
          App version: {}\n\
          Operating system: {}\n\
          Architecture: {}\n",

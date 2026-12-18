@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: LGPL-3.0-only
 
 import type { ModrinthApiError } from '../core/errors'
@@ -32,7 +32,7 @@ interface HttpError extends Error {
  * import { getVersion } from '@tauri-apps/api/app'
  *
  * const client = new TauriModrinthClient({
- *   userAgent: async () => `Axolotl-Launcher/${await getVersion()}`,
+ *   userAgent: async () => `Warden-Launcher/${await getVersion()}`,
  *   features: [
  *     new AuthFeature({ token: async () => getOAuthToken() })
  *   ]

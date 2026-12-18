@@ -1,13 +1,13 @@
 {
   "name": "@modrinth/app",
   "scripts": {
-    "tauri": "node ../../scripts/axolotl/tauri.mjs",
-    "build": "node ../../scripts/axolotl/tauri.mjs build --config tauri-release.conf.json",
-    "dev": "node ../../scripts/axolotl/tauri.mjs dev",
-    "test": "node ../../scripts/axolotl/cargo.mjs nextest run --all-targets --no-fail-fast",
-    "lint": "node ../../scripts/axolotl/cargo.mjs fmt --check && node ../../scripts/axolotl/cargo.mjs clippy --all-targets && node ../../scripts/axolotl/cargo.mjs clippy --all-targets --features updater",
+    "tauri": "node ../../scripts/warden/tauri.mjs",
+    "build": "node ../../scripts/warden/tauri.mjs build --config tauri-release.conf.json",
+    "dev": "node ../../scripts/warden/tauri.mjs dev",
+    "test": "node ../../scripts/warden/cargo.mjs nextest run --all-targets --no-fail-fast",
+    "lint": "node ../../scripts/warden/cargo.mjs fmt --check && node ../../scripts/warden/cargo.mjs clippy --all-targets && node ../../scripts/warden/cargo.mjs clippy --all-targets --features updater",
     "lint:ancillary": "prettier --check .",
-    "fix": "node ../../scripts/axolotl/cargo.mjs clippy --all-targets --fix --allow-dirty && node ../../scripts/axolotl/cargo.mjs clippy --all-targets --features updater --fix --allow-dirty && node ../../scripts/axolotl/cargo.mjs fmt",
+    "fix": "node ../../scripts/warden/cargo.mjs clippy --all-targets --fix --allow-dirty && node ../../scripts/warden/cargo.mjs clippy --all-targets --features updater --fix --allow-dirty && node ../../scripts/warden/cargo.mjs fmt",
     "fix:ancillary": "prettier --write ."
   },
   "devDependencies": {

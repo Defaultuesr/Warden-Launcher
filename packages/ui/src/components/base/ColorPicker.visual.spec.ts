@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { userEvent } from '@vitest/browser/context'
@@ -320,5 +320,5 @@ it('keeps recent colours out of the panel when the caller opts out', async () =>
     await openPicker({ showRecentColors: false })
 
     expect(presetGroups()).toHaveLength(1)
-    expect(localStorage.getItem('axolotl:color-picker:recent')).toBeNull()
+    expect(localStorage.getItem('warden:color-picker:recent')).toBeNull()
 })

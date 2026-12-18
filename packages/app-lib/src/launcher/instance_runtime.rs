@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::path::PathBuf;
@@ -10,7 +10,7 @@ use super::DirectLinkedLaunch;
 /// Runtime storage adapters keep mode-specific path rules out of callers.
 #[derive(Debug, Clone)]
 pub(crate) enum InstanceRuntimeAdapter {
-    AxolotlManaged { game_dir: PathBuf },
+    WardenManaged { game_dir: PathBuf },
     MinecraftShared { direct: DirectLinkedLaunch },
     MinecraftIsolated { direct: DirectLinkedLaunch },
 }
@@ -25,7 +25,7 @@ impl InstanceRuntimeAdapter {
             return Ok(external);
         }
 
-        Ok(Self::AxolotlManaged {
+        Ok(Self::WardenManaged {
             game_dir: directories.instance_game_dir(instance),
         })
     }
@@ -67,7 +67,7 @@ impl InstanceRuntimeAdapter {
 
     pub(crate) fn direct_link(&self) -> Option<&DirectLinkedLaunch> {
         match self {
-            Self::AxolotlManaged { .. } => None,
+            Self::WardenManaged { .. } => None,
             Self::MinecraftShared { direct }
             | Self::MinecraftIsolated { direct } => Some(direct),
         }
@@ -75,7 +75,7 @@ impl InstanceRuntimeAdapter {
 
     pub(crate) fn game_dir(&self) -> PathBuf {
         match self {
-            Self::AxolotlManaged { game_dir } => game_dir.clone(),
+            Self::WardenManaged { game_dir } => game_dir.clone(),
             // Explicit roots don't depend on the merged version manifest.
             Self::MinecraftShared { direct }
                 if direct.game_dir_mode
@@ -161,7 +161,7 @@ mod tests {
     fn managed_legacy_launch_uses_expanded_resources_directory() {
         let root = tempfile::tempdir().unwrap();
         let directories = directories(root.path());
-        let runtime = InstanceRuntimeAdapter::AxolotlManaged {
+        let runtime = InstanceRuntimeAdapter::WardenManaged {
             game_dir: root.path().join("instance"),
         };
 

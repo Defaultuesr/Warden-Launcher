@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -517,8 +517,8 @@ async function exportPresets(template = false) {
     try {
         const path = await save({
             defaultPath: template
-                ? 'axolotl-gradient-presets-template.json'
-                : 'axolotl-gradient-presets.json',
+                ? 'warden-gradient-presets-template.json'
+                : 'warden-gradient-presets.json',
             filters: [{ name: 'JSON', extensions: ['json'] }],
         })
         if (!path) return
@@ -1026,7 +1026,7 @@ function formatAdapterName(adapterId: GradientFormatId): string {
 
 <style scoped>
 @font-face {
-    font-family: 'axolotl-lab-minecraft';
+    font-family: 'warden-lab-minecraft';
     font-style: normal;
     font-weight: 400;
     src: url(v-bind(minecraftPreviewFont)) format('truetype');
@@ -1144,7 +1144,7 @@ function formatAdapterName(adapterId: GradientFormatId): string {
     background-position: center bottom;
     background-repeat: no-repeat;
     background-size: cover;
-    font-family: 'axolotl-lab-minecraft', monospace;
+    font-family: 'warden-lab-minecraft', monospace;
     font-size: 18px;
     line-height: 24px;
     word-break: break-all;

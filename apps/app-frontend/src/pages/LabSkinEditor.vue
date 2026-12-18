@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -131,8 +131,8 @@ const editorUrl = computed(() => {
     if (!platformName.value) return ''
     const baseUrl =
         platformName.value === 'windows'
-            ? 'http://axolotl-skin.localhost'
-            : 'axolotl-skin://localhost'
+            ? 'http://warden-skin.localhost'
+            : 'warden-skin://localhost'
     return `${baseUrl}/index.html?embed=skin&lang=${encodeURIComponent(blockbenchLocale.value)}`
 })
 
@@ -179,12 +179,12 @@ function postToEditor(message: SkinEditorParentMessage) {
 }
 
 function sendThemeToEditor() {
-    postToEditor({ type: 'axolotl-skin-theme', theme: createSkinEditorTheme() })
+    postToEditor({ type: 'warden-skin-theme', theme: createSkinEditorTheme() })
 }
 
 function sendConfigToEditor() {
     postToEditor({
-        type: 'axolotl-skin-config',
+        type: 'warden-skin-config',
         autoSaveEnabled: preferences.value.autoSaveEnabled,
         autoSaveIntervalSeconds: preferences.value.autoSaveIntervalSeconds,
         warnBeforeLeave: preferences.value.warnBeforeLeave,
@@ -226,7 +226,7 @@ function buildDialogLabels(): SkinEditorDialogLabels {
 }
 
 function sendLabelsToEditor() {
-    postToEditor({ type: 'axolotl-skin-labels', ...buildDialogLabels() })
+    postToEditor({ type: 'warden-skin-labels', ...buildDialogLabels() })
 }
 
 function handleFrameLoad() {
@@ -256,7 +256,7 @@ function sendCommand(
             },
             timeout,
         })
-        postToEditor({ type: 'axolotl-skin-command', requestId, command, reason })
+        postToEditor({ type: 'warden-skin-command', requestId, command, reason })
     })
 }
 
@@ -281,16 +281,16 @@ async function writeExportedSkin(name: string, dataUrl: string): Promise<boolean
 }
 
 async function handleExportRequest(
-    message: Extract<SkinEditorEditorMessage, { type: 'axolotl-skin-export-request' }>,
+    message: Extract<SkinEditorEditorMessage, { type: 'warden-skin-export-request' }>,
 ) {
     if (saveInProgress.value) {
         postToEditor({
-            type: 'axolotl-skin-export-accepted',
+            type: 'warden-skin-export-accepted',
             requestId: message.requestId,
             accepted: false,
         })
         postToEditor({
-            type: 'axolotl-skin-export-result',
+            type: 'warden-skin-export-result',
             requestId: message.requestId,
             saved: false,
         })
@@ -302,7 +302,7 @@ async function handleExportRequest(
     try {
         acknowledgeExportRequest(message.requestId)
         postToEditor({
-            type: 'axolotl-skin-export-accepted',
+            type: 'warden-skin-export-accepted',
             requestId: message.requestId,
             accepted: true,
         })
@@ -312,7 +312,7 @@ async function handleExportRequest(
     } finally {
         saveInProgress.value = false
         postToEditor({
-            type: 'axolotl-skin-export-result',
+            type: 'warden-skin-export-result',
             requestId: message.requestId,
             saved,
         })
@@ -335,7 +335,7 @@ function requestUnsavedChoice(): Promise<'stay' | 'discard' | 'save'> {
             window.clearTimeout(timeout)
             finish(choice)
         })
-        postToEditor({ type: 'axolotl-skin-prompt-unsaved', requestId })
+        postToEditor({ type: 'warden-skin-prompt-unsaved', requestId })
     })
 }
 
@@ -390,14 +390,14 @@ async function handleEditorMessage(event: MessageEvent<unknown>) {
     const message = parseSkinEditorMessage(event.data)
     if (!message) {
         const raw = event.data as { type?: unknown; requestId?: unknown }
-        if (raw?.type === 'axolotl-skin-export-request' && typeof raw.requestId === 'string') {
+        if (raw?.type === 'warden-skin-export-request' && typeof raw.requestId === 'string') {
             postToEditor({
-                type: 'axolotl-skin-export-accepted',
+                type: 'warden-skin-export-accepted',
                 requestId: raw.requestId,
                 accepted: false,
             })
             postToEditor({
-                type: 'axolotl-skin-export-result',
+                type: 'warden-skin-export-result',
                 requestId: raw.requestId,
                 saved: false,
             })
@@ -405,7 +405,7 @@ async function handleEditorMessage(event: MessageEvent<unknown>) {
         return
     }
 
-    if (message.type === 'axolotl-skin-theme-ready') {
+    if (message.type === 'warden-skin-theme-ready') {
         recoveryUpdatedAt.value = message.recovery?.updatedAt
         sendThemeToEditor()
         sendConfigToEditor()
@@ -414,27 +414,27 @@ async function handleEditorMessage(event: MessageEvent<unknown>) {
         return
     }
 
-    if (message.type === 'axolotl-skin-state') {
+    if (message.type === 'warden-skin-state') {
         dirty.value = message.dirty
         return
     }
 
-    if (message.type === 'axolotl-skin-export-request') {
+    if (message.type === 'warden-skin-export-request') {
         await handleExportRequest(message)
         return
     }
 
-    if (message.type === 'axolotl-skin-command-result') {
+    if (message.type === 'warden-skin-command-result') {
         handleCommandResult(message.requestId, message.ok)
         return
     }
 
-    if (message.type === 'axolotl-skin-new-skin-request') {
+    if (message.type === 'warden-skin-new-skin-request') {
         await handleNewSkinRequest()
         return
     }
 
-    if (message.type === 'axolotl-skin-settings-change') {
+    if (message.type === 'warden-skin-settings-change') {
         try {
             preferences.value = saveSkinEditorPreferences({
                 autoSaveEnabled: message.autoSaveEnabled,
@@ -448,7 +448,7 @@ async function handleEditorMessage(event: MessageEvent<unknown>) {
         return
     }
 
-    if (message.type === 'axolotl-skin-prompt-result') {
+    if (message.type === 'warden-skin-prompt-result') {
         unsavedPromptResolvers.get(message.requestId)?.(message.choice)
     }
 }

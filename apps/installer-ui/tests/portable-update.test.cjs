@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 const assert = require('node:assert/strict')
@@ -14,13 +14,13 @@ const { setTimeout: delay } = require('node:timers/promises')
 const root = path.resolve(__dirname, '../../..')
 const windows = process.platform === 'win32'
 const helper =
-    process.env.AXOLOTL_INSTALLER_UI_PATH ||
+    process.env.WARDEN_INSTALLER_UI_PATH ||
     ['ci', 'debug', 'release']
-        .map((profile) => path.join(root, 'target', profile, 'axolotl-installer-ui.exe'))
+        .map((profile) => path.join(root, 'target', profile, 'warden-installer-ui.exe'))
         .find((candidate) => fs.existsSync(candidate))
 const compiler = path.join(process.env.LOCALAPPDATA || '', 'tauri/NSIS/makensis.exe')
 const directory = windows
-    ? fs.mkdtempSync(path.join(os.tmpdir(), 'axolotl-portable-worker-'))
+    ? fs.mkdtempSync(path.join(os.tmpdir(), 'warden-portable-worker-'))
     : null
 
 after(async () => {
@@ -54,13 +54,13 @@ async function completion(child) {
 }
 
 function setup(label) {
-    assert.ok(helper && fs.existsSync(helper), 'Build axolotl-installer-ui first')
+    assert.ok(helper && fs.existsSync(helper), 'Build warden-installer-ui first')
     assert.ok(fs.existsSync(compiler), 'Install Tauri NSIS first')
     const target = path.join(directory, `${label} 中文 portable`)
-    const stage = path.join(target, '.axolotl-update-fixture')
+    const stage = path.join(target, '.warden-update-fixture')
     fs.mkdirSync(path.join(stage, 'payload'), { recursive: true })
-    fs.mkdirSync(path.join(target, '.Axolotl'))
-    fs.writeFileSync(path.join(target, '.Axolotl/app.db'), 'keep database')
+    fs.mkdirSync(path.join(target, '.Warden'))
+    fs.writeFileSync(path.join(target, '.Warden/app.db'), 'keep database')
     fs.writeFileSync(path.join(target, 'user.txt'), 'keep user file')
     const marker = path.join(target, 'restarted')
     const next = path.join(directory, `${label}.exe`)
@@ -86,10 +86,10 @@ function setup(label) {
     fs.copyFileSync(helper, executable)
     const original = fs.readFileSync(executable)
     const files = [
-        ['Axolotl Launcher.exe', fs.readFileSync(next)],
-        ['axolotl-updater.exe', fs.readFileSync(helper)],
+        ['Warden Launcher.exe', fs.readFileSync(next)],
+        ['warden-updater.exe', fs.readFileSync(helper)],
         ['resources/blockbench-skin/index.html', Buffer.from('new resources')],
-        ['resources/seed-map/axolotl-cubiomes.dll', Buffer.from('fixture native resource')],
+        ['resources/seed-map/warden-cubiomes.dll', Buffer.from('fixture native resource')],
     ]
     const inventory = files.map(([file, bytes]) => {
         const destination = path.join(stage, 'payload', file)
@@ -145,7 +145,7 @@ for (const restart of [false, true]) {
                 if (restart) await until(() => fs.existsSync(fixture.marker))
                 else assert.equal(fs.existsSync(fixture.marker), false)
                 assert.equal(
-                    fs.readFileSync(path.join(fixture.target, '.Axolotl/app.db'), 'utf8'),
+                    fs.readFileSync(path.join(fixture.target, '.Warden/app.db'), 'utf8'),
                     'keep database',
                 )
                 assert.equal(
@@ -153,7 +153,7 @@ for (const restart of [false, true]) {
                     'keep user file',
                 )
                 assert.equal(
-                    fs.existsSync(path.join(fixture.target, '.axolotl-portable-update.json')),
+                    fs.existsSync(path.join(fixture.target, '.warden-portable-update.json')),
                     false,
                 )
             } finally {

@@ -1,5 +1,5 @@
 ; SPDX-FileCopyrightText: The Tauri Programme in the Commons Conservancy
-; SPDX-FileCopyrightText: 2026 Axolotl Team
+; SPDX-FileCopyrightText: 2026 Warden Team
 ; SPDX-License-Identifier: (Apache-2.0 OR MIT) AND GPL-3.0-only
 
 Unicode true
@@ -95,8 +95,8 @@ ${StrLoc}
 !define MUI_FINISHPAGE_TITLE "$(axlFinishTitle)"
 !define MUI_FINISHPAGE_TEXT "$(axlFinishText)"
 !define MUI_ABORTWARNING
-!define MUI_CUSTOMFUNCTION_GUIINIT ApplyAxolotlTheme
-!define MUI_CUSTOMFUNCTION_UNGUIINIT un.ApplyAxolotlTheme
+!define MUI_CUSTOMFUNCTION_GUIINIT ApplyWardenTheme
+!define MUI_CUSTOMFUNCTION_UNGUIINIT un.ApplyWardenTheme
 
 Var PassiveMode
 Var UpdateMode
@@ -575,7 +575,7 @@ Function PageLeaveReinstall
   reinst_done:
 FunctionEnd
 
-Function ApplyAxolotlTheme
+Function ApplyWardenTheme
   CreateFont $InstallerBodyFont "Segoe UI" 9 400
   CreateFont $InstallerTitleFont "Segoe UI" 16 700
   CreateFont $InstallerSmallFont "Segoe UI" 8 400
@@ -845,15 +845,15 @@ Function PageLeaveOptions
 
   ClearErrors
   CreateDirectory "$ResourceDir"
-  FileOpen $0 "$ResourceDir\.axolotl-write-test" w
+  FileOpen $0 "$ResourceDir\.warden-write-test" w
   ${If} ${Errors}
     ClearErrors
     ${NSD_SetText} $OptionsError "$(axlResourceDirectoryNotWritable)"
     Abort
   ${EndIf}
-  FileWrite $0 "Axolotl Launcher"
+  FileWrite $0 "Warden Launcher"
   FileClose $0
-  Delete "$ResourceDir\.axolotl-write-test"
+  Delete "$ResourceDir\.warden-write-test"
 FunctionEnd
 
 ; 5. Choose program and application directories
@@ -945,7 +945,7 @@ FunctionEnd
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW un.FinishShow
 !insertmacro MUI_UNPAGE_FINISH
 
-Function un.ApplyAxolotlTheme
+Function un.ApplyWardenTheme
   CreateFont $InstallerBodyFont "Segoe UI" 9 400
   CreateFont $InstallerTitleFont "Segoe UI" 16 700
   CreateFont $InstallerSmallFont "Segoe UI" 8 400
@@ -995,19 +995,19 @@ FunctionEnd
   !include "{{this}}"
 {{/each}}
 
-LangString axlWelcomeTitle ${LANG_ENGLISH} "Install Axolotl Launcher"
+LangString axlWelcomeTitle ${LANG_ENGLISH} "Install Warden Launcher"
 LangString axlWelcomeText ${LANG_ENGLISH} "A modern home for your Minecraft instances.$\r$\n$\r$\nVersion ${VERSION} · 64-bit · Current user"
 LangString axlStart ${LANG_ENGLISH} "Start"
 LangString axlOptionsTitle ${LANG_ENGLISH} "Installation settings"
 LangString axlInstallDirectoryLabel ${LANG_ENGLISH} "Program installation location"
 LangString axlResourceDirectoryLabel ${LANG_ENGLISH} "Application directory"
 LangString axlResourceDirectoryDescription ${LANG_ENGLISH} "Stores game instances, Java runtimes, resources, and caches. This directory can grow significantly."
-LangString axlAssociateFileTypes ${LANG_ENGLISH} "Associate .mrpack modpacks with Axolotl"
-LangString axlAssociateSchematicTypes ${LANG_ENGLISH} "Associate .litematic, .schem and .schematic schematics with Axolotl"
+LangString axlAssociateFileTypes ${LANG_ENGLISH} "Associate .mrpack modpacks with Warden"
+LangString axlAssociateSchematicTypes ${LANG_ENGLISH} "Associate .litematic, .schem and .schematic schematics with Warden"
 LangString axlBrowse ${LANG_ENGLISH} "Browse..."
 LangString axlSelectInstallDirectory ${LANG_ENGLISH} "Select the program installation location"
 LangString axlSelectResourceDirectory ${LANG_ENGLISH} "Select the application directory"
-LangString axlExistingDirectoryNotice ${LANG_ENGLISH} "This directory already contains files. Axolotl will keep them."
+LangString axlExistingDirectoryNotice ${LANG_ENGLISH} "This directory already contains files. Warden will keep them."
 LangString axlExistingInstallDirectoryPreserved ${LANG_ENGLISH} "Your existing application directory will be preserved. You can change it later in Settings > Resource management."
 LangString axlInstallButton ${LANG_ENGLISH} "Install"
 LangString axlBack ${LANG_ENGLISH} "Back"
@@ -1015,25 +1015,25 @@ LangString axlInstallDirectoryInvalid ${LANG_ENGLISH} "Choose an absolute progra
 LangString axlResourceDirectoryAbsolute ${LANG_ENGLISH} "Choose an absolute application directory."
 LangString axlResourceDirectoryRoot ${LANG_ENGLISH} "The root of a drive or network share cannot be used as the application directory."
 LangString axlResourceDirectoryInsideInstall ${LANG_ENGLISH} "The application directory must be separate from the program installation location."
-LangString axlResourceDirectoryNotWritable ${LANG_ENGLISH} "Axolotl cannot write to this application directory. Choose another location or change its permissions."
-LangString axlFinishTitle ${LANG_ENGLISH} "Axolotl Launcher is installed"
+LangString axlResourceDirectoryNotWritable ${LANG_ENGLISH} "Warden cannot write to this application directory. Choose another location or change its permissions."
+LangString axlFinishTitle ${LANG_ENGLISH} "Warden Launcher is installed"
 LangString axlFinishText ${LANG_ENGLISH} "Everything is ready. Your application directory is:$\r$\n$ResourceDir"
 LangString axlFinishButton ${LANG_ENGLISH} "Finish"
 LangString axlDataCleanupFailed ${LANG_ENGLISH} "Some application data could not be removed. Retry cleanup or choose Ignore to keep remaining data and continue uninstalling."
 
-LangString axlWelcomeTitle ${LANG_SIMPCHINESE} "安装 Axolotl Launcher"
+LangString axlWelcomeTitle ${LANG_SIMPCHINESE} "安装 Warden Launcher"
 LangString axlWelcomeText ${LANG_SIMPCHINESE} "为你的 Minecraft 实例准备的现代化启动器。$\r$\n$\r$\n版本 ${VERSION} · 64 位 · 当前用户"
 LangString axlStart ${LANG_SIMPCHINESE} "开始"
 LangString axlOptionsTitle ${LANG_SIMPCHINESE} "安装设置"
 LangString axlInstallDirectoryLabel ${LANG_SIMPCHINESE} "程序安装位置"
 LangString axlResourceDirectoryLabel ${LANG_SIMPCHINESE} "应用目录"
 LangString axlResourceDirectoryDescription ${LANG_SIMPCHINESE} "用于保存游戏实例、Java、游戏资源和缓存，后续可能占用较多空间。"
-LangString axlAssociateFileTypes ${LANG_SIMPCHINESE} "将 .mrpack 整合包关联到 Axolotl"
-LangString axlAssociateSchematicTypes ${LANG_SIMPCHINESE} "将 .litematic、.schem、.schematic 投影文件关联到 Axolotl"
+LangString axlAssociateFileTypes ${LANG_SIMPCHINESE} "将 .mrpack 整合包关联到 Warden"
+LangString axlAssociateSchematicTypes ${LANG_SIMPCHINESE} "将 .litematic、.schem、.schematic 投影文件关联到 Warden"
 LangString axlBrowse ${LANG_SIMPCHINESE} "浏览..."
 LangString axlSelectInstallDirectory ${LANG_SIMPCHINESE} "选择程序安装位置"
 LangString axlSelectResourceDirectory ${LANG_SIMPCHINESE} "选择应用目录"
-LangString axlExistingDirectoryNotice ${LANG_SIMPCHINESE} "此目录中已有文件，Axolotl 会保留这些内容。"
+LangString axlExistingDirectoryNotice ${LANG_SIMPCHINESE} "此目录中已有文件，Warden 会保留这些内容。"
 LangString axlExistingInstallDirectoryPreserved ${LANG_SIMPCHINESE} "将保留现有应用目录。之后仍可在“设置 > 资源管理”中修改。"
 LangString axlInstallButton ${LANG_SIMPCHINESE} "安装"
 LangString axlBack ${LANG_SIMPCHINESE} "上一步"
@@ -1041,8 +1041,8 @@ LangString axlInstallDirectoryInvalid ${LANG_SIMPCHINESE} "请选择有效的绝
 LangString axlResourceDirectoryAbsolute ${LANG_SIMPCHINESE} "请选择有效的绝对应用目录。"
 LangString axlResourceDirectoryRoot ${LANG_SIMPCHINESE} "不能将磁盘或网络共享根目录直接用作应用目录。"
 LangString axlResourceDirectoryInsideInstall ${LANG_SIMPCHINESE} "应用目录必须与程序安装位置分开。"
-LangString axlResourceDirectoryNotWritable ${LANG_SIMPCHINESE} "Axolotl 无法写入该应用目录，请更换位置或调整目录权限。"
-LangString axlFinishTitle ${LANG_SIMPCHINESE} "Axolotl Launcher 已安装"
+LangString axlResourceDirectoryNotWritable ${LANG_SIMPCHINESE} "Warden 无法写入该应用目录，请更换位置或调整目录权限。"
+LangString axlFinishTitle ${LANG_SIMPCHINESE} "Warden Launcher 已安装"
 LangString axlFinishText ${LANG_SIMPCHINESE} "一切准备就绪。当前应用目录：$\r$\n$ResourceDir"
 LangString axlFinishButton ${LANG_SIMPCHINESE} "完成"
 LangString axlDataCleanupFailed ${LANG_SIMPCHINESE} "无法删除部分应用数据。重试清理，或选择忽略以保留剩余数据并继续卸载。"
@@ -1079,9 +1079,9 @@ Function StopForInstallerWebView2
   ${IfNot} ${Silent}
   ${AndIf} $PassiveMode <> 1
     InitPluginsDir
-    File "/oname=$PLUGINSDIR\AxolotlInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
+    File "/oname=$PLUGINSDIR\WardenInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
     StrCpy $0 2
-    ExecWait '"$PLUGINSDIR\AxolotlInstallerUI.exe" --webview2-required --$WebView2Status --language "$LANGUAGE"' $0
+    ExecWait '"$PLUGINSDIR\WardenInstallerUI.exe" --webview2-required --$WebView2Status --language "$LANGUAGE"' $0
     ${If} $0 = 10
       ExecShell "open" "https://go.microsoft.com/fwlink/p/?LinkId=2124703"
     ${EndIf}
@@ -1238,10 +1238,10 @@ Function .onInit
     ${EndIf}
     InitPluginsDir
     SetOutPath "$PLUGINSDIR"
-    File "/oname=$PLUGINSDIR\AxolotlInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
+    File "/oname=$PLUGINSDIR\WardenInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
     StrCpy $0 2
     ClearErrors
-    ExecWait '"$PLUGINSDIR\AxolotlInstallerUI.exe" --installer "$EXEPATH" --version "${VERSION}" --install-dir "$INSTDIR" --resource-dir "$ResourceDir" --fresh-install "$FreshInstall" --language "$LANGUAGE" --file-association "$FileAssociationState" --schematic-file-association "$SchematicAssociationState"' $0
+    ExecWait '"$PLUGINSDIR\WardenInstallerUI.exe" --installer "$EXEPATH" --version "${VERSION}" --install-dir "$INSTDIR" --resource-dir "$ResourceDir" --fresh-install "$FreshInstall" --language "$LANGUAGE" --file-association "$FileAssociationState" --schematic-file-association "$SchematicAssociationState"' $0
     ${If} $0 <> 2
       Quit
     ${EndIf}
@@ -1620,8 +1620,8 @@ Function un.onInit
   ${AndIfNot} ${Silent}
     InitPluginsDir
     SetOutPath "$PLUGINSDIR"
-    File "/oname=$PLUGINSDIR\AxolotlInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
-    ExecWait '"$PLUGINSDIR\AxolotlInstallerUI.exe" --uninstaller "$EXEPATH" --install-dir "$INSTDIR" --version "${VERSION}" --language "$LANGUAGE"' $0
+    File "/oname=$PLUGINSDIR\WardenInstallerUI.exe" "${AXL_INSTALLER_UI_PATH}"
+    ExecWait '"$PLUGINSDIR\WardenInstallerUI.exe" --uninstaller "$EXEPATH" --install-dir "$INSTDIR" --version "${VERSION}" --language "$LANGUAGE"' $0
     SetErrorLevel $0
     Quit
   ${EndIf}
@@ -1666,7 +1666,7 @@ FunctionEnd
 
 Function un.onUninstFailed
   ${If} $UninstallFailure == ""
-    StrCpy $UninstallFailure "Uninstallation stopped. Close Axolotl Launcher and retry."
+    StrCpy $UninstallFailure "Uninstallation stopped. Close Warden Launcher and retry."
   ${EndIf}
   Push "error:$UninstallFailure"
   Call un.ReportInstallerProgress

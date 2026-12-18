@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { unzipSync } from 'fflate'
@@ -15,7 +15,7 @@ import {
 it('creates pack.mcmeta with legacy and ranged pack formats', () => {
     expect(JSON.parse(createPackMcmeta(48)).pack.pack_format).toBe(48)
     expect(JSON.parse(createPackMcmeta([107, 1])).pack).toEqual({
-        description: 'Axolotl Recipe Generator',
+        description: 'Warden Recipe Generator',
         min_format: [107, 1],
         max_format: [107, 1],
     })
@@ -23,13 +23,13 @@ it('creates pack.mcmeta with legacy and ranged pack formats', () => {
 
 it('creates a datapack file name with a timestamp', () => {
     expect(createDatapackFileName('1.21', new Date('2026-01-02T03:04:05'))).toBe(
-        'axolotl-recipes-1.21-20260102-030405.zip',
+        'warden-recipes-1.21-20260102-030405.zip',
     )
 })
 
 it('creates a description listing recipe product names in brackets', () => {
     expect(createDatapackDescription(['橡木活板门', '闪长岩台阶'])).toBe(
-        'Axolotl Recipe Generator\n[橡木活板门] [闪长岩台阶]',
+        'Warden Recipe Generator\n[橡木活板门] [闪长岩台阶]',
     )
 })
 

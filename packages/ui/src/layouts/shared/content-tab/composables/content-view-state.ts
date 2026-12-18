@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import type { ContentSortMode } from './content-sorting'
@@ -24,7 +24,7 @@ export interface PinnedContentViewPreferencesV1 extends ContentViewFilters {
     sortMode: ContentSortMode
 }
 
-const STORAGE_PREFIX = 'axolotl-content-view-preferences-v1:'
+const STORAGE_PREFIX = 'warden-content-view-preferences-v1:'
 
 const sortModes = new Set<ContentSortMode>([
     'project-name-asc',

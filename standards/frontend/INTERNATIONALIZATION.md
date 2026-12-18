@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors -->
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 - [Internationalization (i18n)](#internationalization-i18n)
@@ -113,7 +113,7 @@ Render with the `<IntlFormatted>` component using named slots:
 
 The slot element decides the navigation primitive: an `<a>` when the target is external, a `<RouterLink>` for in-app routes.
 
-For simple emphasis (`'Welcome to <strong>Axolotl</strong>!'`):
+For simple emphasis (`'Welcome to <strong>Warden</strong>!'`):
 
 ```vue
 <template #strong="{ children }">

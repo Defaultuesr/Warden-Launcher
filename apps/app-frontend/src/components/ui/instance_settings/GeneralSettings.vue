@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors -->
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -394,7 +394,7 @@ const messages = defineMessages({
     },
     gameDirManagedNote: {
         id: 'instance.settings.tabs.general.game-dir.managed-note',
-        defaultMessage: 'This instance uses the Axolotl-managed folder.',
+        defaultMessage: 'This instance uses the Warden-managed folder.',
     },
     gameDirExternalNote: {
         id: 'instance.settings.tabs.general.game-dir.external-note',

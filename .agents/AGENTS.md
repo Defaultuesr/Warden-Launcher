@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Repository Agent Configuration
@@ -16,8 +16,8 @@
 ## Maintenance
 
 - Keep skills and references tracked. Agent-only scratch files belong outside `.agents/skills/`, in ignored `.agents/tmp/` or `.agents/cache/`; never ignore all of `.agents/`. Project tests, CI jobs and runtime diagnostics use system or runner temporary storage, never an Agent directory.
-- Keep upstream notices on imported Skills. For an imported Skill with unverified licensing, leave its content and notices as imported and document the specific directory in the [SPDX check's exclusions](../scripts/axolotl/check-spdx.py). Team-owned Skills follow the root SPDX rules.
+- Keep upstream notices on imported Skills. For an imported Skill with unverified licensing, leave its content and notices as imported and document the specific directory in the [SPDX check's exclusions](../scripts/warden/check-spdx.py). Team-owned Skills follow the root SPDX rules.
 - Agent intermediate and archived artifacts — plans, specs, worklogs and captured evidence — belong in the ignored `.agents/plans/`. Keep their filenames descriptive, because a later session reads the matching plan to restore the context of that work. Never force-add them past `.gitignore`.
 - Before removing a reference, inspect its callers. Preserve domain constraints when moving rules and update the root routing table when adding a new scoped entry point.
-- Run `pnpm axolotl:check-agents` after changing agent configuration. The check validates Skill frontmatter and evaluation fixtures and catches leftover legacy files and stale paths. Review Markdown links in changed instruction files; this check does not prove model behavior.
+- Run `pnpm warden:check-agents` after changing agent configuration. The check validates Skill frontmatter and evaluation fixtures and catches leftover legacy files and stale paths. Review Markdown links in changed instruction files; this check does not prove model behavior.
 - For workflow changes, exercise representative task scenarios and report the checks actually performed. Keep behavioral evals self-contained and do not claim they ran merely because their JSON is valid.

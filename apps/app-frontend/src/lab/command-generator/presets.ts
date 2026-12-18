@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import type { CommandDefinition } from './commands/types.ts'
@@ -26,7 +26,7 @@ export interface UserPreset {
     createdAt: number
 }
 
-const STORAGE_KEY = 'axolotl:command-generator:user-presets'
+const STORAGE_KEY = 'warden:command-generator:user-presets'
 
 export function getUserPresets(): UserPreset[] {
     try {

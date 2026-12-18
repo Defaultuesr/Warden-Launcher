@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <template>
@@ -196,12 +196,12 @@
 import { Button, defineMessages, useVIntl } from '@modrinth/ui'
 import { nextTick, onMounted, onScopeDispose, ref, watch } from 'vue'
 
-import blueBall from '@/assets/axolotl-balls/blueball.webp'
-import cyanBall from '@/assets/axolotl-balls/cyanball.webp'
-import pinkBall from '@/assets/axolotl-balls/pinkball.webp'
-import redBall from '@/assets/axolotl-balls/redball.webp'
-import superBall from '@/assets/axolotl-balls/superball.webp'
-import yellowBall from '@/assets/axolotl-balls/yellowball.webp'
+import blueBall from '@/assets/warden-balls/blueball.webp'
+import cyanBall from '@/assets/warden-balls/cyanball.webp'
+import pinkBall from '@/assets/warden-balls/pinkball.webp'
+import redBall from '@/assets/warden-balls/redball.webp'
+import superBall from '@/assets/warden-balls/superball.webp'
+import yellowBall from '@/assets/warden-balls/yellowball.webp'
 
 interface Piece {
     id: number
@@ -272,7 +272,7 @@ const overtimeCount = ref(0)
 // Reports when the run is finished so the host may replace it with another game.
 watch(gameOver, (value) => emit('settled', value), { immediate: true })
 const messages = defineMessages({
-    title: { id: 'app.settings.about.game.title', defaultMessage: 'Axolotl merge' },
+    title: { id: 'app.settings.about.game.title', defaultMessage: 'Warden merge' },
     score: { id: 'app.settings.about.game.score', defaultMessage: 'Score: {score}' },
     highestLevel: {
         id: 'app.settings.about.game.highest-level',
@@ -280,9 +280,9 @@ const messages = defineMessages({
     },
     gameOver: {
         id: 'app.settings.about.game.game-over',
-        defaultMessage: 'The axolotls got stranded!',
+        defaultMessage: 'The wardens got stranded!',
     },
-    completed: { id: 'app.settings.about.game.completed', defaultMessage: 'Rainbow axolotl!' },
+    completed: { id: 'app.settings.about.game.completed', defaultMessage: 'Rainbow warden!' },
     overtime: { id: 'app.settings.about.game.overtime', defaultMessage: 'Tide surge!' },
     overtimeDetail: {
         id: 'app.settings.about.game.overtime-detail',
@@ -298,11 +298,11 @@ const messages = defineMessages({
     levelLabel: { id: 'app.settings.about.game.level-label', defaultMessage: 'Highest level' },
     tideHint: {
         id: 'app.settings.about.game.tide-hint',
-        defaultMessage: 'The tide is falling — keep your axolotls underwater!',
+        defaultMessage: 'The tide is falling — keep your wardens underwater!',
     },
     tapToDrop: {
         id: 'app.settings.about.game.tap-to-drop',
-        defaultMessage: 'Click to drop a pink axolotl',
+        defaultMessage: 'Click to drop a pink warden',
     },
     restart: { id: 'app.settings.about.game.restart', defaultMessage: 'Restart' },
     exit: { id: 'app.settings.about.game.exit', defaultMessage: 'Exit game' },
@@ -313,7 +313,7 @@ const rainbowColors = ['#ff8fb3', '#ffd866', '#54c9c4', '#5c8ee8', '#f05ed2', '#
 const radiusRatios = [0.055, 0.075, 0.098, 0.128, 0.164, 0.21]
 const points = [10, 25, 60, 120, 250, 1200]
 const TIDE_FALL_SPEED = 0.005
-const AXOLOTL_MERGE_BEST_STORAGE_KEY = 'axolotl-merge-best-score'
+const WARDEN_MERGE_BEST_STORAGE_KEY = 'warden-merge-best-score'
 const ballImages = [pinkBall, yellowBall, cyanBall, redBall, blueBall, superBall]
 const ballSprites: (HTMLCanvasElement | null)[] = ballImages.map(() => null)
 ballImages.forEach((src, level) => prepareBallSprite(src, level))
@@ -404,7 +404,7 @@ function settleGame() {
 }
 
 function readBestScore() {
-    const raw = localStorage.getItem(AXOLOTL_MERGE_BEST_STORAGE_KEY)
+    const raw = localStorage.getItem(WARDEN_MERGE_BEST_STORAGE_KEY)
     const parsed = raw ? Number.parseInt(raw, 10) : 0
     return Number.isFinite(parsed) && parsed > 0 ? parsed : 0
 }
@@ -413,7 +413,7 @@ function recordScore() {
     if (score.value > bestScore.value) {
         bestScore.value = score.value
         newRecord.value = true
-        localStorage.setItem(AXOLOTL_MERGE_BEST_STORAGE_KEY, String(score.value))
+        localStorage.setItem(WARDEN_MERGE_BEST_STORAGE_KEY, String(score.value))
     }
 }
 
@@ -764,7 +764,7 @@ function prepareBallSprite(src: string, level: number) {
     image.src = src
 }
 
-function drawAxolotl(piece: Piece) {
+function drawWarden(piece: Piece) {
     if (!context) return
     const isRainbow = piece.level === colors.length - 1
     const spawnProgress = Math.min(1, (elapsed - piece.spawnAt) / 0.22)
@@ -939,7 +939,7 @@ function draw() {
         context.stroke()
     }
     context.restore()
-    for (const piece of pieces) drawAxolotl(piece)
+    for (const piece of pieces) drawWarden(piece)
     for (const shockwave of shockwaves) {
         const progress = Math.min(1, shockwave.age / shockwave.duration)
         const ringRadius = shockwave.maxRadius * easeOutCubic(progress)

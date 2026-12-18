@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::event::emit::{emit_instance, emit_process};
@@ -43,7 +43,7 @@ const LOG_BUFFER_CAPACITY: usize = 10_000;
 const LOG_BUFFER_BYTE_CAPACITY: usize = 4 * 1024 * 1024;
 const MAX_LIVE_LOG_LINE_BYTES: usize = 64 * 1024;
 const MAX_PERSISTED_LOG_LINE_BYTES: usize = 256 * 1024;
-const LOG_TRUNCATION_MARKER: &str = " … [log output truncated by Axolotl] … ";
+const LOG_TRUNCATION_MARKER: &str = " … [log output truncated by Warden] … ";
 const PROCESS_INITIALIZATION_TIMEOUT: std::time::Duration =
     std::time::Duration::from_secs(15);
 
@@ -1727,7 +1727,7 @@ mod post_upgrade_tests {
 
         assert!(truncated.is_char_boundary(truncated.len()));
         assert!(truncated.len() <= MAX_LIVE_LOG_LINE_BYTES);
-        assert!(truncated.contains("truncated by Axolotl"));
+        assert!(truncated.contains("truncated by Warden"));
         assert!(truncated.starts_with("prefix"));
         assert!(truncated.ends_with("suffix"));
     }
@@ -1744,7 +1744,7 @@ mod post_upgrade_tests {
 
         assert!(content.len() <= MAX_PERSISTED_LOG_LINE_BYTES);
         assert_eq!(content.len(), length_after_overflow);
-        assert!(content.contains("truncated by Axolotl"));
+        assert!(content.contains("truncated by Warden"));
     }
 
     #[tokio::test]
@@ -1762,7 +1762,7 @@ mod post_upgrade_tests {
             .unwrap()
             .unwrap();
 
-        assert!(first.contains("truncated by Axolotl"));
+        assert!(first.contains("truncated by Warden"));
         assert!(first.len() <= MAX_PERSISTED_LOG_LINE_BYTES);
         assert_eq!(second, "next\n");
     }
@@ -1841,7 +1841,7 @@ impl ProcessManager {
                 "--exact",
                 "state::process::process_wait_tests::sleeping_child",
             ])
-            .env("AXOLOTL_PROCESS_WAIT_TEST", "1")
+            .env("WARDEN_PROCESS_WAIT_TEST", "1")
             .kill_on_drop(true)
             .stdout(std::process::Stdio::null())
             .spawn()
@@ -1881,7 +1881,7 @@ mod process_wait_tests {
 
     #[test]
     fn sleeping_child() {
-        if std::env::var_os("AXOLOTL_PROCESS_WAIT_TEST").is_some() {
+        if std::env::var_os("WARDEN_PROCESS_WAIT_TEST").is_some() {
             std::thread::sleep(std::time::Duration::from_secs(30));
         }
     }

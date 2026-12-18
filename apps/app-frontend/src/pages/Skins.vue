@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors -->
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -188,9 +188,9 @@ const messages = defineMessages({
         id: 'app.skins.preview.edit-button',
         defaultMessage: 'Edit skin',
     },
-    axolotlAlt: {
-        id: 'app.skins.sign-in.axolotl-alt',
-        defaultMessage: 'Axolotl Launcher',
+    wardenAlt: {
+        id: 'app.skins.sign-in.warden-alt',
+        defaultMessage: 'Warden Launcher',
     },
     signInTitle: {
         id: 'app.skins.sign-in.title',
@@ -199,7 +199,7 @@ const messages = defineMessages({
     signInDescription: {
         id: 'app.skins.sign-in.description',
         defaultMessage:
-            'Please sign into your Minecraft account to use the skin management features of Axolotl Launcher.',
+            'Please sign into your Minecraft account to use the skin management features of Warden Launcher.',
     },
     signInButton: {
         id: 'app.skins.sign-in.button',
@@ -1372,8 +1372,8 @@ watch(offline, () => {
             class="relative mx-auto flex w-full max-w-xl flex-col gap-5 rounded-lg bg-surface-3 p-7 shadow-lg"
         >
             <img
-                src="@/assets/axolotl.png"
-                :alt="formatMessage(messages.axolotlAlt)"
+                src="@/assets/warden.png"
+                :alt="formatMessage(messages.wardenAlt)"
                 class="absolute -top-32 right-8 h-36 w-36 object-contain md:right-20"
             />
             <div

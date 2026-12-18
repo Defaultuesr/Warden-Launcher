@@ -1,11 +1,11 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! IPC command duration histogram.
 //!
 //! Tauri command handlers are instrumented with spans whose target starts with
 //! `theseus_gui`; this layer turns the span lifetime into the
-//! `axolotl.ipc.duration` histogram. Nothing is recorded when observability is
+//! `warden.ipc.duration` histogram. Nothing is recorded when observability is
 //! disabled, and the layer never emits tracing events itself, so it cannot
 //! feed back into the subscriber.
 //!
@@ -25,7 +25,7 @@ use tracing_subscriber::registry::LookupSpan;
 use launcher_observability::Attribute;
 
 const COMMAND_TARGET_PREFIX: &str = "theseus_gui";
-const DURATION_HISTOGRAM: &str = "axolotl.ipc.duration";
+const DURATION_HISTOGRAM: &str = "warden.ipc.duration";
 
 type Recorder = Arc<dyn Fn(&str, &str, f64) + Send + Sync>;
 

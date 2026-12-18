@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -58,7 +58,7 @@ const messages = defineMessages({
     },
     description: {
         id: 'app.settings.updates.channel.description',
-        defaultMessage: 'Choose which launcher versions Axolotl receives.',
+        defaultMessage: 'Choose which launcher versions Warden receives.',
     },
     channelLabel: {
         id: 'app.settings.updates.channel.label',
@@ -99,7 +99,7 @@ const messages = defineMessages({
     },
     upToDate: {
         id: 'app.settings.updates.up-to-date',
-        defaultMessage: 'Axolotl is up to date.',
+        defaultMessage: 'Warden is up to date.',
     },
     disabled: {
         id: 'app.settings.updates.disabled',
@@ -144,7 +144,7 @@ const messages = defineMessages({
     restartDescription: {
         id: 'app.settings.updates.channel.restart-description',
         defaultMessage:
-            'Restart Axolotl now to start using the new update channel, or restart manually later.',
+            'Restart Warden now to start using the new update channel, or restart manually later.',
     },
     restartDevelopmentDescription: {
         id: 'app.settings.updates.channel.restart-development-description',

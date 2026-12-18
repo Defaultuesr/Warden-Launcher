@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Imports a verified schematic while retaining its source-qualified artifact.
@@ -61,7 +61,7 @@ pub(crate) async fn install(
     })?;
     tokio::fs::create_dir_all(parent).await?;
     let temporary = tempfile::Builder::new()
-        .prefix(".axolotl-schematic-")
+        .prefix(".warden-schematic-")
         .tempfile_in(parent)?;
     tokio::fs::write(temporary.path(), bytes).await?;
     temporary.as_file().sync_all()?;

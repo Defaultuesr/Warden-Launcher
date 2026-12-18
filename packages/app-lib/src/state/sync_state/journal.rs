@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Durable prepare/decision/publish. Only a committed coordinator token decides.
@@ -106,7 +106,7 @@ impl Transaction {
         )
         .await?;
         let intent = Intent {
-            protocol: "axolotl-sync-commit".into(),
+            protocol: "warden-sync-commit".into(),
             schema_version: 1,
             expected: self.head.revision,
             desired,
@@ -154,7 +154,7 @@ pub(crate) async fn read_intent(
     let raw: serde_json::Value = serde_json::from_slice(&bytes)?;
     if (strict && raw.as_object().is_none_or(|object| object.len() != 4))
         || raw.get("protocol").and_then(serde_json::Value::as_str)
-            != Some("axolotl-sync-commit")
+            != Some("warden-sync-commit")
         || raw
             .get("schema_version")
             .and_then(serde_json::Value::as_u64)

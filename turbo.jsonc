@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 {
@@ -64,7 +64,7 @@
         "AWS_ACCESS_KEY_ID",
         "AWS_SECRET_ACCESS_KEY",
         "CURSEFORGE_API_KEY",
-        "AXOLOTL_DATA_DIR_SUFFIX",
+        "WARDEN_DATA_DIR_SUFFIX",
         "THESEUS_CONFIG_DIR",
         "THESEUS_DB_BACKUP_DIR"
       ]
@@ -78,7 +78,7 @@
       "cache": false,
       "env": ["CARGO_*", "RUST_*", "RUSTFLAGS", "SQLX_OFFLINE"],
       "passThroughEnv": [
-        "AXOLOTL_BUILD_RESOURCES",
+        "WARDEN_BUILD_RESOURCES",
         "TAURI_SIGNING_PRIVATE_KEY",
         "TAURI_SIGNING_PRIVATE_KEY_PASSWORD",
         "CURSEFORGE_API_KEY"
@@ -113,9 +113,9 @@
         "__NV_DISABLE_EXPLICIT_SYNC",
         "JAVA_HOME",
         "CURSEFORGE_API_KEY",
-        "AXOLOTL_CURSEFORGE_API_KEY",
-        "AXOLOTL_CURSEFORGE_API_BASE_URL",
-        "AXOLOTL_DATA_DIR_SUFFIX",
+        "WARDEN_CURSEFORGE_API_KEY",
+        "WARDEN_CURSEFORGE_API_BASE_URL",
+        "WARDEN_DATA_DIR_SUFFIX",
         "THESEUS_CONFIG_DIR",
         "THESEUS_DB_BACKUP_DIR"
       ]

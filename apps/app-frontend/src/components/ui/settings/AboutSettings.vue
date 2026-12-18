@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -32,7 +32,7 @@ import AfdianIcon from '@/assets/external/afdian.png'
 import QqIcon from '@/assets/external/qq.svg?component'
 import EasterEggContributorsModal from '@/components/ui/easteregg/EasterEggContributorsModal.vue'
 import EasterEggGameModal from '@/components/ui/easteregg/EasterEggGameModal.vue'
-import { AxolotlBrandConfig } from '@/config'
+import { WardenBrandConfig } from '@/config'
 import { contributors, type TeamMember, teamMembers } from '@/data/about'
 
 import { type AboutMemberExperience, getAboutMemberExperience } from './about-member-experiences'
@@ -69,9 +69,9 @@ let pressStart = { x: 0, y: 0 }
 let suppressNextMemberClick = false
 const replayOobe = inject<() => void>('replayOobe')
 
-const licenseUrl = `${AxolotlBrandConfig.repositoryUrl}/blob/main/LICENSE`
-const copyingUrl = `${AxolotlBrandConfig.repositoryUrl}/blob/main/COPYING.md`
-const thirdPartyLicensesUrl = `${AxolotlBrandConfig.repositoryUrl}/tree/main/third-party/licenses`
+const licenseUrl = `${WardenBrandConfig.repositoryUrl}/blob/main/LICENSE`
+const copyingUrl = `${WardenBrandConfig.repositoryUrl}/blob/main/COPYING.md`
+const thirdPartyLicensesUrl = `${WardenBrandConfig.repositoryUrl}/tree/main/third-party/licenses`
 
 onMounted(() => {
     void getVersion()
@@ -90,7 +90,7 @@ onErrorCaptured(() => {
 })
 
 async function copyQqGroupNumber() {
-    await navigator.clipboard.writeText(AxolotlBrandConfig.qqGroupNumber)
+    await navigator.clipboard.writeText(WardenBrandConfig.qqGroupNumber)
     copied.value = true
     setTimeout(() => {
         copied.value = false
@@ -277,12 +277,12 @@ const messages = defineMessages({
     attribution: {
         id: 'app.settings.about.attribution',
         defaultMessage:
-            'Axolotl Launcher is a modified version of the open-source Modrinth codebase.',
+            'Warden Launcher is a modified version of the open-source Modrinth codebase.',
     },
     notAffiliated: {
         id: 'app.settings.about.not-affiliated',
         defaultMessage:
-            'Modrinth is a trademark of Rinth, Inc. Axolotl Launcher is not affiliated with or endorsed by Rinth, Inc.',
+            'Modrinth is a trademark of Rinth, Inc. Warden Launcher is not affiliated with or endorsed by Rinth, Inc.',
     },
     originalSource: {
         id: 'app.settings.about.original-source',
@@ -312,27 +312,27 @@ const messages = defineMessages({
 
 const projectLinks = [
     {
-        href: AxolotlBrandConfig.website,
+        href: WardenBrandConfig.website,
         label: messages.projectWebsite,
         icon: GlobeIcon,
     },
     {
-        href: AxolotlBrandConfig.repositoryUrl,
+        href: WardenBrandConfig.repositoryUrl,
         label: messages.repository,
         icon: GithubIcon,
     },
     {
-        href: AxolotlBrandConfig.supportUrl,
+        href: WardenBrandConfig.supportUrl,
         label: messages.reportIssue,
         icon: IssuesIcon,
     },
     {
-        href: AxolotlBrandConfig.discordInviteUrl,
+        href: WardenBrandConfig.discordInviteUrl,
         label: messages.joinDiscord,
         icon: DiscordIcon,
     },
     {
-        href: AxolotlBrandConfig.qqChannelUrl,
+        href: WardenBrandConfig.qqChannelUrl,
         label: messages.qqChannel,
         icon: QqChannelIcon,
     },
@@ -366,7 +366,7 @@ const projectLinks = [
                     <h2 class="m-0 text-xl font-semibold text-[var(--color-text-primary)]">
                         {{
                             formatMessage(messages.productTitle, {
-                                productName: AxolotlBrandConfig.productName,
+                                productName: WardenBrandConfig.productName,
                             })
                         }}
                     </h2>
@@ -479,7 +479,7 @@ const projectLinks = [
                             {{ formatMessage(messages.qqGroup) }}
                         </span>
                         <span class="block text-sm text-[var(--color-text-tertiary)]">
-                            {{ AxolotlBrandConfig.qqGroupNumber }}
+                            {{ WardenBrandConfig.qqGroupNumber }}
                         </span>
                     </span>
                     <span class="shrink-0" aria-live="polite">
@@ -496,7 +496,7 @@ const projectLinks = [
                 </button>
 
                 <a
-                    :href="AxolotlBrandConfig.sponsorUrl"
+                    :href="WardenBrandConfig.sponsorUrl"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="flex min-w-0 items-center gap-3 rounded-xl bg-surface-4 p-4 transition-colors hover:bg-surface-5 sm:col-span-2"

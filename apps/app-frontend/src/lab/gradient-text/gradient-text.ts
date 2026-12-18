@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 export const TEXT_FORMATS = ['bold', 'italic', 'underlined', 'strikethrough', 'obfuscated'] as const
@@ -66,7 +66,7 @@ type Color = {
 export const DEFAULT_GRADIENT_COLORS = ['#A855F7', '#22C55E']
 
 export const DEFAULT_GRADIENT_DOCUMENT: GradientTextDocument = {
-    lines: [[{ text: 'Axolotl', formats: [] }]],
+    lines: [[{ text: 'Warden', formats: [] }]],
 }
 
 export const gradientFormatAdapters: readonly GradientFormatAdapter[] = [

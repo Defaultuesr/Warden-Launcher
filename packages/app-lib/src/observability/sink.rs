@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Bridge from the transport-free telemetry contract to OpenTelemetry.
@@ -24,7 +24,7 @@ use opentelemetry_sdk::trace::SdkTracer;
 use parking_lot::Mutex;
 
 /// Target attached to every exported structured event.
-const EVENT_TARGET: &str = "axolotl.observability";
+const EVENT_TARGET: &str = "warden.observability";
 
 pub(crate) struct OtlpSink {
     logger: Option<SdkLogger>,
@@ -325,12 +325,12 @@ mod tests {
         let sink = OtlpSink::new(None, test_tracer(), provider.meter("test"));
 
         sink.add_counter(
-            "axolotl.errors",
+            "warden.errors",
             1,
             &[Attribute::new(attrs::OUTCOME, "error")],
         );
         sink.record_histogram(
-            "axolotl.ipc.duration",
+            "warden.ipc.duration",
             12.5,
             &[Attribute::new("command", "list_instances")],
         );
@@ -343,8 +343,8 @@ mod tests {
             .flat_map(|scope| scope.metrics())
             .map(|metric| metric.name().to_owned())
             .collect();
-        assert!(names.iter().any(|name| name == "axolotl.errors"));
-        assert!(names.iter().any(|name| name == "axolotl.ipc.duration"));
+        assert!(names.iter().any(|name| name == "warden.errors"));
+        assert!(names.iter().any(|name| name == "warden.ipc.duration"));
 
         provider.shutdown().unwrap();
     }

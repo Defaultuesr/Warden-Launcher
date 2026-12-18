@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import 'overlayscrollbars/overlayscrollbars.css'
@@ -19,7 +19,7 @@ import i18nPlugin from '@/plugins/i18n'
 import i18nDebugPlugin from '@/plugins/i18n-debug'
 import router from '@/routes'
 
-performance.mark('axolotl:entry-evaluated')
+performance.mark('warden:entry-evaluated')
 
 const pinia = createPinia()
 
@@ -58,7 +58,7 @@ app.use(i18nDebugPlugin)
 app.directive('overlay-scrollbars', overlayScrollbarsDirective)
 app.directive('tooltip', tooltipDirective)
 
-performance.mark('axolotl:mount-started')
+performance.mark('warden:mount-started')
 app.mount('#app')
-performance.mark('axolotl:mount-finished')
+performance.mark('warden:mount-finished')
 void initializeLocale().catch(console.error)

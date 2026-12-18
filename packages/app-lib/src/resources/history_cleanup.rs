@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::*;
@@ -145,7 +145,7 @@ async fn root(
         || scope.instance.symlink_target.is_some()
     {
         return Err(invalid(
-            "old cleanup is only available for Axolotl-owned instances",
+            "old cleanup is only available for Warden-owned instances",
         ));
     }
     let root = crate::state::instances::commands::instance_content_root(

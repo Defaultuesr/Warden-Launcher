@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { readFileSync } from 'fs'
@@ -15,7 +15,7 @@ process.chdir(projectRoot)
 
 /** Ships demo-data.json next to the built index.html, where a site can replace it. */
 const demoData: Plugin = {
-    name: 'axolotl-demo-data',
+    name: 'warden-demo-data',
     generateBundle() {
         this.emitFile({
             type: 'asset',
@@ -54,7 +54,7 @@ export default defineConfig((env: ConfigEnv) => {
             ],
         },
         // tauri.conf.json takes its version from this package.json, which each release tag sets.
-        define: { __AXOLOTL_DEMO_VERSION__: JSON.stringify(appPackage.version) },
+        define: { __WARDEN_DEMO_VERSION__: JSON.stringify(appPackage.version) },
         server: { port: 5202, strictPort: false },
         build: {
             outDir: resolve(projectRoot, 'demo/dist'),

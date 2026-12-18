@@ -1,20 +1,20 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Environment-driven configuration for OTLP export.
 //!
 //! The launcher reads the standard OpenTelemetry exporter variables, but is
 //! deliberately stricter than the SDK defaults: export only starts when
-//! `AXOLOTL_OBSERVABILITY` opts in, only `http/protobuf` is accepted, and plain
+//! `WARDEN_OBSERVABILITY` opts in, only `http/protobuf` is accepted, and plain
 //! HTTP endpoints are limited to loopback hosts so credentials and telemetry
 //! never travel unencrypted to a remote collector.
 
 use std::fmt;
 use std::time::Duration;
 
-const ENABLE_VAR: &str = "AXOLOTL_OBSERVABILITY";
-const LOGS_VAR: &str = "AXOLOTL_OBSERVABILITY_LOGS";
-const RAW_LOGS_VAR: &str = "AXOLOTL_OBSERVABILITY_RAW_LOGS";
+const ENABLE_VAR: &str = "WARDEN_OBSERVABILITY";
+const LOGS_VAR: &str = "WARDEN_OBSERVABILITY_LOGS";
+const RAW_LOGS_VAR: &str = "WARDEN_OBSERVABILITY_RAW_LOGS";
 
 const GENERAL_ENDPOINT_VAR: &str = "OTEL_EXPORTER_OTLP_ENDPOINT";
 const GENERAL_HEADERS_VAR: &str = "OTEL_EXPORTER_OTLP_HEADERS";
@@ -31,7 +31,7 @@ const BSP_MAX_QUEUE_SIZE_VAR: &str = "OTEL_BSP_MAX_QUEUE_SIZE";
 const BSP_MAX_EXPORT_BATCH_SIZE_VAR: &str = "OTEL_BSP_MAX_EXPORT_BATCH_SIZE";
 const BSP_SCHEDULE_DELAY_VAR: &str = "OTEL_BSP_SCHEDULE_DELAY";
 
-const DEFAULT_SERVICE_NAME: &str = "axolotl-launcher";
+const DEFAULT_SERVICE_NAME: &str = "warden-launcher";
 const DEFAULT_SAMPLE_RATIO: f64 = 0.1;
 const DEFAULT_TIMEOUT_MS: u64 = 10_000;
 const DEFAULT_BSP_MAX_QUEUE_SIZE: usize = 2_048;
@@ -343,7 +343,7 @@ fn validate_protocol(
 
 fn missing_endpoint_error(signal: Signal) -> ConfigError {
     ConfigError::new(format!(
-        "AXOLOTL_OBSERVABILITY is enabled but neither {GENERAL_ENDPOINT_VAR} nor {} is set",
+        "WARDEN_OBSERVABILITY is enabled but neither {GENERAL_ENDPOINT_VAR} nor {} is set",
         signal.endpoint_var()
     ))
 }

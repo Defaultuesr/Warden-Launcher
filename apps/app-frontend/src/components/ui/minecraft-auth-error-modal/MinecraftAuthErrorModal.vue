@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors -->
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -24,7 +24,7 @@ import {
 import { useClipboard } from '@vueuse/core'
 import { computed, ref } from 'vue'
 
-import { AxolotlBrandConfig } from '@/config'
+import { WardenBrandConfig } from '@/config'
 import { login as login_flow, set_default_user } from '@/helpers/auth.js'
 import i18n from '@/i18n.config'
 import { handleSevereError } from '@/store/error.js'
@@ -312,7 +312,7 @@ const debugInfo = computed(() => rawError.value || formatMessage(messages.noErro
         </div>
         <template #actions>
             <div class="flex flex-wrap items-center justify-end gap-2">
-                <ButtonLink :href="AxolotlBrandConfig.supportUrl" @click="modal?.hide()">
+                <ButtonLink :href="WardenBrandConfig.supportUrl" @click="modal?.hide()">
                     <MessagesSquareIcon /> {{ formatMessage(messages.contactSupport) }}
                 </ButtonLink>
                 <Button type="colored" color="brand" :disabled="loadingSignIn" @click="signInAgain">

@@ -1,4 +1,4 @@
-; SPDX-FileCopyrightText: 2026 Axolotl Team
+; SPDX-FileCopyrightText: 2026 Warden Team
 ; SPDX-License-Identifier: GPL-3.0-only
 
 !ifndef AXL_EXECUTABLE_INSTALL_INCLUDED
@@ -19,7 +19,7 @@ Function AxlLogExecutableInstall
   Exch $0
   Push $1
   ClearErrors
-  FileOpen $1 "$INSTDIR\.axolotl-install.log" a
+  FileOpen $1 "$INSTDIR\.warden-install.log" a
   ${IfNot} ${Errors}
     FileWrite $1 "$0$\r$\n"
     FileClose $1
@@ -43,7 +43,7 @@ FunctionEnd
 !macro AxlAcquireInstallOwnership
   ; OPEN_ALWAYS never truncates the lock. The kernel releases the exclusive
   ; sharing handle after this installer and any replacement helper exit.
-  System::Call 'kernel32::CreateFileW(w "$INSTDIR\.axolotl-install.lock", i 0xC0000000, i 0, p 0, i 4, i 0x80, p 0) p.r0'
+  System::Call 'kernel32::CreateFileW(w "$INSTDIR\.warden-install.lock", i 0xC0000000, i 0, p 0, i 4, i 0x80, p 0) p.r0'
   ${If} $0 == -1
     !insertmacro AxlExecutableFailure "Another installer is using this directory, or it is not writable."
   ${EndIf}
@@ -62,17 +62,17 @@ FunctionEnd
   ; unique sibling file. Never point File at the installed main executable.
   File "/oname=$AxlExecutableStage" "${SOURCE}"
   InitPluginsDir
-  File "/oname=$PLUGINSDIR\AxolotlExecutableInstall.exe" "${AXL_INSTALLER_UI_PATH}"
+  File "/oname=$PLUGINSDIR\WardenExecutableInstall.exe" "${AXL_INSTALLER_UI_PATH}"
   StrCpy $0 2
   ; The helper duplicates this ownership handle before it examines the stage,
   ; so terminating the installer cannot admit a competing commit too early.
   System::Call 'kernel32::GetCurrentProcessId() i.r1'
   ClearErrors
-  ExecWait '"$PLUGINSDIR\AxolotlExecutableInstall.exe" --install-executable "$AxlExecutableStage" "${TARGET}" "${AXL_EXECUTABLE_BYTES}" "${AXL_EXECUTABLE_SHA256}" "$1" "$AxlInstallLock"' $0
+  ExecWait '"$PLUGINSDIR\WardenExecutableInstall.exe" --install-executable "$AxlExecutableStage" "${TARGET}" "${AXL_EXECUTABLE_BYTES}" "${AXL_EXECUTABLE_SHA256}" "$1" "$AxlInstallLock"' $0
   ${If} ${Errors}
   ${OrIf} $0 != 0
     Delete "$AxlExecutableStage"
-    !insertmacro AxlExecutableFailure "Could not verify or replace the executable. See .axolotl-install.log in the installation directory."
+    !insertmacro AxlExecutableFailure "Could not verify or replace the executable. See .warden-install.log in the installation directory."
   ${EndIf}
 !macroend
 

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import '@modrinth/ui/directives/tooltip-styles.ts'
@@ -205,7 +205,7 @@ async function render(
 
 it('keeps server identities and actions inside the management viewport', async () => {
     api.list = data()
-    localStorage.setItem('axolotl-library-display-mode', 'standard')
+    localStorage.setItem('warden-library-display-mode', 'standard')
     const { wrapper, host } = await render(ServersOverview)
     for (const [width, theme] of [
         [1100, 'dark'],
@@ -217,10 +217,10 @@ it('keeps server identities and actions inside the management viewport', async (
         await flushPromises()
         await waitFor(() => wrapper.element.getAnimations({ subtree: true }).length === 0)
         expect(wrapper.element.scrollWidth).toBeLessThanOrEqual(wrapper.element.clientWidth + 1)
-        if (import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE)
+        if (import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE)
             await page.screenshot({
                 element: host,
-                path: `${import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE}/servers-${width}-${theme}.png`,
+                path: `${import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE}/servers-${width}-${theme}.png`,
             })
     }
 })
@@ -250,10 +250,10 @@ it('keeps open and lifecycle actions separate and exposes them without hovering 
         await retry.trigger('click')
         expect(wrapper.emitted('resume')).toHaveLength(1)
         expect(wrapper.find('button button').exists()).toBe(false)
-        if (import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE && variant === 'library')
+        if (import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE && variant === 'library')
             await page.screenshot({
                 element: wrapper.element,
-                path: `${import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE}/server-library-card.png`,
+                path: `${import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE}/server-library-card.png`,
             })
     }
 })
@@ -311,10 +311,10 @@ it('keeps the detail heading and primary controls visible with a long server nam
         await page.viewport(width, 780)
         await flushPromises()
         expect(wrapper.element.scrollWidth).toBeLessThanOrEqual(wrapper.element.clientWidth + 1)
-        if (import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE)
+        if (import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE)
             await page.screenshot({
                 element: host,
-                path: `${import.meta.env.VITE_AXOLOTL_VISUAL_EVIDENCE}/server-detail-${width}.png`,
+                path: `${import.meta.env.VITE_WARDEN_VISUAL_EVIDENCE}/server-detail-${width}.png`,
             })
     }
 })

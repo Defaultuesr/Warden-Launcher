@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Theseus directory information
@@ -92,7 +92,7 @@ async fn prepare_move_destination(destination: &Path) -> crate::Result<()> {
     let result = async {
         create_move_destination(destination, &mut created).await?;
         let probe = destination
-            .join(format!(".axolotl-directory-move-{}", uuid::Uuid::new_v4()));
+            .join(format!(".warden-directory-move-{}", uuid::Uuid::new_v4()));
         let mut file = fs::OpenOptions::new()
             .write(true)
             .create_new(true)
@@ -172,7 +172,7 @@ impl MovePath {
             return false;
         };
         let mut parts = relative.iter().skip(1);
-        [".axolotl", "operations"].into_iter().all(|name| {
+        [".warden", "operations"].into_iter().all(|name| {
             parts.next().is_some_and(|part| {
                 part == name
                     || (cfg!(windows) && part.eq_ignore_ascii_case(name))
@@ -958,7 +958,7 @@ mod directory_move_tests {
         let temp = tempfile::tempdir().unwrap();
         let source = temp.path().join("old");
         let destination = temp.path().join("new");
-        let relative = "profiles/first/.axolotl/operations/record.json";
+        let relative = "profiles/first/.warden/operations/record.json";
         let path = super::MovePath {
             old: source.join(relative),
             new: destination.join(relative),

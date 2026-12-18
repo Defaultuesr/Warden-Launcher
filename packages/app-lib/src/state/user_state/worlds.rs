@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::{Domain, ensure_supported, key, supported};
@@ -9,7 +9,7 @@ use serde_json::{Value, json};
 use std::collections::HashMap;
 
 pub(crate) fn domain(persistence: &Persistence) -> Domain {
-    Domain::new(persistence, "worlds", "axolotl-world-choices")
+    Domain::new(persistence, "worlds", "warden-world-choices")
 }
 pub(super) fn decode(
     raw: &Value,

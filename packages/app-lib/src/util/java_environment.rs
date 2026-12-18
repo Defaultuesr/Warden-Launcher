@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Keep launcher rendering workarounds out of Java and game launch hooks.
@@ -268,7 +268,7 @@ mod tests {
 
     #[test]
     fn child_environment_probe() {
-        if std::env::var_os("AXOLOTL_JAVA_ENVIRONMENT_TEST").is_none() {
+        if std::env::var_os("WARDEN_JAVA_ENVIRONMENT_TEST").is_none() {
             return;
         }
         for key in LAUNCHER_RENDERING_ENVIRONMENT
@@ -303,7 +303,7 @@ mod tests {
             "util::java_environment::tests::child_environment_probe",
             "--nocapture",
         ]);
-        command.env("AXOLOTL_JAVA_ENVIRONMENT_TEST", "1");
+        command.env("WARDEN_JAVA_ENVIRONMENT_TEST", "1");
         command.env("APPDATA", "test-roaming");
         command.env("LOCALAPPDATA", "test-local");
         command.env("USERPROFILE", "test-profile");

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::{
@@ -86,15 +86,15 @@ pub struct ImportPlanSnapshot {
 
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(rename_all = "snake_case")]
-struct AxolotlConfigMetadata {
+struct WardenConfigMetadata {
     schema_version: Option<u32>,
     #[serde(default)]
-    content_set: AxolotlContentSetMetadata,
+    content_set: WardenContentSetMetadata,
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(rename_all = "snake_case")]
-struct AxolotlContentSetMetadata {
+struct WardenContentSetMetadata {
     #[serde(default)]
     game_version: Option<String>,
     #[serde(default)]
@@ -275,7 +275,7 @@ fn detect_import_plan_info(
             "Detected imported loader adjuncts"
         );
     }
-    let config_info = read_axolotl_config(source);
+    let config_info = read_warden_config(source);
     DetectedInstanceInfo {
         vanilla_name: config_info
             .as_ref()
@@ -318,13 +318,13 @@ fn detect_import_plan_info(
     }
 }
 
-fn read_axolotl_config(source: &Path) -> Option<AxolotlConfigMetadata> {
-    let path = source.join("axolotl_config.json");
+fn read_warden_config(source: &Path) -> Option<WardenConfigMetadata> {
+    let path = source.join("warden_config.json");
     if !path.is_file() {
         return None;
     }
     let content = std::fs::read_to_string(&path).ok()?;
-    let config: AxolotlConfigMetadata = serde_json::from_str(&content).ok()?;
+    let config: WardenConfigMetadata = serde_json::from_str(&content).ok()?;
     (config.schema_version == Some(1)).then_some(config)
 }
 
@@ -349,7 +349,7 @@ fn resolve_versions(
         loader == "labymod" || loader.starts_with("labymod-")
     }) {
         return Err(crate::ErrorKind::InputError(
-            "Unsupported loader LabyMod: Axolotl does not install, update, or repair LabyMod instances"
+            "Unsupported loader LabyMod: Warden does not install, update, or repair LabyMod instances"
                 .to_string(),
         )
         .into());

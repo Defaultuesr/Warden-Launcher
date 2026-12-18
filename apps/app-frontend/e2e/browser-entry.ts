@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { installDemoBackend } from '../demo/backend'
@@ -7,7 +7,7 @@ import { settingsHandlers, useDemoSettings } from '../demo/backend/settings'
 import { OOBE_STEP_IDS } from '../src/components/ui/oobe/step-ids'
 import type { AppSettings } from '../src/helpers/settings'
 
-const savedSettingsKey = 'axolotl-e2e-settings'
+const savedSettingsKey = 'warden-e2e-settings'
 const readSettings = () => settingsHandlers['plugin:settings|settings_get']({}) as AppSettings
 
 useDemoSettings({ locale: 'en-US', defaultPage: 'Home', theme: 'dark' })

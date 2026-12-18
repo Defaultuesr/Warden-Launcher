@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::path::{Path, PathBuf};
@@ -414,7 +414,7 @@ pub(crate) fn mmc_dependencies(
         let uid = component.uid.to_ascii_lowercase();
         if uid.contains("labymod") {
             return Err(crate::ErrorKind::InputError(
-                "Unsupported loader LabyMod: Axolotl does not install, update, or repair LabyMod instances"
+                "Unsupported loader LabyMod: Warden does not install, update, or repair LabyMod instances"
                     .to_string(),
             )
             .into());

@@ -17,7 +17,7 @@
 		"minecraft:iron_axe",
 		"minecraft:copper_axe"
 	],
-	"minecraft:axolotl_food": ["minecraft:tropical_fish_bucket"],
+	"minecraft:warden_food": ["minecraft:tropical_fish_bucket"],
 	"minecraft:bamboo_blocks": ["minecraft:bamboo_block", "minecraft:stripped_bamboo_block"],
 	"minecraft:banners": [
 		"minecraft:white_banner",

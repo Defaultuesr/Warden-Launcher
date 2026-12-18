@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { beforeEach, describe, expect, it } from 'vitest'
@@ -154,11 +154,11 @@ describe('buildCommand', () => {
     it('generates a summon command with NBT', () => {
         expect(
             buildCommand('summon', {
-                entity: 'minecraft:axolotl',
+                entity: 'minecraft:warden',
                 pos: '~ ~ ~',
                 nbt: '{Variant:0}',
             }),
-        ).toBe('/summon minecraft:axolotl ~ ~ ~ {Variant:0}')
+        ).toBe('/summon minecraft:warden ~ ~ ~ {Variant:0}')
     })
 
     it('generates a command with no arguments', () => {

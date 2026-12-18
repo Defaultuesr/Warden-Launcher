@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::api::Result;
@@ -31,7 +31,7 @@ const UPDATE_SERVER_LATEST_URL: &str = "https://update.axlmc.org/latest";
 const UPDATE_SERVER_API: &str = "https://update.axlmc.org/api/versions";
 const UPDATE_ARTIFACT_BASE: &str = "https://dist.axlmc.org/";
 const GITHUB_RELEASE_BASE: &str =
-    "https://github.com/Axolotl-Launcher/Axolotl/releases/download/";
+    "https://github.com/Warden-Launcher/Warden/releases/download/";
 const UPDATE_NODE_DNS: &str = "saas.sin.fan";
 const UPDATE_NODE_PROBE_TIMEOUT: Duration = Duration::from_secs(8);
 const UPDATE_NODE_PROBE_BYTES: u64 = 4 * 1024 * 1024;
@@ -110,7 +110,7 @@ impl PendingUpdate {
     pub fn install(self, restart: bool) -> std::result::Result<(), String> {
         match self {
             Self::Installer(_, _, UpdateMethod::Manual) => {
-                Err("This copy of Axolotl Launcher cannot update itself".into())
+                Err("This copy of Warden Launcher cannot update itself".into())
             }
             Self::Installer(update, data, method) => {
                 if let Some(installer) = method.package_installer() {
@@ -322,7 +322,7 @@ fn select_portable_artifact(
         }
     };
     let expected =
-        format!("Axolotl_Launcher_{}_{suffix}_portable.zip", release.version);
+        format!("Warden_Launcher_{}_{suffix}_portable.zip", release.version);
     let mut matches = release.artifacts.iter().filter(|entry| {
         entry.kind == "portable"
             && entry.variant.as_deref() == Some("portable")
@@ -527,9 +527,9 @@ async fn check_with_endpoints<R: Runtime>(
         .updater_builder()
         .endpoints(vec![update_endpoint()?])?
         .header("Accept", "application/json")?
-        .header("X-Axolotl-Channel", channel)?
-        .header("X-Axolotl-Platform", platform)?
-        .header("X-Axolotl-Version", current_version)?
+        .header("X-Warden-Channel", channel)?
+        .header("X-Warden-Platform", platform)?
+        .header("X-Warden-Version", current_version)?
         .on_before_exit(move || {
             close_database_before_installer();
             // The plugin's default hook clears Tauri's resource tables before
@@ -936,7 +936,7 @@ pub async fn enqueue_update_for_installation<R: Runtime>(
     let checked = webview.resources_table().get::<CheckedUpdate>(rid)?;
     if checked.install_method == UpdateMethod::Manual {
         return Err(catalog_error(
-            "This copy of Axolotl Launcher cannot update itself. Download the new version from the website or update it with your package manager.".into(),
+            "This copy of Warden Launcher cannot update itself. Download the new version from the website or update it with your package manager.".into(),
         ));
     }
     let update = &checked.update;
@@ -1068,8 +1068,8 @@ pub enum UpdateMethod {
 }
 
 /// Package name of the launcher in both the .deb and the .rpm: the Tauri
-/// bundler kebab-cases the product name ("Axolotl Launcher").
-const PACKAGE_NAME: &str = "axolotl-launcher";
+/// bundler kebab-cases the product name ("Warden Launcher").
+const PACKAGE_NAME: &str = "warden-launcher";
 
 /// The package manager command that installs an update package.
 pub struct PackageInstaller {
@@ -1337,7 +1337,7 @@ async fn with_staged_package<T: Send + 'static>(
 ) -> Result<T> {
     tokio::task::spawn_blocking(move || {
         let directory = tempfile::Builder::new()
-            .prefix("axolotl-package-")
+            .prefix("warden-package-")
             .tempdir()?;
         let path = directory.path().join(format!("update.{variant}"));
         write_package_exclusively(&path, &data)?;
@@ -1570,7 +1570,7 @@ mod tests {
         assert!(
             !super::bounded_package_probe(
                 tokio::process::Command::new(
-                    "axolotl-nonexistent-rpm-probe-611fedca"
+                    "warden-nonexistent-rpm-probe-611fedca"
                 ),
                 timeout,
             )
@@ -1581,7 +1581,7 @@ mod tests {
     #[test]
     #[ignore = "subprocess fixture for the bounded startup probe"]
     fn package_probe_stalled_child_fixture() {
-        let directory = std::env::var_os("AXOLOTL_TEST_RPM_PROBE_DIRECTORY")
+        let directory = std::env::var_os("WARDEN_TEST_RPM_PROBE_DIRECTORY")
             .expect("only the probe test starts this fixture");
         let directory = std::path::PathBuf::from(directory);
         std::fs::write(directory.join("started"), b"started").unwrap();
@@ -1601,7 +1601,7 @@ mod tests {
                 "--exact",
                 "updater_impl::tests::package_probe_stalled_child_fixture",
             ])
-            .env("AXOLOTL_TEST_RPM_PROBE_DIRECTORY", directory.path());
+            .env("WARDEN_TEST_RPM_PROBE_DIRECTORY", directory.path());
         let started = std::time::Instant::now();
         let owned = super::bounded_package_probe(
             command,
@@ -1668,7 +1668,7 @@ mod tests {
             move |path| -> std::io::Result<()> {
                 *captured.lock().unwrap() = Some(path.to_path_buf());
                 std::process::Command::new(
-                    "axolotl-missing-package-installer-66b39c7d",
+                    "warden-missing-package-installer-66b39c7d",
                 )
                 .output()
                 .map(|_| ())
@@ -1942,14 +1942,14 @@ mod tests {
         serde_json::from_value(serde_json::json!({
             "version": "1.10.5",
             "artifacts": [
-                artifact("installer", Some("rpm"), "x86_64", "Axolotl.Launcher-1.10.5-1.x86_64.rpm"),
-                artifact("installer", Some("appimage"), "x86_64", "Axolotl.Launcher_1.10.5_amd64.AppImage"),
-                artifact("updater", Some("tauri"), "x86_64", "Axolotl.Launcher_1.10.5_amd64.AppImage.tar.gz"),
-                artifact("installer", Some("deb"), "x86_64", "Axolotl.Launcher_1.10.5_amd64.deb"),
-                artifact("installer", Some("deb"), "aarch64", "Axolotl.Launcher_1.10.5_arm64.deb"),
-                artifact("signature", None, "", "Axolotl.Launcher-1.10.5-1.x86_64.rpm.sig"),
-                artifact("signature", None, "", "Axolotl.Launcher_1.10.5_amd64.AppImage.tar.gz.sig"),
-                artifact("signature", None, "", "Axolotl.Launcher_1.10.5_amd64.deb.sig"),
+                artifact("installer", Some("rpm"), "x86_64", "Warden.Launcher-1.10.5-1.x86_64.rpm"),
+                artifact("installer", Some("appimage"), "x86_64", "Warden.Launcher_1.10.5_amd64.AppImage"),
+                artifact("updater", Some("tauri"), "x86_64", "Warden.Launcher_1.10.5_amd64.AppImage.tar.gz"),
+                artifact("installer", Some("deb"), "x86_64", "Warden.Launcher_1.10.5_amd64.deb"),
+                artifact("installer", Some("deb"), "aarch64", "Warden.Launcher_1.10.5_arm64.deb"),
+                artifact("signature", None, "", "Warden.Launcher-1.10.5-1.x86_64.rpm.sig"),
+                artifact("signature", None, "", "Warden.Launcher_1.10.5_amd64.AppImage.tar.gz.sig"),
+                artifact("signature", None, "", "Warden.Launcher_1.10.5_amd64.deb.sig"),
             ]
         }))
         .unwrap()
@@ -1960,8 +1960,8 @@ mod tests {
         let mut release = linux_release();
         release.artifacts.retain(|entry| entry.kind != "signature");
         for (variant, filename) in [
-            ("deb", "Axolotl.Launcher_1.10.5_amd64.deb"),
-            ("rpm", "Axolotl.Launcher-1.10.5-1.x86_64.rpm"),
+            ("deb", "Warden.Launcher_1.10.5_amd64.deb"),
+            ("rpm", "Warden.Launcher-1.10.5-1.x86_64.rpm"),
         ] {
             let package =
                 select_package_artifact(&release, variant, "x86_64").unwrap();
@@ -2048,16 +2048,16 @@ mod tests {
         let list = "/.
 /usr
 /usr/bin
-/usr/bin/Axolotl Launcher
-                    /usr/share/applications/Axolotl Launcher.desktop
+/usr/bin/Warden Launcher
+                    /usr/share/applications/Warden Launcher.desktop
 ";
         assert!(dpkg_list_contains(
             list,
-            std::path::Path::new("/usr/bin/Axolotl Launcher")
+            std::path::Path::new("/usr/bin/Warden Launcher")
         ));
         assert!(!dpkg_list_contains(
             list,
-            std::path::Path::new("/home/me/Applications/Axolotl Launcher")
+            std::path::Path::new("/home/me/Applications/Warden Launcher")
         ));
         assert!(!dpkg_list_contains("", std::path::Path::new("/usr/bin/x")));
     }
@@ -2066,7 +2066,7 @@ mod tests {
     fn portable_selection_requires_its_own_exact_versioned_package() {
         let portable = serde_json::json!({
             "kind": "portable", "variant": "portable", "platform": "windows", "architecture": "x86_64",
-            "relative_path": "dist/1.11.0/Axolotl_Launcher_1.11.0_x64_portable.zip",
+            "relative_path": "dist/1.11.0/Warden_Launcher_1.11.0_x64_portable.zip",
             "sha256": "a".repeat(64), "size": 123, "signature": "portable signature"
         });
         let release = |entry| {
@@ -2090,7 +2090,7 @@ mod tests {
         let mut arm64 = portable.clone();
         arm64["architecture"] = serde_json::json!("aarch64");
         arm64["relative_path"] = serde_json::json!(
-            "dist/1.11.0/Axolotl_Launcher_1.11.0_arm64_portable.zip"
+            "dist/1.11.0/Warden_Launcher_1.11.0_arm64_portable.zip"
         );
         assert!(
             select_portable_artifact(&release(arm64.clone()), "aarch64")
@@ -2107,7 +2107,7 @@ mod tests {
             (
                 "relative_path",
                 serde_json::json!(
-                    "dist/1.10.0/Axolotl_Launcher_1.10.0_x64_portable.zip"
+                    "dist/1.10.0/Warden_Launcher_1.10.0_x64_portable.zip"
                 ),
             ),
         ] {
@@ -2180,8 +2180,8 @@ mod tests {
     #[test]
     fn relative_artifacts_use_the_distribution_origin() {
         for path in [
-            "dist/1.10.0/Axolotl_amd64.deb",
-            "/dist/1.10.0/Axolotl_x64-setup.nsis.zip",
+            "dist/1.10.0/Warden_amd64.deb",
+            "/dist/1.10.0/Warden_x64-setup.nsis.zip",
         ] {
             let url = update_artifact_url(path).unwrap();
             assert_eq!(url.host_str(), Some("dist.axlmc.org"));
@@ -2196,12 +2196,12 @@ mod tests {
     #[test]
     fn github_fallback_preserves_the_catalog_version_and_artifact_name() {
         let url = update_artifact_url(
-            "dist/1.11.2-beta.3/Axolotl%20Launcher.nsis.zip",
+            "dist/1.11.2-beta.3/Warden%20Launcher.nsis.zip",
         )
         .unwrap();
         assert_eq!(
             github_release_artifact_url(&url).unwrap().as_str(),
-            "https://github.com/Axolotl-Launcher/Axolotl/releases/download/v1.11.2-beta.3/Axolotl%20Launcher.nsis.zip",
+            "https://github.com/Warden-Launcher/Warden/releases/download/v1.11.2-beta.3/Warden%20Launcher.nsis.zip",
         );
         for value in [
             "https://example.test/dist/1.11.2/file.zip",
@@ -2219,12 +2219,12 @@ mod tests {
     #[test]
     fn manifest_paths_keep_their_encoding_on_distribution() {
         let manifest_url = url::Url::parse(
-            "https://update.axlmc.org/dist/1.10.0/Axolotl%20Launcher%25.zip",
+            "https://update.axlmc.org/dist/1.10.0/Warden%20Launcher%25.zip",
         )
         .unwrap();
         assert_eq!(
             update_artifact_url(manifest_url.path()).unwrap().as_str(),
-            "https://dist.axlmc.org/dist/1.10.0/Axolotl%20Launcher%25.zip"
+            "https://dist.axlmc.org/dist/1.10.0/Warden%20Launcher%25.zip"
         );
     }
 

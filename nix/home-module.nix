@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 {
@@ -32,13 +32,13 @@ let
   };
 in
 {
-  options.programs.axolotl-launcher = {
-    enable = mkEnableOption "Axolotl Launcher";
+  options.programs.warden-launcher = {
+    enable = mkEnableOption "Warden Launcher";
     launchEnv = mkOption {
       type = with lib.types; attrsOf anything;
       default = { };
       description = ''
-        Environment variables or flags to be passed to Axolotl.
+        Environment variables or flags to be passed to Warden.
       '';
       example = {
         WEBKIT_DISABLE_DMABUF_RENDERER = 1;
@@ -50,7 +50,7 @@ in
       description = ''
         Settings this deployment answers, one document per key.
 
-        Each key becomes `<name>.json` under `axolotl-launcher` in the
+        Each key becomes `<name>.json` under `warden-launcher` in the
         configuration home, which is where the launcher looks for a deployment's
         documents without being told. That layer sits above the database row and
         below the machine's own document, so a value here is what the launcher
@@ -89,14 +89,14 @@ in
   };
 
   config =
-    with config.programs.axolotl-launcher;
+    with config.programs.warden-launcher;
     mkIf enable {
       # The launcher reads a deployment's documents from its own directory under
       # the configuration home, so each file is linked there rather than at the
       # top of the home directory.
       home.file = lib.mapAttrs' (
         name: data:
-        lib.nameValuePair "${config.xdg.configHome}/axolotl-launcher/${name}.json" (documentFile data)
+        lib.nameValuePair "${config.xdg.configHome}/warden-launcher/${name}.json" (documentFile data)
       ) settings;
 
       home.packages = [

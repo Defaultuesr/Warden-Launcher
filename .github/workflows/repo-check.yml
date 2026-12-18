@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 name: Repository checks
@@ -37,7 +37,7 @@ jobs:
       - id: scope
         env:
           CHANGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: node scripts/axolotl/ci-changes.mjs
+        run: node scripts/warden/ci-changes.mjs
 
   typos:
     name: Run typos checks
@@ -62,7 +62,7 @@ jobs:
       - name: Check REUSE compliance
         run: |
           python -m pip install --quiet reuse==6.3.0
-          python scripts/axolotl/check-spdx.py
+          python scripts/warden/check-spdx.py
 
   # see <https://github.com/influxdata/datafusion-udf-wasm/pull/275>
   tombi:

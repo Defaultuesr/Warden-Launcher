@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
@@ -198,7 +198,7 @@ async function rooms() {
 beforeEach(() => {
     vi.clearAllMocks()
     localStorage.clear()
-    localStorage.setItem('axolotl-multiplayer-provider', 'hongshi')
+    localStorage.setItem('warden-multiplayer-provider', 'hongshi')
     fixture.query = {}
     fixture.ports = []
     fixture.getDetectedPorts

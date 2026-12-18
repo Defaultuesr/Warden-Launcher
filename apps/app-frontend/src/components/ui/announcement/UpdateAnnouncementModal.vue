@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -6,7 +6,7 @@ import { Button, commonMessages, defineMessages, NewModal, useVIntl } from '@mod
 import { computed, ref } from 'vue'
 
 import { getAnnouncementByVersion } from '@/announcements/catalog'
-import { AxolotlBrandConfig } from '@/config'
+import { WardenBrandConfig } from '@/config'
 
 import UpdateAnnouncementContent from './UpdateAnnouncementContent.vue'
 
@@ -55,7 +55,7 @@ defineExpose({ show, close })
         <UpdateAnnouncementContent
             :announcement="announcement"
             :version="version"
-            :external-url="announcement?.externalUrl ?? AxolotlBrandConfig.website"
+            :external-url="announcement?.externalUrl ?? WardenBrandConfig.website"
         />
 
         <template #actions>

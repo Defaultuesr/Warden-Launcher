@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Read-only handover of user choices, independently per authority.
@@ -11,15 +11,15 @@ use std::path::{Path, PathBuf};
 
 pub(crate) async fn initialize(root: &Path, snapshot: Option<PathBuf>) {
     for (name, domain, protocol) in [
-        ("worlds", "records", "axolotl-world-choices"),
-        ("joins", "records", "axolotl-server-joins"),
-        ("shared_logs", "records", "axolotl-shared-logs"),
+        ("worlds", "records", "warden-world-choices"),
+        ("joins", "records", "warden-server-joins"),
+        ("shared_logs", "records", "warden-shared-logs"),
         (
             "resource_favorites",
             "storage",
-            "axolotl-resource-favorites",
+            "warden-resource-favorites",
         ),
-        ("instance_pins", "instances", "axolotl-instance-pins"),
+        ("instance_pins", "instances", "warden-instance-pins"),
     ] {
         if let Err(error) =
             initialize_domain(root, name, domain, protocol, snapshot.clone())
@@ -156,11 +156,11 @@ async fn load(
 pub(super) async fn ensure_cleanup_supported(root: &Path) -> crate::Result<()> {
     let persistence = Persistence::new(root);
     for (name, protocol) in [
-        ("worlds", "axolotl-world-choices"),
-        ("joins", "axolotl-server-joins"),
-        ("shared_logs", "axolotl-shared-logs"),
-        ("resource_favorites", "axolotl-resource-favorites"),
-        ("instance_pins", "axolotl-instance-pins"),
+        ("worlds", "warden-world-choices"),
+        ("joins", "warden-server-joins"),
+        ("shared_logs", "warden-shared-logs"),
+        ("resource_favorites", "warden-resource-favorites"),
+        ("instance_pins", "warden-instance-pins"),
     ] {
         let data = Domain::new(&persistence, name, protocol).read().await?;
         if data
@@ -187,11 +187,11 @@ pub(crate) async fn initialize_test_pool(pool: &sqlx::SqlitePool) {
     let persistence = super::persistence_for_pool(pool);
     let access = super::secrets::access();
     for (name, protocol) in [
-        ("worlds", "axolotl-world-choices"),
-        ("joins", "axolotl-server-joins"),
-        ("shared_logs", "axolotl-shared-logs"),
-        ("resource_favorites", "axolotl-resource-favorites"),
-        ("instance_pins", "axolotl-instance-pins"),
+        ("worlds", "warden-world-choices"),
+        ("joins", "warden-server-joins"),
+        ("shared_logs", "warden-shared-logs"),
+        ("resource_favorites", "warden-resource-favorites"),
+        ("instance_pins", "warden-instance-pins"),
     ] {
         let pool = pool.clone();
         let target = Domain::new(&persistence, name, protocol);

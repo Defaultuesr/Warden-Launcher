@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-FileCopyrightText: Read Frog contributors -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 

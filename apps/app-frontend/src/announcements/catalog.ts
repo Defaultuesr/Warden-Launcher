@@ -34,8 +34,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.11.6',
         publishedAt: '2026-12-18',
         title: {
-            'en-US': 'Axolotl Launcher 1.11.6',
-            'zh-CN': 'Axolotl Launcher 1.11.6',
+            'en-US': 'Warden Launcher 1.11.6',
+            'zh-CN': 'Warden Launcher 1.11.6',
         },
         changes: {
             added: [
@@ -141,8 +141,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.11.5',
         publishedAt: '2026-12-13',
         title: {
-            'en-US': 'Axolotl Launcher 1.11.5',
-            'zh-CN': 'Axolotl Launcher 1.11.5',
+            'en-US': 'Warden Launcher 1.11.5',
+            'zh-CN': 'Warden Launcher 1.11.5',
         },
         changes: {
             added: [
@@ -212,8 +212,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.11.4',
         publishedAt: '2026-12-06',
         title: {
-            'en-US': 'Axolotl Launcher 1.11.4',
-            'zh-CN': 'Axolotl Launcher 1.11.4',
+            'en-US': 'Warden Launcher 1.11.4',
+            'zh-CN': 'Warden Launcher 1.11.4',
         },
         changes: {
             changed: [
@@ -262,8 +262,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.11.3',
         publishedAt: '2026-12-02',
         title: {
-            'en-US': 'Axolotl Launcher 1.11.3',
-            'zh-CN': 'Axolotl Launcher 1.11.3',
+            'en-US': 'Warden Launcher 1.11.3',
+            'zh-CN': 'Warden Launcher 1.11.3',
         },
         changes: {
             added: [
@@ -341,8 +341,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.11.2',
         publishedAt: '2026-11-28',
         title: {
-            'en-US': 'Axolotl Launcher 1.11.2',
-            'zh-CN': 'Axolotl Launcher 1.11.2',
+            'en-US': 'Warden Launcher 1.11.2',
+            'zh-CN': 'Warden Launcher 1.11.2',
         },
         changes: {
             added: [
@@ -425,8 +425,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
                 },
                 {
                     'en-US':
-                        'Fixed importing unmanaged instances from an older Axolotl data directory.',
-                    'zh-CN': '修复从旧 Axolotl 数据目录导入非托管实例的问题。',
+                        'Fixed importing unmanaged instances from an older Warden data directory.',
+                    'zh-CN': '修复从旧 Warden 数据目录导入非托管实例的问题。',
                 },
                 {
                     'en-US': 'Fixed the Home page failing to load while offline.',
@@ -557,8 +557,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.11.1',
         publishedAt: '2026-11-18',
         title: {
-            'en-US': 'Axolotl Launcher 1.11.1',
-            'zh-CN': 'Axolotl Launcher 1.11.1',
+            'en-US': 'Warden Launcher 1.11.1',
+            'zh-CN': 'Warden Launcher 1.11.1',
         },
         changes: {
             added: [
@@ -727,8 +727,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.11.0',
         publishedAt: '2026-11-13',
         title: {
-            'en-US': 'Axolotl Launcher 1.11.0',
-            'zh-CN': 'Axolotl Launcher 1.11.0',
+            'en-US': 'Warden Launcher 1.11.0',
+            'zh-CN': 'Warden Launcher 1.11.0',
         },
         changes: {
             added: [
@@ -1197,8 +1197,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.10.5',
         publishedAt: '2026-10-31',
         title: {
-            'en-US': 'Axolotl Launcher 1.10.5',
-            'zh-CN': 'Axolotl Launcher 1.10.5',
+            'en-US': 'Warden Launcher 1.10.5',
+            'zh-CN': 'Warden Launcher 1.10.5',
         },
         changes: {
             fixed: [
@@ -1220,8 +1220,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.10.4',
         publishedAt: '2026-10-30',
         title: {
-            'en-US': 'Axolotl Launcher 1.10.4',
-            'zh-CN': 'Axolotl Launcher 1.10.4',
+            'en-US': 'Warden Launcher 1.10.4',
+            'zh-CN': 'Warden Launcher 1.10.4',
         },
         changes: {
             changed: [
@@ -1335,8 +1335,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.10.3',
         publishedAt: '2026-10-28',
         title: {
-            'en-US': 'Axolotl Launcher 1.10.3',
-            'zh-CN': 'Axolotl Launcher 1.10.3',
+            'en-US': 'Warden Launcher 1.10.3',
+            'zh-CN': 'Warden Launcher 1.10.3',
         },
         changes: {
             added: [
@@ -1510,8 +1510,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.10.2',
         publishedAt: '2026-10-27',
         title: {
-            'en-US': 'Axolotl Launcher 1.10.2',
-            'zh-CN': 'Axolotl Launcher 1.10.2',
+            'en-US': 'Warden Launcher 1.10.2',
+            'zh-CN': 'Warden Launcher 1.10.2',
         },
         changes: {
             added: [
@@ -1662,8 +1662,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.10.1',
         publishedAt: '2026-10-25',
         title: {
-            'en-US': 'Axolotl Launcher 1.10.1',
-            'zh-CN': 'Axolotl Launcher 1.10.1',
+            'en-US': 'Warden Launcher 1.10.1',
+            'zh-CN': 'Warden Launcher 1.10.1',
         },
         changes: {
             added: [
@@ -1834,8 +1834,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.10.1-beta.1',
         publishedAt: '2026-10-24',
         title: {
-            'en-US': 'Axolotl Launcher 1.10.1-beta.1',
-            'zh-CN': 'Axolotl Launcher 1.10.1-beta.1',
+            'en-US': 'Warden Launcher 1.10.1-beta.1',
+            'zh-CN': 'Warden Launcher 1.10.1-beta.1',
         },
         changes: {
             changed: [
@@ -1897,8 +1897,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.10.0',
         publishedAt: '2026-10-23',
         title: {
-            'en-US': 'Axolotl Launcher 1.10.0',
-            'zh-CN': 'Axolotl Launcher 1.10.0',
+            'en-US': 'Warden Launcher 1.10.0',
+            'zh-CN': 'Warden Launcher 1.10.0',
         },
         changes: {
             added: [
@@ -2303,8 +2303,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.8',
         publishedAt: '2026-10-13',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.8',
-            'zh-CN': 'Axolotl Launcher 1.9.8',
+            'en-US': 'Warden Launcher 1.9.8',
+            'zh-CN': 'Warden Launcher 1.9.8',
         },
         changes: {
             added: [
@@ -2592,8 +2592,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.7',
         publishedAt: '2026-09-30',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.7',
-            'zh-CN': 'Axolotl Launcher 1.9.7',
+            'en-US': 'Warden Launcher 1.9.7',
+            'zh-CN': 'Warden Launcher 1.9.7',
         },
         changes: {
             added: [
@@ -2911,8 +2911,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.7-beta.6',
         publishedAt: '2026-09-27',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.7-beta.6',
-            'zh-CN': 'Axolotl Launcher 1.9.7-beta.6',
+            'en-US': 'Warden Launcher 1.9.7-beta.6',
+            'zh-CN': 'Warden Launcher 1.9.7-beta.6',
         },
         changes: {
             added: [
@@ -3038,8 +3038,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.7-beta.5',
         publishedAt: '2026-09-25',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.7-beta.5',
-            'zh-CN': 'Axolotl Launcher 1.9.7-beta.5',
+            'en-US': 'Warden Launcher 1.9.7-beta.5',
+            'zh-CN': 'Warden Launcher 1.9.7-beta.5',
         },
         changes: {
             added: [
@@ -3125,8 +3125,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.7-beta.4',
         publishedAt: '2026-09-22',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.7-beta.4',
-            'zh-CN': 'Axolotl Launcher 1.9.7-beta.4',
+            'en-US': 'Warden Launcher 1.9.7-beta.4',
+            'zh-CN': 'Warden Launcher 1.9.7-beta.4',
         },
         changes: {
             added: [
@@ -3224,8 +3224,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.7-beta.4',
         publishedAt: '2026-09-20',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.7-beta.4',
-            'zh-CN': 'Axolotl Launcher 1.9.7-beta.4',
+            'en-US': 'Warden Launcher 1.9.7-beta.4',
+            'zh-CN': 'Warden Launcher 1.9.7-beta.4',
         },
         changes: {
             added: [
@@ -3277,8 +3277,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.7-beta.3',
         publishedAt: '2026-09-20',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.7-beta.3',
-            'zh-CN': 'Axolotl Launcher 1.9.7-beta.3',
+            'en-US': 'Warden Launcher 1.9.7-beta.3',
+            'zh-CN': 'Warden Launcher 1.9.7-beta.3',
         },
         changes: {
             added: [
@@ -3364,8 +3364,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.7-beta.2',
         publishedAt: '2026-09-19',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.7-beta.2',
-            'zh-CN': 'Axolotl Launcher 1.9.7-beta.2',
+            'en-US': 'Warden Launcher 1.9.7-beta.2',
+            'zh-CN': 'Warden Launcher 1.9.7-beta.2',
         },
         changes: {
             added: [
@@ -3418,9 +3418,9 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
                 },
                 {
                     'en-US':
-                        'Added Nix Flake, NixOS, and Home Manager support for building and installing Axolotl Launcher.',
+                        'Added Nix Flake, NixOS, and Home Manager support for building and installing Warden Launcher.',
                     'zh-CN':
-                        '新增 Nix Flake、NixOS 和 Home Manager 支持，可用于构建和安装 Axolotl Launcher。',
+                        '新增 Nix Flake、NixOS 和 Home Manager 支持，可用于构建和安装 Warden Launcher。',
                 },
             ],
             changed: [
@@ -3501,8 +3501,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.7-beta.1',
         publishedAt: '2026-09-15',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.7-beta.1',
-            'zh-CN': 'Axolotl Launcher 1.9.7-beta.1',
+            'en-US': 'Warden Launcher 1.9.7-beta.1',
+            'zh-CN': 'Warden Launcher 1.9.7-beta.1',
         },
         changes: {
             added: [
@@ -3537,8 +3537,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.6',
         publishedAt: '2026-09-15',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.6',
-            'zh-CN': 'Axolotl Launcher 1.9.6',
+            'en-US': 'Warden Launcher 1.9.6',
+            'zh-CN': 'Warden Launcher 1.9.6',
         },
         changes: {
             added: [
@@ -3964,8 +3964,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.5',
         publishedAt: '2026-09-04',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.5',
-            'zh-CN': 'Axolotl Launcher 1.9.5',
+            'en-US': 'Warden Launcher 1.9.5',
+            'zh-CN': 'Warden Launcher 1.9.5',
         },
         changes: {
             added: [
@@ -4185,8 +4185,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.4',
         publishedAt: '2026-08-29',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.4',
-            'zh-CN': 'Axolotl Launcher 1.9.4',
+            'en-US': 'Warden Launcher 1.9.4',
+            'zh-CN': 'Warden Launcher 1.9.4',
         },
         changes: {
             fixed: [
@@ -4202,8 +4202,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.2',
         publishedAt: '2026-08-29',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.2',
-            'zh-CN': 'Axolotl Launcher 1.9.2',
+            'en-US': 'Warden Launcher 1.9.2',
+            'zh-CN': 'Warden Launcher 1.9.2',
         },
         changes: {
             fixed: [
@@ -4244,8 +4244,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.1',
         publishedAt: '2026-08-27',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.1',
-            'zh-CN': 'Axolotl Launcher 1.9.1',
+            'en-US': 'Warden Launcher 1.9.1',
+            'zh-CN': 'Warden Launcher 1.9.1',
         },
         changes: {
             added: [
@@ -4307,8 +4307,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.9.0',
         publishedAt: '2026-08-26',
         title: {
-            'en-US': 'Axolotl Launcher 1.9.0',
-            'zh-CN': 'Axolotl Launcher 1.9.0',
+            'en-US': 'Warden Launcher 1.9.0',
+            'zh-CN': 'Warden Launcher 1.9.0',
         },
         changes: {
             added: [
@@ -4434,8 +4434,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.14',
         publishedAt: '2026-08-25',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.14',
-            'zh-CN': 'Axolotl Launcher 1.8.14',
+            'en-US': 'Warden Launcher 1.8.14',
+            'zh-CN': 'Warden Launcher 1.8.14',
         },
         changes: {
             added: [
@@ -4503,8 +4503,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.12',
         publishedAt: '2026-08-23',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.12',
-            'zh-CN': 'Axolotl Launcher 1.8.12',
+            'en-US': 'Warden Launcher 1.8.12',
+            'zh-CN': 'Warden Launcher 1.8.12',
         },
         changes: {
             fixed: [
@@ -4520,8 +4520,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.11',
         publishedAt: '2026-08-22',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.11',
-            'zh-CN': 'Axolotl Launcher 1.8.11',
+            'en-US': 'Warden Launcher 1.8.11',
+            'zh-CN': 'Warden Launcher 1.8.11',
         },
         changes: {
             added: [
@@ -4606,8 +4606,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.10',
         publishedAt: '2026-08-22',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.10',
-            'zh-CN': 'Axolotl Launcher 1.8.10',
+            'en-US': 'Warden Launcher 1.8.10',
+            'zh-CN': 'Warden Launcher 1.8.10',
         },
         changes: {
             added: [
@@ -4637,8 +4637,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.9',
         publishedAt: '2026-08-21',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.9',
-            'zh-CN': 'Axolotl Launcher 1.8.9',
+            'en-US': 'Warden Launcher 1.8.9',
+            'zh-CN': 'Warden Launcher 1.8.9',
         },
         changes: {
             added: [
@@ -4678,8 +4678,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.8',
         publishedAt: '2026-08-19',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.8',
-            'zh-CN': 'Axolotl Launcher 1.8.8',
+            'en-US': 'Warden Launcher 1.8.8',
+            'zh-CN': 'Warden Launcher 1.8.8',
         },
         changes: {
             added: [
@@ -4733,8 +4733,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.7',
         publishedAt: '2026-08-19',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.7',
-            'zh-CN': 'Axolotl Launcher 1.8.7',
+            'en-US': 'Warden Launcher 1.8.7',
+            'zh-CN': 'Warden Launcher 1.8.7',
         },
         changes: {
             changed: [
@@ -4830,8 +4830,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.6',
         publishedAt: '2026-08-18',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.6',
-            'zh-CN': 'Axolotl Launcher 1.8.6',
+            'en-US': 'Warden Launcher 1.8.6',
+            'zh-CN': 'Warden Launcher 1.8.6',
         },
         changes: {
             added: [
@@ -4880,8 +4880,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.5',
         publishedAt: '2026-08-18',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.5',
-            'zh-CN': 'Axolotl Launcher 1.8.5',
+            'en-US': 'Warden Launcher 1.8.5',
+            'zh-CN': 'Warden Launcher 1.8.5',
         },
         changes: {
             fixed: [
@@ -4898,8 +4898,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.4',
         publishedAt: '2026-08-18',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.4',
-            'zh-CN': 'Axolotl Launcher 1.8.4',
+            'en-US': 'Warden Launcher 1.8.4',
+            'zh-CN': 'Warden Launcher 1.8.4',
         },
         changes: {
             fixed: [
@@ -4923,8 +4923,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.3',
         publishedAt: '2026-08-17',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.3',
-            'zh-CN': 'Axolotl Launcher 1.8.3',
+            'en-US': 'Warden Launcher 1.8.3',
+            'zh-CN': 'Warden Launcher 1.8.3',
         },
         changes: {
             added: [
@@ -5058,8 +5058,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.2',
         publishedAt: '2026-08-16',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.2',
-            'zh-CN': 'Axolotl Launcher 1.8.2',
+            'en-US': 'Warden Launcher 1.8.2',
+            'zh-CN': 'Warden Launcher 1.8.2',
         },
         changes: {
             fixed: [
@@ -5085,8 +5085,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.1',
         publishedAt: '2026-08-16',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.1',
-            'zh-CN': 'Axolotl Launcher 1.8.1',
+            'en-US': 'Warden Launcher 1.8.1',
+            'zh-CN': 'Warden Launcher 1.8.1',
         },
         changes: {
             added: [
@@ -5199,8 +5199,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.8.0',
         publishedAt: '2026-08-15',
         title: {
-            'en-US': 'Axolotl Launcher 1.8.0',
-            'zh-CN': 'Axolotl Launcher 1.8.0',
+            'en-US': 'Warden Launcher 1.8.0',
+            'zh-CN': 'Warden Launcher 1.8.0',
         },
         changes: {
             added: [
@@ -5329,8 +5329,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.7.7',
         publishedAt: '2026-08-14',
         title: {
-            'en-US': 'Axolotl Launcher 1.7.7',
-            'zh-CN': 'Axolotl Launcher 1.7.7',
+            'en-US': 'Warden Launcher 1.7.7',
+            'zh-CN': 'Warden Launcher 1.7.7',
         },
         changes: {
             added: [
@@ -5346,8 +5346,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.7.6',
         publishedAt: '2026-08-14',
         title: {
-            'en-US': 'Axolotl Launcher 1.7.6',
-            'zh-CN': 'Axolotl Launcher 1.7.6',
+            'en-US': 'Warden Launcher 1.7.6',
+            'zh-CN': 'Warden Launcher 1.7.6',
         },
         changes: {
             added: [
@@ -5365,8 +5365,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.7.5',
         publishedAt: '2026-08-13',
         title: {
-            'en-US': 'Axolotl Launcher 1.7.5',
-            'zh-CN': 'Axolotl Launcher 1.7.5',
+            'en-US': 'Warden Launcher 1.7.5',
+            'zh-CN': 'Warden Launcher 1.7.5',
         },
         changes: {
             fixed: [
@@ -5404,8 +5404,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.7.4',
         publishedAt: '2026-08-12',
         title: {
-            'en-US': 'Axolotl Launcher 1.7.4',
-            'zh-CN': 'Axolotl Launcher 1.7.4',
+            'en-US': 'Warden Launcher 1.7.4',
+            'zh-CN': 'Warden Launcher 1.7.4',
         },
         changes: {
             changed: [
@@ -5475,7 +5475,7 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
             fixed: [
                 {
                     'en-US':
-                        'Fixed corrupted launcher databases repeatedly showing errors when opening instance content; Axolotl now restores the latest verified backup while preserving the damaged database files.',
+                        'Fixed corrupted launcher databases repeatedly showing errors when opening instance content; Warden now restores the latest verified backup while preserving the damaged database files.',
                     'zh-CN':
                         '修复启动器数据库损坏后，打开实例内容页会反复报错的问题；现在会从最新且校验正常的备份恢复，并保留损坏的数据库文件。',
                 },
@@ -5591,8 +5591,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.7.3',
         publishedAt: '2026-08-10',
         title: {
-            'en-US': 'Axolotl Launcher 1.7.3',
-            'zh-CN': 'Axolotl Launcher 1.7.3',
+            'en-US': 'Warden Launcher 1.7.3',
+            'zh-CN': 'Warden Launcher 1.7.3',
         },
         changes: {
             added: [
@@ -5649,8 +5649,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.7.2',
         publishedAt: '2026-08-10',
         title: {
-            'en-US': 'Axolotl Launcher 1.7.2',
-            'zh-CN': 'Axolotl Launcher 1.7.2',
+            'en-US': 'Warden Launcher 1.7.2',
+            'zh-CN': 'Warden Launcher 1.7.2',
         },
         changes: {
             added: [
@@ -5736,8 +5736,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.7.1',
         publishedAt: '2026-08-08',
         title: {
-            'en-US': 'Axolotl Launcher 1.7.1',
-            'zh-CN': 'Axolotl Launcher 1.7.1',
+            'en-US': 'Warden Launcher 1.7.1',
+            'zh-CN': 'Warden Launcher 1.7.1',
         },
         changes: {
             added: [
@@ -5800,8 +5800,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.7.0',
         publishedAt: '2026-08-06',
         title: {
-            'en-US': 'Axolotl Launcher 1.7.0',
-            'zh-CN': 'Axolotl Launcher 1.7.0',
+            'en-US': 'Warden Launcher 1.7.0',
+            'zh-CN': 'Warden Launcher 1.7.0',
         },
         changes: {
             added: [
@@ -5853,8 +5853,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.12',
         publishedAt: '2026-08-04',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.12',
-            'zh-CN': 'Axolotl Launcher 1.6.12',
+            'en-US': 'Warden Launcher 1.6.12',
+            'zh-CN': 'Warden Launcher 1.6.12',
         },
         changes: {
             added: [
@@ -5911,8 +5911,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.11',
         publishedAt: '2026-08-04',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.11',
-            'zh-CN': 'Axolotl Launcher 1.6.11',
+            'en-US': 'Warden Launcher 1.6.11',
+            'zh-CN': 'Warden Launcher 1.6.11',
         },
         changes: {
             added: [
@@ -5967,8 +5967,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.10',
         publishedAt: '2026-08-03',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.10',
-            'zh-CN': 'Axolotl Launcher 1.6.10',
+            'en-US': 'Warden Launcher 1.6.10',
+            'zh-CN': 'Warden Launcher 1.6.10',
         },
         changes: {
             added: [
@@ -6050,15 +6050,15 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.9',
         publishedAt: '2026-08-02',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.9',
-            'zh-CN': 'Axolotl Launcher 1.6.9',
+            'en-US': 'Warden Launcher 1.6.9',
+            'zh-CN': 'Warden Launcher 1.6.9',
         },
         changes: {
             added: [
                 {
                     'en-US':
-                        'Launcher will now show a discord rich presence binded to Axolotl Launcher.',
-                    'zh-CN': '启动器现在会显示 Axolotl Launcher 的 Discord Rich Presence。',
+                        'Launcher will now show a discord rich presence binded to Warden Launcher.',
+                    'zh-CN': '启动器现在会显示 Warden Launcher 的 Discord Rich Presence。',
                 },
                 {
                     'en-US':
@@ -6097,8 +6097,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.8',
         publishedAt: '2026-08-02',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.8',
-            'zh-CN': 'Axolotl Launcher 1.6.8',
+            'en-US': 'Warden Launcher 1.6.8',
+            'zh-CN': 'Warden Launcher 1.6.8',
         },
         changes: {
             added: [
@@ -6233,8 +6233,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.7',
         publishedAt: '2026-08-01',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.7',
-            'zh-CN': 'Axolotl Launcher 1.6.7',
+            'en-US': 'Warden Launcher 1.6.7',
+            'zh-CN': 'Warden Launcher 1.6.7',
         },
         changes: {
             fixed: [
@@ -6251,8 +6251,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.6',
         publishedAt: '2026-08-01',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.6',
-            'zh-CN': 'Axolotl Launcher 1.6.6',
+            'en-US': 'Warden Launcher 1.6.6',
+            'zh-CN': 'Warden Launcher 1.6.6',
         },
         changes: {
             added: [
@@ -6313,8 +6313,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.5',
         publishedAt: '2026-07-31',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.5',
-            'zh-CN': 'Axolotl Launcher 1.6.5',
+            'en-US': 'Warden Launcher 1.6.5',
+            'zh-CN': 'Warden Launcher 1.6.5',
         },
         changes: {
             fixed: [
@@ -6338,8 +6338,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.4',
         publishedAt: '2026-07-31',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.4',
-            'zh-CN': 'Axolotl Launcher 1.6.4',
+            'en-US': 'Warden Launcher 1.6.4',
+            'zh-CN': 'Warden Launcher 1.6.4',
         },
         changes: {
             changed: [
@@ -6382,8 +6382,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.1',
         publishedAt: '2026-07-29',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.1',
-            'zh-CN': 'Axolotl Launcher 1.6.1',
+            'en-US': 'Warden Launcher 1.6.1',
+            'zh-CN': 'Warden Launcher 1.6.1',
         },
         changes: {
             changed: [
@@ -6421,8 +6421,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.6.0',
         publishedAt: '2026-07-28',
         title: {
-            'en-US': 'Axolotl Launcher 1.6.0',
-            'zh-CN': 'Axolotl Launcher 1.6.0',
+            'en-US': 'Warden Launcher 1.6.0',
+            'zh-CN': 'Warden Launcher 1.6.0',
         },
         changes: {
             added: [
@@ -6455,15 +6455,15 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
                 },
                 {
                     'en-US':
-                        'Improved the Linux desktop file (.desktop) with Comment, Keywords, StartupWMClass, and StartupNotify fields; added x-scheme-handler/axolotl protocol association and Chinese localization; and set WEBKIT_DISABLE_DMABUF_RENDERER=1 for Exec.',
+                        'Improved the Linux desktop file (.desktop) with Comment, Keywords, StartupWMClass, and StartupNotify fields; added x-scheme-handler/warden protocol association and Chinese localization; and set WEBKIT_DISABLE_DMABUF_RENDERER=1 for Exec.',
                     'zh-CN':
-                        '优化 Linux 桌面文件（.desktop）：补充 Comment、Keywords、StartupWMClass、StartupNotify 等字段, 添加 x-scheme-handler/axolotl 协议关联与中文本地化, 并为 Exec 添加 WEBKIT_DISABLE_DMABUF_RENDERER=1 环境变量。',
+                        '优化 Linux 桌面文件（.desktop）：补充 Comment、Keywords、StartupWMClass、StartupNotify 等字段, 添加 x-scheme-handler/warden 协议关联与中文本地化, 并为 Exec 添加 WEBKIT_DISABLE_DMABUF_RENDERER=1 环境变量。',
                 },
                 {
                     'en-US':
-                        'Replaced Tauri template variables in the Linux desktop file template with fixed values, ensuring the built .desktop file uses "Axolotl Launcher" directly for its name, icon, and executable.',
+                        'Replaced Tauri template variables in the Linux desktop file template with fixed values, ensuring the built .desktop file uses "Warden Launcher" directly for its name, icon, and executable.',
                     'zh-CN':
-                        '将 Linux 桌面文件模板从 Tauri 模板变量格式改为固定值格式, 确保编译后的 .desktop 文件直接使用 "Axolotl Launcher" 作为名称、图标和可执行文件。',
+                        '将 Linux 桌面文件模板从 Tauri 模板变量格式改为固定值格式, 确保编译后的 .desktop 文件直接使用 "Warden Launcher" 作为名称、图标和可执行文件。',
                 },
             ],
             fixed: [
@@ -6483,8 +6483,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.5.5',
         publishedAt: '2026-07-26',
         title: {
-            'en-US': 'Axolotl Launcher 1.5.5',
-            'zh-CN': 'Axolotl Launcher 1.5.5',
+            'en-US': 'Warden Launcher 1.5.5',
+            'zh-CN': 'Warden Launcher 1.5.5',
         },
         changes: {
             added: [
@@ -6581,8 +6581,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.5.4',
         publishedAt: '2026-07-25',
         title: {
-            'en-US': 'Axolotl Launcher 1.5.4',
-            'zh-CN': 'Axolotl Launcher 1.5.4',
+            'en-US': 'Warden Launcher 1.5.4',
+            'zh-CN': 'Warden Launcher 1.5.4',
         },
         changes: {
             added: [
@@ -6619,8 +6619,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.5.3',
         publishedAt: '2026-07-25',
         title: {
-            'en-US': 'Axolotl Launcher 1.5.3',
-            'zh-CN': 'Axolotl Launcher 1.5.3',
+            'en-US': 'Warden Launcher 1.5.3',
+            'zh-CN': 'Warden Launcher 1.5.3',
         },
         changes: {
             added: [
@@ -6671,8 +6671,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.5.2',
         publishedAt: '2026-07-25',
         title: {
-            'en-US': 'Axolotl Launcher 1.5.2',
-            'zh-CN': 'Axolotl Launcher 1.5.2',
+            'en-US': 'Warden Launcher 1.5.2',
+            'zh-CN': 'Warden Launcher 1.5.2',
         },
         changes: {
             added: [
@@ -6797,9 +6797,9 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
                 },
                 {
                     'en-US':
-                        'Empty log consoles now show Chinese startup guidance with a pink side-view axolotl illustration matching the launcher icon.',
+                        'Empty log consoles now show Chinese startup guidance with a pink side-view warden illustration matching the launcher icon.',
                     'zh-CN':
-                        '空日志控制台现在会显示中文启动提示, 以及贴近启动器图标的粉色美西螈侧视字符画。',
+                        '空日志控制台现在会显示中文启动提示, 以及贴近启动器图标的粉色监守者侧视字符画。',
                 },
                 {
                     'en-US':
@@ -6859,8 +6859,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.5.1',
         publishedAt: '2026-07-23',
         title: {
-            'en-US': 'Axolotl Launcher 1.5.1',
-            'zh-CN': 'Axolotl Launcher 1.5.1',
+            'en-US': 'Warden Launcher 1.5.1',
+            'zh-CN': 'Warden Launcher 1.5.1',
         },
         changes: {
             added: [
@@ -6916,8 +6916,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.5.0',
         publishedAt: '2026-07-23',
         title: {
-            'en-US': 'Axolotl Launcher 1.5.0',
-            'zh-CN': 'Axolotl Launcher 1.5.0',
+            'en-US': 'Warden Launcher 1.5.0',
+            'zh-CN': 'Warden Launcher 1.5.0',
         },
         changes: {
             added: [
@@ -6994,8 +6994,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.4.1',
         publishedAt: '2026-07-23',
         title: {
-            'en-US': 'Axolotl Launcher 1.4.1',
-            'zh-CN': 'Axolotl Launcher 1.4.1',
+            'en-US': 'Warden Launcher 1.4.1',
+            'zh-CN': 'Warden Launcher 1.4.1',
         },
         changes: {
             added: [
@@ -7066,8 +7066,8 @@ export const launcherAnnouncements: readonly LauncherAnnouncement[] = [
         version: '1.4.0',
         publishedAt: '2026-07-23',
         title: {
-            'en-US': 'Axolotl Launcher 1.4.0',
-            'zh-CN': 'Axolotl Launcher 1.4.0',
+            'en-US': 'Warden Launcher 1.4.0',
+            'zh-CN': 'Warden Launcher 1.4.0',
         },
         changes: {
             added: [

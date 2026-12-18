@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -34,7 +34,7 @@ const messages = defineMessages({
     unsupportedLoaderDescription: {
         id: 'app.servers.modpack.unsupported-loader-description',
         defaultMessage:
-            'This modpack uses {loader}, but Axolotl can only start modpack servers with vanilla, Fabric, or Quilt. Support for {loader} is coming soon.',
+            'This modpack uses {loader}, but Warden can only start modpack servers with vanilla, Fabric, or Quilt. Support for {loader} is coming soon.',
     },
 })
 

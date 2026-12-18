@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Installer for MCBBS modpacks.
@@ -181,7 +181,7 @@ pub(crate) async fn install_mcbbs_pack_with_reporter(
             "optifine" => optifine_version = Some(addon.version.clone()),
             "labymod" => {
                 return Err(crate::ErrorKind::InputError(
-                    "Unsupported loader LabyMod: Axolotl does not install, update, or repair LabyMod instances"
+                    "Unsupported loader LabyMod: Warden does not install, update, or repair LabyMod instances"
                         .to_string(),
                 )
                 .into());

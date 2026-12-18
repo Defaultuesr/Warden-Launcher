@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors -->
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <template>
@@ -9,7 +9,7 @@
                 class="absolute z-[9998] flex h-screen w-full flex-col items-center justify-center gap-4"
                 data-tauri-drag-region
             >
-                <img class="app-logo" src="@/assets/axolotl.png" alt="Axolotl Launcher" />
+                <img class="app-logo" src="@/assets/warden.png" alt="Warden Launcher" />
                 <ProgressBar
                     class="max-w-xs"
                     :progress="Math.min(loadingProgress, 100)"
@@ -48,7 +48,7 @@ const { formatMessage } = useVIntl()
 const messages = defineMessages({
     startingLauncher: {
         id: 'app.splash.starting',
-        defaultMessage: 'Starting Axolotl Launcher...',
+        defaultMessage: 'Starting Warden Launcher...',
     },
     updatingAppDirectory: {
         id: 'app.splash.updating-app-directory',

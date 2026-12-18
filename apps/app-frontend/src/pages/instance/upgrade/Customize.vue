@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <template>
@@ -369,7 +369,7 @@ const messages = defineMessages({
     title: { id: 'instance.upgrade.customize.title', defaultMessage: 'Upgrade strategy' },
     description: {
         id: 'instance.upgrade.customize.description',
-        defaultMessage: 'Choose how aggressively Axolotl should update content in this instance.',
+        defaultMessage: 'Choose how aggressively Warden should update content in this instance.',
     },
     newestTitle: {
         id: 'instance.upgrade.customize.newest.title',
@@ -393,7 +393,7 @@ const messages = defineMessages({
     customDescription: {
         id: 'instance.upgrade.customize.custom.description',
         defaultMessage:
-            'Fix exact versions for selected content and let Axolotl solve the remaining dependency graph.',
+            'Fix exact versions for selected content and let Warden solve the remaining dependency graph.',
     },
     customConstraintCount: {
         id: 'instance.upgrade.customize.custom.constraint-count',
@@ -470,7 +470,7 @@ const messages = defineMessages({
     searchLimitBody: {
         id: 'instance.upgrade.customize.search-limit.body',
         defaultMessage:
-            "Axolotl couldn't find a solution within the search limit. Try relaxing one of your custom choices.",
+            "Warden couldn't find a solution within the search limit. Try relaxing one of your custom choices.",
     },
     conflictTitle: {
         id: 'instance.upgrade.customize.conflict.title',

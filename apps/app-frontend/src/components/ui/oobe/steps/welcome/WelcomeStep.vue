@@ -1,9 +1,9 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
 import { RightArrowIcon } from '@modrinth/assets'
-import axolotlVisual from '@modrinth/assets/branding/axolotl.png'
+import wardenVisual from '@modrinth/assets/branding/warden.png'
 import { Button, defineMessages, type MessageDescriptor, useVIntl } from '@modrinth/ui'
 import { onMounted, ref } from 'vue'
 
@@ -60,7 +60,7 @@ onMounted(() => {
         />
         <div class="oobe-welcome-logo relative size-40">
             <span class="oobe-welcome-ring absolute inset-[-28%] rounded-full" aria-hidden="true" />
-            <img :src="axolotlVisual" alt="" class="relative size-full object-contain" />
+            <img :src="wardenVisual" alt="" class="relative size-full object-contain" />
         </div>
         <div class="oobe-welcome-copy flex flex-col items-center gap-3">
             <h1

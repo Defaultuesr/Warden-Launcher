@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <!-- 由 S4 集成到 LabRecipeGenerator.vue -->
@@ -13,7 +13,7 @@ import type { TextureAtlas } from '@/lab/shared/minecraft/resources'
 
 import RecipeItemIcon from './RecipeItemIcon.vue'
 
-const RECIPE_SLOT_MIME_TYPE = 'application/x-axolotl-recipe-slot'
+const RECIPE_SLOT_MIME_TYPE = 'application/x-warden-recipe-slot'
 
 const props = withDefaults(
     defineProps<{
@@ -133,7 +133,7 @@ function onDrop(event: DragEvent) {
         class="flex min-w-0 flex-col items-center gap-[0.35rem]"
         :class="{ 'is-drag-target': dragActive }"
         :data-recipe-slot="recipeSlot"
-        @axolotl-recipe-slot-drop="onSlotDropEvent"
+        @warden-recipe-slot-drop="onSlotDropEvent"
         @dragenter="onDragEnter"
         @dragover="onDragOver"
         @dragleave="onDragLeave"

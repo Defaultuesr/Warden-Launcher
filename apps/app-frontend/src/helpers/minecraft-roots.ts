@@ -1,11 +1,11 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { syncConfiguredDirectLinks } from './direct-link-sync'
 import type { DirectLinkSyncReport, ExternalMinecraftRoot } from './instance'
 
 /** Where the external `.minecraft` folders the launcher manages in place are kept. */
-export const MINECRAFT_ROOTS_STORAGE_KEY = 'axolotl-minecraft-directories'
+export const MINECRAFT_ROOTS_STORAGE_KEY = 'warden-minecraft-directories'
 
 /** The configured roots; a bare string from an older build reads as an automatic root. */
 export function readMinecraftRoots(): ExternalMinecraftRoot[] {

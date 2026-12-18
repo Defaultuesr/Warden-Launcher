@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { expect, it } from 'vitest'
@@ -17,11 +17,11 @@ import {
 } from './library-display-mode.ts'
 import { getSidebarExpanded, setSidebarExpanded } from './sidebar-state.ts'
 
-const storageKey = 'axolotl-browse-content-display-mode'
-const projectTypeStorageKey = 'axolotl-browse-content-project-type'
-const libraryDisplayModeStorageKey = 'axolotl-library-display-mode'
-const instanceLibraryDisplayModeStorageKey = 'axolotl-instance-library-display-mode'
-const sidebarStorageKey = 'axolotl-right-sidebar-expanded'
+const storageKey = 'warden-browse-content-display-mode'
+const projectTypeStorageKey = 'warden-browse-content-project-type'
+const libraryDisplayModeStorageKey = 'warden-library-display-mode'
+const instanceLibraryDisplayModeStorageKey = 'warden-instance-library-display-mode'
+const sidebarStorageKey = 'warden-right-sidebar-expanded'
 const originalStorageDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
 
 function installMemoryStorage() {

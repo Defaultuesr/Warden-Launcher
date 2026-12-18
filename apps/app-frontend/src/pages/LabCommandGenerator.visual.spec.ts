@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { config, flushPromises, mount } from '@vue/test-utils'
@@ -83,7 +83,7 @@ vi.mock('@modrinth/ui', async () => {
 
 const wrappers: Array<{ unmount: () => void }> = []
 beforeEach(() => {
-    localStorage.removeItem('axolotl:command-generator:user-presets')
+    localStorage.removeItem('warden:command-generator:user-presets')
     config.global.directives.tooltip = () => {}
 })
 afterEach(() => wrappers.splice(0).forEach((wrapper) => wrapper.unmount()))

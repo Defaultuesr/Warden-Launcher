@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::state::instances::adapters::sqlite::instance_rows;
@@ -212,7 +212,7 @@ async fn remove_instance_files_and_state_checked(
     )
     .await?;
 
-    // Directly associated instances have no Axolotl profile directory. Their
+    // Directly associated instances have no Warden profile directory. Their
     // version directory is the instance itself, so removal deliberately
     // deletes the externally managed content in place. Keep the shared
     // `.minecraft` root (assets/libraries/other versions) intact.
@@ -962,7 +962,7 @@ mod tests {
      {
         let (_temp, state) = state_with_one_instance().await;
         let profile = state.directories.instances_dir().join("example");
-        let history = profile.join(".axolotl/operations/test.json");
+        let history = profile.join(".warden/operations/test.json");
         sqlx::query("INSERT INTO operation_publications(kind,id,instance_id,revision,object_path,sha256) VALUES('install_jobs','missing','instance',1,?,'unavailable')")
             .bind(history.to_string_lossy().as_ref()).execute(&state.pool).await.unwrap();
         assert!(
@@ -996,7 +996,7 @@ mod tests {
     async fn confirmed_removal_handles_missing_portable_history_parent() {
         let (_temp, state) = state_with_one_instance().await;
         let profile = state.directories.instances_dir().join("example");
-        sqlx::query("INSERT INTO operation_publications(kind,id,instance_id,revision,object_path,sha256) VALUES('install_jobs','missing','instance',1,'profiles:example/.axolotl/operations/test.json','unavailable')")
+        sqlx::query("INSERT INTO operation_publications(kind,id,instance_id,revision,object_path,sha256) VALUES('install_jobs','missing','instance',1,'profiles:example/.warden/operations/test.json','unavailable')")
             .execute(&state.pool).await.unwrap();
         assert!(
             remove_instance_files_and_state("instance", &state, false)

@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -11,7 +11,7 @@ import {
     getAnnouncements,
     getLocalizedAnnouncementText,
 } from '@/announcements/catalog'
-import { AxolotlBrandConfig } from '@/config'
+import { WardenBrandConfig } from '@/config'
 import i18n from '@/i18n.config'
 
 import UpdateAnnouncementContent from './UpdateAnnouncementContent.vue'
@@ -66,7 +66,7 @@ const historyAnnouncements = computed(() =>
             <UpdateAnnouncementContent
                 :announcement="currentAnnouncement"
                 :version="currentVersion"
-                :external-url="currentAnnouncement?.externalUrl ?? AxolotlBrandConfig.website"
+                :external-url="currentAnnouncement?.externalUrl ?? WardenBrandConfig.website"
             />
         </div>
 

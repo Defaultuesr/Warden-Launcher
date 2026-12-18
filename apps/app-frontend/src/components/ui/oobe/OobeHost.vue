@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -12,7 +12,7 @@ import {
 } from '@modrinth/ui'
 import { computed, onMounted, reactive, ref } from 'vue'
 
-import AxolotlLogo from '@/components/ui/AxolotlLogo.vue'
+import WardenLogo from '@/components/ui/WardenLogo.vue'
 import WindowControls from '@/components/ui/WindowControls.vue'
 import { AppNotificationManager } from '@/providers/app-notifications'
 
@@ -42,7 +42,7 @@ const messages = defineMessages({
     skip: { id: 'app.oobe.action.skip', defaultMessage: 'Skip' },
     finish: { id: 'app.oobe.action.finish', defaultMessage: 'Finish' },
     progress: { id: 'app.oobe.progress', defaultMessage: 'Setup progress' },
-    dialogLabel: { id: 'app.oobe.dialog-label', defaultMessage: 'Set up Axolotl Launcher' },
+    dialogLabel: { id: 'app.oobe.dialog-label', defaultMessage: 'Set up Warden Launcher' },
 })
 
 const index = ref(0)
@@ -142,11 +142,11 @@ onMounted(focusHeading)
             class="oobe-titlebar relative z-[1] grid h-12 shrink-0 grid-cols-[1fr_auto_1fr] items-stretch pl-4"
         >
             <div data-tauri-drag-region class="flex items-center gap-2">
-                <span class="pointer-events-none flex h-6"><AxolotlLogo icon-only /></span>
+                <span class="pointer-events-none flex h-6"><WardenLogo icon-only /></span>
                 <span
                     data-tauri-drag-region
                     class="text-sm font-semibold text-[var(--color-text-tertiary)]"
-                    >Axolotl Launcher</span
+                    >Warden Launcher</span
                 >
             </div>
             <ol

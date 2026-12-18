@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use base64::Engine;
@@ -24,7 +24,7 @@ const MAINLAND_CHINA_TIMEZONES: &[&str] = &[
     "Asia/Beijing",
 ];
 const PROOF_KEY: &str = "official-minecraft-login-proof-v1";
-const PROOF_MESSAGE: &[u8] = b"axolotl:official-minecraft-login:1:1";
+const PROOF_MESSAGE: &[u8] = b"warden:official-minecraft-login:1:1";
 const RESTRICTED_ERROR: &str = "OFFLINE_ACCOUNT_RESTRICTED";
 static REGION: AtomicU8 = AtomicU8::new(0);
 static SESSION_OFFICIAL_LOGIN: AtomicBool = AtomicBool::new(false);

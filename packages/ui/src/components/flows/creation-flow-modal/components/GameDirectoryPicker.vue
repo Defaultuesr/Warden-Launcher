@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -24,7 +24,7 @@ const messages = defineMessages({
     },
     managed: {
         id: 'creation-flow.modal.custom-setup.game-dir.managed',
-        defaultMessage: 'Axolotl directory',
+        defaultMessage: 'Warden directory',
     },
 })
 const options = computed(() => [

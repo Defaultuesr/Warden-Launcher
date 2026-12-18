@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::process::Command;
@@ -23,11 +23,11 @@ fn copy_if_changed(source: &std::path::Path, destination: &std::path::Path) {
 }
 
 fn build_blockbench_skin_editor() {
-    println!("cargo:rerun-if-env-changed=AXOLOTL_BUILD_RESOURCES");
-    if let Some(resources) = std::env::var_os("AXOLOTL_BUILD_RESOURCES") {
+    println!("cargo:rerun-if-env-changed=WARDEN_BUILD_RESOURCES");
+    if let Some(resources) = std::env::var_os("WARDEN_BUILD_RESOURCES") {
         run_command(
             Command::new("node")
-                .arg("scripts/axolotl/prepare-build-resources.mjs")
+                .arg("scripts/warden/prepare-build-resources.mjs")
                 .arg("--consume")
                 .arg("--output")
                 .arg(&resources)
@@ -43,12 +43,12 @@ fn build_blockbench_skin_editor() {
         return;
     }
 
-    println!("cargo:rerun-if-env-changed=AXOLOTL_SKIP_BLOCKBENCH_BUILD");
-    if std::env::var_os("AXOLOTL_SKIP_BLOCKBENCH_BUILD").is_some_and(|value| {
+    println!("cargo:rerun-if-env-changed=WARDEN_SKIP_BLOCKBENCH_BUILD");
+    if std::env::var_os("WARDEN_SKIP_BLOCKBENCH_BUILD").is_some_and(|value| {
         !value.is_empty() && value != "0" && value != "false"
     }) {
         println!(
-            "cargo:warning=AXOLOTL_SKIP_BLOCKBENCH_BUILD set; skipping Blockbench skin editor build"
+            "cargo:warning=WARDEN_SKIP_BLOCKBENCH_BUILD set; skipping Blockbench skin editor build"
         );
         return;
     }
@@ -61,7 +61,7 @@ fn build_blockbench_skin_editor() {
 
     run_command(
         Command::new("node")
-            .arg("scripts/axolotl/build-blockbench-skin-editor.mjs")
+            .arg("scripts/warden/build-blockbench-skin-editor.mjs")
             .arg(std::env::var_os("OUT_DIR").expect("Cargo output directory"))
             .current_dir("../.."),
         "Blockbench skin editor build and resource sync",
@@ -133,12 +133,12 @@ fn build_seed_map_engine() {
     println!("cargo:rerun-if-changed=src/seed_map/cubiomes_bridge.h");
     println!("cargo:rerun-if-changed=vendor/cubiomes");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") {
-        println!("cargo:rerun-if-env-changed=AXOLOTL_CUBIOMES_CC");
-        let compiler = std::env::var_os("AXOLOTL_CUBIOMES_CC")
+        println!("cargo:rerun-if-env-changed=WARDEN_CUBIOMES_CC");
+        let compiler = std::env::var_os("WARDEN_CUBIOMES_CC")
             .unwrap_or_else(|| "gcc".into());
         let out =
             std::path::PathBuf::from(std::env::var_os("OUT_DIR").unwrap());
-        let dll = out.join("axolotl-cubiomes.dll");
+        let dll = out.join("warden-cubiomes.dll");
         let architecture = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap();
         let target = Command::new(&compiler)
             .arg("-dumpmachine")
@@ -186,13 +186,13 @@ fn build_seed_map_engine() {
         );
         let resources = std::path::Path::new("resources/seed-map");
         std::fs::create_dir_all(resources).expect("Create seed map resources");
-        copy_if_changed(&dll, &resources.join("axolotl-cubiomes.dll"));
+        copy_if_changed(&dll, &resources.join("warden-cubiomes.dll"));
         copy_if_changed(
             &source.join("LICENSE"),
             &resources.join("LICENSE.cubiomes.txt"),
         );
         println!(
-            "cargo:rustc-env=AXOLOTL_CUBIOMES_BUILD_DLL={}",
+            "cargo:rustc-env=WARDEN_CUBIOMES_BUILD_DLL={}",
             dll.display()
         );
     } else {
@@ -205,7 +205,7 @@ fn build_seed_map_engine() {
             .flag_if_supported("-fwrapv")
             .flag_if_supported("-std=gnu11")
             .warnings(false)
-            .compile("axolotl-cubiomes");
+            .compile("warden-cubiomes");
         println!("cargo:rustc-link-lib=m");
     }
 }
@@ -314,13 +314,13 @@ fn main() {
         "cargo:rerun-if-changed=../../third-party/blockbench/package-lock.json"
     );
     println!(
-        "cargo:rerun-if-changed=../../scripts/axolotl/build-blockbench-skin-editor.mjs"
+        "cargo:rerun-if-changed=../../scripts/warden/build-blockbench-skin-editor.mjs"
     );
     println!(
-        "cargo:rerun-if-changed=../../scripts/axolotl/desktop-build-utils.mjs"
+        "cargo:rerun-if-changed=../../scripts/warden/desktop-build-utils.mjs"
     );
     println!(
-        "cargo:rerun-if-changed=../../scripts/axolotl/sync-blockbench-skin-editor.mjs"
+        "cargo:rerun-if-changed=../../scripts/warden/sync-blockbench-skin-editor.mjs"
     );
     println!("cargo:rerun-if-changed=../../third-party/blockbench/build.js");
     println!(
@@ -433,7 +433,7 @@ fn main() {
                     ),
             )
             .plugin(
-                "axolotl-resources",
+                "warden-resources",
                 InlinedPlugin::new()
                     .commands(&[
                         "resource_sources",

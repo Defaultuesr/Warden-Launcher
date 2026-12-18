@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Optional task history. No connection to this service is attached to the core.
@@ -28,9 +28,9 @@ pub(crate) async fn open(root: &Path) -> crate::Result<SqlitePool> {
     let result = async {
         let mut tx = pool.begin_with("BEGIN IMMEDIATE").await?;
         tx.execute("CREATE TABLE IF NOT EXISTS history_contract(singleton INTEGER PRIMARY KEY CHECK(singleton=1),protocol TEXT NOT NULL,version INTEGER NOT NULL)").await?;
-        tx.execute("INSERT OR IGNORE INTO history_contract VALUES(1,'axolotl-operation-history',1)").await?;
+        tx.execute("INSERT OR IGNORE INTO history_contract VALUES(1,'warden-operation-history',1)").await?;
         let contract:(String,i64)=sqlx::query_as("SELECT protocol,version FROM history_contract WHERE singleton=1").fetch_one(&mut *tx).await?;
-        if contract != ("axolotl-operation-history".into(),1) {
+        if contract != ("warden-operation-history".into(),1) {
             return Err(crate::ErrorKind::InputError("Unsupported task history protocol retained".into()).into());
         }
         tx.execute("CREATE TABLE IF NOT EXISTS task_history(id TEXT PRIMARY KEY,instance_id TEXT,kind TEXT NOT NULL,status TEXT NOT NULL,created INTEGER NOT NULL,finished INTEGER,payload TEXT NOT NULL)").await?;

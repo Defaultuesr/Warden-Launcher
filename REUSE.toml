@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 # REUSE 3.3 metadata for generated, immutable, and comment-free files.
@@ -24,7 +24,7 @@ path = [
   "packages/app-lib/derived_migrations/0003_content-refresh-state.sql",
   "packages/app-lib/derived_migrations/0004_content-evidence.sql",
   "packages/app-lib/derived_migrations/0005_retire-resource-projections.sql",
-  "packages/app-lib/migrations/20260713000000_axolotl_privacy_defaults.sql",
+  "packages/app-lib/migrations/20260713000000_warden_privacy_defaults.sql",
   "packages/app-lib/migrations/20260713160000_add_accent_color.sql",
   "packages/app-lib/migrations/20260713161000_add-minecraft-account-type.sql",
   "packages/app-lib/migrations/20260713170000_add-offline-minecraft-skin.sql",
@@ -155,7 +155,7 @@ path = [
   "packages/app-lib/migrations/20261113120000_default-force-multiconnection-downloads.sql",
   "packages/app-lib/migrations/20261114120000_theme-suite.sql",
 ]
-SPDX-FileCopyrightText = "2026 Axolotl Team"
+SPDX-FileCopyrightText = "2026 Warden Team"
 SPDX-License-Identifier = "GPL-3.0-only"
 
 [[annotations]]
@@ -193,7 +193,7 @@ path = [
 ]
 SPDX-FileCopyrightText = [
   "Rinth, Inc. and Modrinth contributors",
-  "2026 Axolotl Team"
+  "2026 Warden Team"
 ]
 SPDX-License-Identifier = "GPL-3.0-only"
 
@@ -202,7 +202,7 @@ SPDX-License-Identifier = "GPL-3.0-only"
 path = "packages/app-lib/.sqlx/query-*.json"
 SPDX-FileCopyrightText = [
   "Rinth, Inc. and Modrinth contributors",
-  "2026 Axolotl Team"
+  "2026 Warden Team"
 ]
 SPDX-License-Identifier = "GPL-3.0-only"
 
@@ -213,7 +213,7 @@ path = [
 ]
 SPDX-FileCopyrightText = [
   "Rinth, Inc. and Modrinth contributors",
-  "2026 Axolotl Team",
+  "2026 Warden Team",
   "Respective translation contributors"
 ]
 SPDX-License-Identifier = "GPL-3.0-only"
@@ -614,12 +614,12 @@ SPDX-FileCopyrightText = "2026 Garbage Human Studio"
 SPDX-License-Identifier = "GPL-3.0-only"
 
 [[annotations]]
-path = "apps/app-frontend/src/assets/axolotl-balls/**"
+path = "apps/app-frontend/src/assets/warden-balls/**"
 SPDX-FileCopyrightText = "2026 Garbage Human Studio"
 SPDX-License-Identifier = "GPL-3.0-only"
 
 [[annotations]]
-path = "apps/app-frontend/src/assets/axolotl-run/**"
+path = "apps/app-frontend/src/assets/warden-run/**"
 SPDX-FileCopyrightText = "2026 Garbage Human Studio"
 SPDX-License-Identifier = "GPL-3.0-only"
 
@@ -639,9 +639,9 @@ SPDX-License-Identifier = "MIT"
 
 [[annotations]]
 path = [
-  ".github/assets/axolotl_cover.png",
+  ".github/assets/warden_cover.png",
   "apps/app-frontend/public/models/axl_label.glb",
-  "apps/app-frontend/public/models/axolotl.gltf",
+  "apps/app-frontend/public/models/warden.gltf",
 ]
 SPDX-FileCopyrightText = "2026 Garbage Human Studio"
 SPDX-License-Identifier = "GPL-3.0-only"
@@ -764,7 +764,7 @@ path = [
   "apps/app-frontend/demo/data/sources.json",
   "apps/app-frontend/demo/demo-data.json",
   "apps/app-frontend/src/announcements/catalog.ts",
-  "apps/app-frontend/src/assets/axolotl.png",
+  "apps/app-frontend/src/assets/warden.png",
   "apps/app-frontend/src/assets/lab/banner-designer-tool-cover.png",
   "apps/app-frontend/src/assets/lab/command-generator-tool-cover.png",
   "apps/app-frontend/src/assets/lab/gradient-text-tool-cover.avif",
@@ -817,12 +817,12 @@ path = [
   "packages/assets/file-icons/schematic-small.svg",
   "packages/server/package.json",
   "packages/server/tsconfig.json",
-  "scripts/axolotl/sched-policy.json",
-  "scripts/axolotl/sched-resource-golden.json",
-  "scripts/axolotl/sched-resource-golden.sha256",
-  "scripts/axolotl/sched-spawn-allowlist.json",
+  "scripts/warden/sched-policy.json",
+  "scripts/warden/sched-resource-golden.json",
+  "scripts/warden/sched-resource-golden.sha256",
+  "scripts/warden/sched-spawn-allowlist.json",
 ]
-SPDX-FileCopyrightText = "2026 Axolotl Team"
+SPDX-FileCopyrightText = "2026 Warden Team"
 SPDX-License-Identifier = "GPL-3.0-only"
 
 [[annotations]]
@@ -1090,7 +1090,7 @@ path = [
 ]
 SPDX-FileCopyrightText = [
   "Rinth, Inc. and Modrinth contributors",
-  "2026 Axolotl Team"
+  "2026 Warden Team"
 ]
 SPDX-License-Identifier = "GPL-3.0-only"
 
@@ -1102,7 +1102,7 @@ path = [
 ]
 SPDX-FileCopyrightText = [
   "Rinth, Inc. and Modrinth contributors",
-  "2026 Axolotl Team"
+  "2026 Warden Team"
 ]
 SPDX-License-Identifier = "LGPL-3.0-only"
 
@@ -1110,18 +1110,18 @@ SPDX-License-Identifier = "LGPL-3.0-only"
 path = "packages/daedalus/package.json"
 SPDX-FileCopyrightText = [
   "Rinth, Inc. and Modrinth contributors",
-  "2026 Axolotl Team"
+  "2026 Warden Team"
 ]
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
 path = "patches/markdown-it@13.0.1.patch"
-SPDX-FileCopyrightText = ["markdown-it contributors", "2026 Axolotl Team"]
+SPDX-FileCopyrightText = ["markdown-it contributors", "2026 Warden Team"]
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]
 path = "patches/readable-stream@2.3.8.patch"
-SPDX-FileCopyrightText = ["readable-stream contributors", "2026 Axolotl Team"]
+SPDX-FileCopyrightText = ["readable-stream contributors", "2026 Warden Team"]
 SPDX-License-Identifier = "MIT"
 
 [[annotations]]

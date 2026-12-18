@@ -1,9 +1,9 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # 贡献指南 (Contributing)
 
-感谢你对 Axolotl Launcher 及其相关内容感兴趣！在提交代码前，请先阅读以下指南。
+感谢你对 Warden Launcher 及其相关内容感兴趣！在提交代码前，请先阅读以下指南。
 
 我们希望所有参与者都能在友善、包容的环境中协作。请先阅读[行为准则 (CODE_OF_CONDUCT.md)](CODE_OF_CONDUCT.md)，了解社区期望和问题报告方式。
 
@@ -38,11 +38,11 @@
 
 ```powershell
 # 品牌名和文本合规检查
-pnpm axolotl:brand-guard
+pnpm warden:brand-guard
 # Agent 指令与 Skills 完整性检查
-pnpm axolotl:check-agents
+pnpm warden:check-agents
 # 国际化词条检查
-pnpm axolotl:i18n-check
+pnpm warden:i18n-check
 # 前端格式化及 lint
 pnpm prepr:frontend:app
 # Rust 格式化检查
@@ -56,8 +56,8 @@ cargo check --package theseus_gui --features updater
 scheduler 生成器与后续门禁通过 `SCHED_ARTIFACT_DIR` 共享同一轮检查的产物。每轮创建独立的系统临时目录，不使用 `.agents/`；显式指定的 `--out`（生成器）或 `--dir`（门禁）优先于环境变量。
 
 ```powershell
-$env:SCHED_ARTIFACT_DIR = node -e 'process.stdout.write(require("node:fs").mkdtempSync(require("node:path").join(require("node:os").tmpdir(), "axolotl-scheduler-")))'
-node scripts/axolotl/sched-resource-inventory.mjs
+$env:SCHED_ARTIFACT_DIR = node -e 'process.stdout.write(require("node:fs").mkdtempSync(require("node:path").join(require("node:os").tmpdir(), "warden-scheduler-")))'
+node scripts/warden/sched-resource-inventory.mjs
 # 在同一环境中运行 desktop CI 的 Check scheduler resource gates 所列全部门禁。
 ```
 
@@ -67,7 +67,7 @@ Bash 中可用 `export SCHED_ARTIFACT_DIR="$(mktemp -d)"` 准备目录。CI 在 
 
 ### Rust 覆盖率
 
-CI 的 `coverage` 作业用 [`cargo-llvm-cov`](https://github.com/taiki-e/cargo-llvm-cov) 在 Linux 上测量 workspace 的行覆盖率，`scripts/axolotl/rust-coverage.mjs` 是本地与 CI 共用的唯一入口。产物在 `target/coverage/` 下（`lcov.info`、`total.txt`、`summary.txt`、`html/`），CI 把它整个作为 `rust-coverage` 工件上传，保留 7 天。
+CI 的 `coverage` 作业用 [`cargo-llvm-cov`](https://github.com/taiki-e/cargo-llvm-cov) 在 Linux 上测量 workspace 的行覆盖率，`scripts/warden/rust-coverage.mjs` 是本地与 CI 共用的唯一入口。产物在 `target/coverage/` 下（`lcov.info`、`total.txt`、`summary.txt`、`html/`），CI 把它整个作为 `rust-coverage` 工件上传，保留 7 天。
 
 本地先准备工具与构建前置条件（子模块缺失时 `apps/app` 的构建脚本会失败；跳过 Blockbench 皮肤编辑器可以省下一次前端构建）：
 
@@ -75,7 +75,7 @@ CI 的 `coverage` 作业用 [`cargo-llvm-cov`](https://github.com/taiki-e/cargo-
 cargo install cargo-llvm-cov --version 0.9.1 --locked
 rustup component add llvm-tools-preview
 git submodule update --init --recursive
-$env:AXOLOTL_SKIP_BLOCKBENCH_BUILD = "1"
+$env:WARDEN_SKIP_BLOCKBENCH_BUILD = "1"
 ```
 
 运行方式：
@@ -95,7 +95,7 @@ cargo llvm-cov -p theseus --html --open
 
 口径说明：指标是 `cargo llvm-cov report` 的 TOTAL 行覆盖率，只统计当前操作系统上编译得到的代码，因此 Linux 的 CI 数字不包含 `cfg(windows)` / `cfg(target_os = "macos")` 分支。`cargo-llvm-cov` 默认把 `tests/`、`examples/`、`benches/` 目录与 `tests.rs`、`*_tests.rs`、`*-tests.rs` 这类测试专用文件排除在分母之外；写在源码里的内联 `#[cfg(test)] mod tests` 计入分母，测试执行时会被命中。按当前源码结构（内联测试约占可报告行的 35%），75% 的行覆盖率大约对应 61% 的生产代码覆盖率，改 Rust 代码时请以这个口径判断目标，不要用排除文件的方式把缺口藏起来。
 
-首次实测基线是 **59.97%（159990/266762 行）**，因此 CI 现在用棘轮门槛 `COVERAGE_MIN_LINES = 59`（`.github/workflows/axolotl-ci.yml` 的 `coverage` 作业）：它只防回退，不是目标值。目标是 75%，补测试推进后要同步调高这个数，**不允许为了让某个改动过关而下调**。门槛接入 `Desktop CI result` 汇总闸，不达标会阻断合并。覆盖率作业失败时，`rust-coverage` 工件仍会照常上传，先看 `total.txt` 和 HTML 报告定位缺口；常见热点见 `.agents/plans/` 下的基线记录。
+首次实测基线是 **59.97%（159990/266762 行）**，因此 CI 现在用棘轮门槛 `COVERAGE_MIN_LINES = 59`（`.github/workflows/warden-ci.yml` 的 `coverage` 作业）：它只防回退，不是目标值。目标是 75%，补测试推进后要同步调高这个数，**不允许为了让某个改动过关而下调**。门槛接入 `Desktop CI result` 汇总闸，不达标会阻断合并。覆盖率作业失败时，`rust-coverage` 工件仍会照常上传，先看 `total.txt` 和 HTML 报告定位缺口；常见热点见 `.agents/plans/` 下的基线记录。
 
 ### 构建缓存与磁盘空间
 
@@ -112,7 +112,7 @@ Remove-Item -Recurse -Force target\debug
 
 ### 应用数据目录与数据库迁移
 
-启动器原始数据目录在 Windows 上是 `%APPDATA%\red.ghs.axolotl`。`data/` 保存持久数据，`cache/` 保存可重建数据；数据库直接放在各自目录里。Release 与 Beta 共用业务数据和资源缓存。自定义内容目录不会搬走这些数据库，托管实例仍留在选定的内容目录。实例备份仓库的 `backup.db` 仍保存在各自仓库中，以支持独立携带。
+启动器原始数据目录在 Windows 上是 `%APPDATA%\red.ghs.warden`。`data/` 保存持久数据，`cache/` 保存可重建数据；数据库直接放在各自目录里。Release 与 Beta 共用业务数据和资源缓存。自定义内容目录不会搬走这些数据库，托管实例仍留在选定的内容目录。实例备份仓库的 `backup.db` 仍保存在各自仓库中，以支持独立携带。
 
 持久化按数据职责划分，新增数据应先选择权威来源，再决定是否需要数据库事务：
 
@@ -127,7 +127,7 @@ Remove-Item -Recurse -Force target\debug
 | 世界展示选择、资源收藏、实例置顶、分享记录、加入历史 | `data/user-state/` 下分领域 JSON | 单份文档损坏不清空其他领域；分享删除凭据不写入 JSON |
 | 实例与收藏分组 | `data/groups/` | 分组与成员关系由独立文档保存 |
 | 共享选项、服务器列表、快捷栏、命令历史及投影检查点 | `data/sync/` 的不可变文件与发布日志 | 原生文件保留未知字段；运行中不覆盖受保护的实例文件 |
-| 文件操作恢复依据 | 每实例 `.axolotl/operations/` 中的独立记录与附件 | 外部关联实例使用 `data/recovery/operations/`，不写外部游戏目录 |
+| 文件操作恢复依据 | 每实例 `.warden/operations/` 中的独立记录与附件 | 外部关联实例使用 `data/recovery/operations/`，不写外部游戏目录 |
 | 每日游玩历史 | `data/records.db` | 独立打开；不可用不阻止实例加载或启动 |
 | 平台查询结果、文件识别、指纹和具体文件匹配 | `cache/resources.db` | 可重建；同一个项目的不同文件仍需各自验证 |
 | 通用派生数据、可选任务历史 | `cache/derived.db` 和 `cache/operations-history.db` | 可重建或丢弃；不承担资源身份、所有权或恢复职责 |
@@ -138,7 +138,7 @@ Remove-Item -Recurse -Force target\debug
 
 核心关系库使用持久协调库和 `DELETE/FULL` 日志设置。写事务先用 `BEGIN IMMEDIATE` 按固定顺序预留资源；不要改成 WAL，也不要先写附加库再申请协调库。与核心关系一起生效的设置、同步及恢复记录，必须在 SQL 决策提交前持久化准备文件，再按决策发布；不能用“先提交 SQL，再尽力写 JSON”代替。纯文档状态使用所属领域的串行文档事务。现有设置原子 API 通过发布决策协调文档，不在 SQL 中保存配置值；不因为现有数据库方便而增加配置表。
 
-正常情况下数据库是实例关系的权威。`data/recovery/instances/` 保存带修订号、校验和及分片的实例恢复副本；完全托管实例还在自身 `.axolotl/recovery/` 保存镜像。安装标记独立于核心数据库，即使核心三库全部丢失也能识别已有安装。核心关系不可用时，完整且可理解的副本可提供只读浏览和已有本地运行时的启动上下文；不会自动重建一个可写核心，也不执行安装、关系修改或垃圾清理。
+正常情况下数据库是实例关系的权威。`data/recovery/instances/` 保存带修订号、校验和及分片的实例恢复副本；完全托管实例还在自身 `.warden/recovery/` 保存镜像。安装标记独立于核心数据库，即使核心三库全部丢失也能识别已有安装。核心关系不可用时，完整且可理解的副本可提供只读浏览和已有本地运行时的启动上下文；不会自动重建一个可写核心，也不执行安装、关系修改或垃圾清理。
 
 首次从旧版数据库接管到当前存储体系是启动前迁移：必须等待核心关系与旧操作记录的接管收据落盘后才继续初始化，允许长时间运行，并在启动界面报告迁移阶段和进度。中断后的启动继续未完成的类别；已接管的旧来源不再读取。该首次迁移不受日常记录恢复的 15 秒预算限制。
 
@@ -155,7 +155,7 @@ Remove-Item -Recurse -Force target\debug
 手动维护时，先关闭启动器，再从仓库根目录运行以下命令。先预览，再按需执行。首个参数是包含 `data/system.db` 和 `data/sync/` 的启动器原始数据根。Windows 默认值如下。
 
 ```powershell
-$syncCleanupRoot = Join-Path $env:APPDATA 'red.ghs.axolotl'
+$syncCleanupRoot = Join-Path $env:APPDATA 'red.ghs.warden'
 cargo run -p theseus --bin sync-history-cleanup -- $syncCleanupRoot
 cargo run -p theseus --bin sync-history-cleanup -- $syncCleanupRoot --apply --limit 128
 ```
@@ -171,8 +171,8 @@ cargo run -p theseus --bin sync-history-cleanup -- $syncCleanupRoot --apply --li
 隔离数据目录有两种方式，推荐在开发时始终使用其中一种：
 
 ```powershell
-# 构建期：该构建写入 red.ghs.axolotl-<后缀>，与正式版互不影响
-$env:AXOLOTL_DATA_DIR_SUFFIX = "pr538"
+# 构建期：该构建写入 red.ghs.warden-<后缀>，与正式版互不影响
+$env:WARDEN_DATA_DIR_SUFFIX = "pr538"
 pnpm app:build
 
 # 运行时：把整个数据目录搬到指定路径（便携模式也用这个变量）
@@ -184,13 +184,13 @@ pnpm app:dev
 
 ```powershell
 # 列出已应用的迁移
-node scripts/axolotl/downgrade-app-db.mjs --list
+node scripts/warden/downgrade-app-db.mjs --list
 
 # 演练：显示将移除哪些迁移记录、删除哪些列
-node scripts/axolotl/downgrade-app-db.mjs --to 20260903120000
+node scripts/warden/downgrade-app-db.mjs --to 20260903120000
 
 # 实际执行
-node scripts/axolotl/downgrade-app-db.mjs --to 20260903120000 --apply
+node scripts/warden/downgrade-app-db.mjs --to 20260903120000 --apply
 ```
 
 `--to` 是**阈值而非单条**：它会移除**该版本及其之后**的全部迁移记录。请填你确认可以回退到的最老版本。
@@ -198,7 +198,7 @@ node scripts/axolotl/downgrade-app-db.mjs --to 20260903120000 --apply
 脚本默认在正式的数据目录里找库；如果那个库属于带后缀的构建，用 `--suffix` 指过去：
 
 ```powershell
-node scripts/axolotl/downgrade-app-db.mjs --suffix pr538 --to 20260903120000 --apply
+node scripts/warden/downgrade-app-db.mjs --suffix pr538 --to 20260903120000 --apply
 ```
 
 恢复备份的方法：关闭启动器，删除 `app.db` 及其 `-wal`/`-shm` 边车文件，再把 `app.db.before-downgrade-<时间戳>` 改名回 `app.db`。
@@ -207,29 +207,29 @@ node scripts/axolotl/downgrade-app-db.mjs --suffix pr538 --to 20260903120000 --a
 
 - 只认识登记在案的迁移结构。遇到未登记的迁移会**拒绝执行**，因为删掉记录却留下它建的 schema 对象，会让重新安装该构建时因对象重复而失败。开发与 CI 中应补齐登记，不得用 `--allow-unmapped` 绕过。
 - 若某个已登记迁移对应的列在库里不存在，说明登记的表结构与数据库不符（版本号被复用、列被改名等），脚本同样拒绝执行。
-- 迁移维护的完整约束以 [app-lib 指令](packages/app-lib/AGENTS.md#database-migration-safety) 为准。降级脚本使用 `REVERTIBLE_SCHEMA` 登记新增列、表以及独立索引和触发器；数据迁移也要登记空对象 `{}`。修改迁移或映射后运行 `node scripts/axolotl/downgrade-app-db.test.mjs`。
+- 迁移维护的完整约束以 [app-lib 指令](packages/app-lib/AGENTS.md#database-migration-safety) 为准。降级脚本使用 `REVERTIBLE_SCHEMA` 登记新增列、表以及独立索引和触发器；数据迁移也要登记空对象 `{}`。修改迁移或映射后运行 `node scripts/warden/downgrade-app-db.test.mjs`。
 
 该脚本依赖 Node 内置的 `node:sqlite`，并要求 Windows（解析默认数据目录需要 `APPDATA`；其他平台请用 `--db` 指定路径）。
 
 ## 仓库范围
 
-Axolotl 的产品改动主要位于：
+Warden 的产品改动主要位于：
 
 - `apps/app-frontend`
 - `apps/app`
 - `packages/app-lib`
 - 上述包所需的共享 UI 与资源包
 
-本仓库**不包含** Modrinth 网站、Labrinth API 或其运营服务源码。桌面端保留对 Modrinth 公共 API 的客户端兼容；如果需要参考上游实现，请仅手动挑选与 Axolotl 产品相关的改动，避免直接合并无关代码。
+本仓库**不包含** Modrinth 网站、Labrinth API 或其运营服务源码。桌面端保留对 Modrinth 公共 API 的客户端兼容；如果需要参考上游实现，请仅手动挑选与 Warden 产品相关的改动，避免直接合并无关代码。
 
 ## 发布新版本
 
-发布流程由 [`.github/workflows/axolotl-release.yml`](.github/workflows/axolotl-release.yml) 自动完成。版本号以 Git 标签为准，必须符合[语义化版本格式](https://semver.org/lang/zh-CN/)。
+发布流程由 [`.github/workflows/warden-release.yml`](.github/workflows/warden-release.yml) 自动完成。版本号以 Git 标签为准，必须符合[语义化版本格式](https://semver.org/lang/zh-CN/)。
 
 打标签并推送到远端即可触发发布工作流：
 
 ```powershell
-git tag -a v1.2.3 -m "Axolotl Launcher 1.2.3"
+git tag -a v1.2.3 -m "Warden Launcher 1.2.3"
 git push origin v1.2.3
 ```
 
@@ -244,10 +244,10 @@ notice 会显示在 GitHub Release 的发布日期之后、更新内容之前，
 请在打标签前提交 notice 配置。Workflow 读取标签对应的文件，之后仅修改 `main` 或重跑同一标签不会读取新的内容。可以在本地预览：
 
 ```powershell
-node scripts/axolotl/create-release-notes.mjs v1.10.0-beta.4 release-preview.md
+node scripts/warden/create-release-notes.mjs v1.10.0-beta.4 release-preview.md
 ```
 
-预览要求公告目录中已有对应版本；检查后删除临时的 `release-preview.md`。运行 `node --test scripts/axolotl/create-release-notes.test.mjs` 可检查生成规则。
+预览要求公告目录中已有对应版本；检查后删除临时的 `release-preview.md`。运行 `node --test scripts/warden/create-release-notes.test.mjs` 可检查生成规则。
 
 **自动发布工作流执行步骤**：
 

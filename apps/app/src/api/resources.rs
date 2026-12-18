@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use dashmap::DashMap;
@@ -94,7 +94,7 @@ async fn service() -> Result<Arc<ResourceService>> {
 }
 
 pub fn init<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
-    tauri::plugin::Builder::new("axolotl-resources")
+    tauri::plugin::Builder::new("warden-resources")
         .invoke_handler(tauri::generate_handler![
             resource_sources,
             resource_search,

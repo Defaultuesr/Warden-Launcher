@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Server process control: starting, stopping, and monitoring the JVM.
@@ -764,7 +764,7 @@ async fn read_eula_accepted(dir: &Path) -> bool {
 /// progress is visible even before the JVM produces any output of its own.
 pub(super) async fn log_server_step(server_id: &str, message: &str) {
     let line = format!(
-        "{} [Axolotl/INFO]: {}",
+        "{} [Warden/INFO]: {}",
         chrono::Local::now().format("%H:%M:%S"),
         message,
     );

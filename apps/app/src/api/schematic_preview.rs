@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, VecDeque};
@@ -2445,7 +2445,7 @@ fn export_litematic(session: &PreviewSession) -> Result<Vec<u8>, String> {
             .manifest
             .author
             .as_deref()
-            .unwrap_or("Axolotl Launcher"),
+            .unwrap_or("Warden Launcher"),
     );
     metadata.insert(
         "Description",

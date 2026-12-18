@@ -1,5 +1,5 @@
 {
-  "name": "@axolotl/monorepo",
+  "name": "@warden/monorepo",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -9,8 +9,8 @@
     "lint": "turbo run lint lint:ancillary --continue",
     "lint:ancillary": "prettier --check .github README.md AGENTS.md \"apps/**/AGENTS.md\" \"packages/**/AGENTS.md\" .agents/AGENTS.md \".agents/skills/*/SKILL.md\" standards/frontend/DEVELOPMENT.md standards/frontend/FIGMA_MCP_USAGE.md standards/frontend/ADDING_API_MODULES.md standards/frontend/INTERNATIONALIZATION.md Cargo.toml package.json pnpm-workspace.yaml turbo.jsonc crowdin.yml web-types.json _typos.toml tombi.toml clippy.toml rustfmt.toml",
     "test": "turbo run test --continue",
-    "coverage:rust": "node scripts/axolotl/rust-coverage.mjs --open",
-    "coverage:rust:lcov": "node scripts/axolotl/rust-coverage.mjs",
+    "coverage:rust": "node scripts/warden/rust-coverage.mjs --open",
+    "coverage:rust:lcov": "node scripts/warden/rust-coverage.mjs",
     "fix": "turbo run fix fix:ancillary --continue",
     "fix:ancillary": "prettier --write .github README.md AGENTS.md \"apps/**/AGENTS.md\" \"packages/**/AGENTS.md\" .agents/AGENTS.md \".agents/skills/*/SKILL.md\" standards/frontend/DEVELOPMENT.md standards/frontend/FIGMA_MCP_USAGE.md standards/frontend/ADDING_API_MODULES.md standards/frontend/INTERNATIONALIZATION.md Cargo.toml package.json pnpm-workspace.yaml turbo.jsonc crowdin.yml web-types.json _typos.toml tombi.toml clippy.toml rustfmt.toml",
     "ci": "turbo run lint test --continue",
@@ -19,13 +19,13 @@
     "prepr:frontend:app": "turbo run prepr --filter=@modrinth/app-frontend",
     "icons:add": "pnpm --filter @modrinth/assets icons:add",
     "scripts": "node scripts/run.mjs",
-    "axolotl:brand-guard": "node scripts/axolotl/brand-guard.mjs",
-    "axolotl:check-agents": "node scripts/axolotl/check-agents.mjs",
-    "axolotl:check-css-vars": "node scripts/axolotl/check-css-vars.mjs",
-    "axolotl:check-orphan-components": "node scripts/axolotl/check-orphan-components.mjs",
-    "blockbench:skin:sync": "node scripts/axolotl/sync-blockbench-skin-editor.mjs",
-    "axolotl:i18n-check": "node scripts/axolotl/i18n-check.mjs",
-    "axolotl:check-chinese": "node scripts/axolotl/check-chinese-hardcoded.mjs"
+    "warden:brand-guard": "node scripts/warden/brand-guard.mjs",
+    "warden:check-agents": "node scripts/warden/check-agents.mjs",
+    "warden:check-css-vars": "node scripts/warden/check-css-vars.mjs",
+    "warden:check-orphan-components": "node scripts/warden/check-orphan-components.mjs",
+    "blockbench:skin:sync": "node scripts/warden/sync-blockbench-skin-editor.mjs",
+    "warden:i18n-check": "node scripts/warden/i18n-check.mjs",
+    "warden:check-chinese": "node scripts/warden/check-chinese-hardcoded.mjs"
   },
   "devDependencies": {
     "@clack/prompts": "^1.0.0",

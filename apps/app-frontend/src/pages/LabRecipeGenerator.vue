@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -512,7 +512,7 @@ const autoPlaceSlots = computed<RecipeSlot[]>(() => {
     }
 })
 
-const RECIPE_SLOT_MIME_TYPE = 'application/x-axolotl-recipe-slot'
+const RECIPE_SLOT_MIME_TYPE = 'application/x-warden-recipe-slot'
 const TWO_BY_TWO_DISABLED_SLOTS = new Set<RecipeSlot>([
     'crafting.3',
     'crafting.6',
@@ -1639,7 +1639,7 @@ function slotEditorSlots(type: RecipeType): RecipeSlot[] {
                                 :data-recipe-slot="entry.targetSlot"
                                 :style="slotBoxStyle(entry.box)"
                                 @click="onHotspotClick(entry.targetSlot)"
-                                @axolotl-recipe-slot-drop="
+                                @warden-recipe-slot-drop="
                                     onSlotDropEvent($event, entry.targetSlot)
                                 "
                                 @dragover="onHotspotDragOver"

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::{Domain, ensure_supported, key, supported};
@@ -22,7 +22,7 @@ pub(crate) struct JoinLogEntry {
     pub join_time: DateTime<Utc>,
 }
 pub(crate) fn domain(persistence: &Persistence) -> Domain {
-    Domain::new(persistence, "joins", "axolotl-server-joins")
+    Domain::new(persistence, "joins", "warden-server-joins")
 }
 pub(super) fn decode(raw: &Value) -> Option<(JoinLogKey, JoinLogEntry)> {
     if !supported(raw) {

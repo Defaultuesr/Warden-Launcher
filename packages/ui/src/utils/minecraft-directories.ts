@@ -1,7 +1,7 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
-export const MINECRAFT_DIRECTORIES_STORAGE_KEY = 'axolotl-minecraft-directories'
+export const MINECRAFT_DIRECTORIES_STORAGE_KEY = 'warden-minecraft-directories'
 export const BUILTIN_GAME_DIRECTORY = 'builtin'
 
 export interface ConfiguredMinecraftDirectory {

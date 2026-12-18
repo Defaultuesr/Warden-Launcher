@@ -2815,11 +2815,11 @@
           "type": "string",
           "required": true,
           "descriptionKey": "app.lab.command-generator.arg.summon.entity.desc",
-          "placeholder": "minecraft:axolotl",
+          "placeholder": "minecraft:warden",
           "presets": [
             {
-              "labelKey": "app.lab.command-generator.preset.entity-type.axolotl",
-              "value": "minecraft:axolotl"
+              "labelKey": "app.lab.command-generator.preset.entity-type.warden",
+              "value": "minecraft:warden"
             },
             {
               "labelKey": "app.lab.command-generator.preset.entity-type.zombie",

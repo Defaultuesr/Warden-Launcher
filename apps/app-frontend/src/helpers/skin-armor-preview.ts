@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import {
@@ -10,7 +10,7 @@ import {
     createDefaultArmorPreviewConfig,
 } from '@modrinth/ui'
 
-const STORAGE_KEY = 'axolotl:skin-armor-preview'
+const STORAGE_KEY = 'warden:skin-armor-preview'
 
 function includes<T extends string>(values: readonly T[], value: unknown): value is T {
     return typeof value === 'string' && values.some((item) => item === value)

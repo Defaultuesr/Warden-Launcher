@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! HTTP/2 multiplexed file downloads over shared per-authority connections.
@@ -17,7 +17,7 @@ use super::retired_sources;
 use crate::util::download::constants::{
     API_KEY_HEADER, CURSEFORGE_API_HOST, DOWNLOAD_FAIR_SHARE_DIVISOR,
     DOWNLOAD_META_HEADER, DOWNLOAD_SCHEDULER_INTERVAL, H2_DOWNLOAD_ASSET,
-    H2_DOWNLOAD_AXOLOTL_LAUNCHER, H2_DOWNLOAD_BELOW_EXPECTATION,
+    H2_DOWNLOAD_WARDEN_LAUNCHER, H2_DOWNLOAD_BELOW_EXPECTATION,
     H2_DOWNLOAD_BYTES_0_0, H2_DOWNLOAD_CONTENT_RANGE,
     H2_DOWNLOAD_DOWNLOADED_ASSET_IS_EMPTY,
     H2_DOWNLOAD_DOWNLOADED_FILE_IS_EMPTY, H2_DOWNLOAD_EMPTY, H2_DOWNLOAD_GET,
@@ -507,7 +507,7 @@ pub(crate) fn request_headers(
     headers.insert(
         USER_AGENT,
         HeaderValue::from_str(&crate::launcher_user_agent()).unwrap_or_else(
-            |_| HeaderValue::from_static(H2_DOWNLOAD_AXOLOTL_LAUNCHER),
+            |_| HeaderValue::from_static(H2_DOWNLOAD_WARDEN_LAUNCHER),
         ),
     );
     let route_host = Url::parse(&route.url)
@@ -1645,7 +1645,7 @@ async fn download_asset_item(
             USER_AGENT,
             HeaderValue::from_str(&crate::launcher_user_agent())
                 .unwrap_or_else(|_| {
-                    HeaderValue::from_static(H2_DOWNLOAD_AXOLOTL_LAUNCHER)
+                    HeaderValue::from_static(H2_DOWNLOAD_WARDEN_LAUNCHER)
                 }),
         );
         headers.insert(

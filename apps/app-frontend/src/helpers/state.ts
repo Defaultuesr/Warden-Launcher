@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 /**
@@ -53,9 +53,9 @@ export async function initialize_state() {
             documentResponseStartMs: Math.round(navigation?.responseStart ?? 0) || undefined,
             documentResponseEndMs: Math.round(navigation?.responseEnd ?? 0) || undefined,
             domInteractiveMs: Math.round(navigation?.domInteractive ?? 0) || undefined,
-            entryEvaluatedMs: startupMark('axolotl:entry-evaluated'),
-            mountStartedMs: startupMark('axolotl:mount-started'),
-            mountFinishedMs: startupMark('axolotl:mount-finished'),
+            entryEvaluatedMs: startupMark('warden:entry-evaluated'),
+            mountStartedMs: startupMark('warden:mount-started'),
+            mountFinishedMs: startupMark('warden:mount-finished'),
             initializeSentMs: Math.round(performance.now()),
         },
     })

@@ -7,7 +7,7 @@
 	],
 	"minecraft:anvil": ["minecraft:anvil", "minecraft:chipped_anvil", "minecraft:damaged_anvil"],
 	"minecraft:arrows": ["minecraft:arrow", "minecraft:tipped_arrow", "minecraft:spectral_arrow"],
-	"minecraft:axolotl_tempt_items": ["minecraft:tropical_fish_bucket"],
+	"minecraft:warden_tempt_items": ["minecraft:tropical_fish_bucket"],
 	"minecraft:banners": [
 		"minecraft:white_banner",
 		"minecraft:orange_banner",

@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use crate::{
@@ -51,7 +51,7 @@ impl ServerHandler for Handler {
     fn get_info(&self) -> ServerConfig {
         let mut info = ServerConfig::default();
         info.server_info = Implementation::new(
-            "axolotl-launcher",
+            "warden-launcher",
             self.shared.info.version.clone(),
         );
         info.capabilities =

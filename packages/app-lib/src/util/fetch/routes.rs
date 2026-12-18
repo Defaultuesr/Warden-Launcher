@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::model::{
@@ -9,7 +9,7 @@ use super::route_health_key;
 use crate::util::download::constants::{
     ALIYUN_MAVEN_BASE_URL, BMCLAPI_BASE_URL, CURSEFORGE_API_HOST,
     CURSEFORGE_API_V1_PREFIX, CURSEFORGE_EDGE_HOST, FETCH_API,
-    FETCH_AXOLOTL_RETRY, FETCH_BMCLAPI2_BANGBANG93_COM, FETCH_CDN,
+    FETCH_WARDEN_RETRY, FETCH_BMCLAPI2_BANGBANG93_COM, FETCH_CDN,
     FETCH_FILES_MINECRAFTFORGE_NET, FETCH_JAVA_RUNTIME,
     FETCH_LAUNCHER_MOJANG_COM, FETCH_LIBRARIES_MINECRAFT_NET, FETCH_MAVEN,
     FETCH_MAVEN_ALIYUN_COM, FETCH_MAVEN2, FETCH_MEDIAFILEZ_FORGECDN_NET,
@@ -121,7 +121,7 @@ pub(crate) fn cache_busted_download_url(url: &str, attempt: usize) -> String {
     };
     let original_pairs = parsed
         .query_pairs()
-        .filter(|(key, _)| key != FETCH_AXOLOTL_RETRY)
+        .filter(|(key, _)| key != FETCH_WARDEN_RETRY)
         .map(|(key, value)| (key.into_owned(), value.into_owned()))
         .collect::<Vec<_>>();
     parsed.set_query(None);
@@ -130,7 +130,7 @@ pub(crate) fn cache_busted_download_url(url: &str, attempt: usize) -> String {
         for (key, value) in original_pairs {
             pairs.append_pair(&key, &value);
         }
-        pairs.append_pair(FETCH_AXOLOTL_RETRY, &attempt.to_string());
+        pairs.append_pair(FETCH_WARDEN_RETRY, &attempt.to_string());
     }
     parsed.into()
 }

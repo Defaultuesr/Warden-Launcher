@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-# SPDX-FileCopyrightText: 2026 Axolotl Team
+# SPDX-FileCopyrightText: 2026 Warden Team
 # SPDX-License-Identifier: GPL-3.0-only
 
 [package]
@@ -7,7 +7,7 @@ name = "theseus_gui"
 # The actual version is set by the theseus-build workflow on tagging
 version = "1.11.6"
 edition.workspace = true
-description = "Axolotl Launcher is a cross-platform Minecraft launcher"
+description = "Warden Launcher is a cross-platform Minecraft launcher"
 homepage = "https://www.ghs.red"
 license = "GPL-3.0-only"
 

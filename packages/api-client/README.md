@@ -1,5 +1,5 @@
 <!-- SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors -->
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: LGPL-3.0-only -->
 
 # @modrinth/api-client
@@ -9,7 +9,7 @@
 
 Platform-agnostic TypeScript client for Modrinth's API across Node.js, browsers, Nuxt, and Tauri.
 
-This workspace package supports Axolotl Launcher’s content API requests. It retains its upstream license and package name; Modrinth Hosting integrations are not included.
+This workspace package supports Warden Launcher’s content API requests. It retains its upstream license and package name; Modrinth Hosting integrations are not included.
 
 ## Installation
 
@@ -78,7 +78,7 @@ import { getVersion } from '@tauri-apps/api/app'
 import { AuthFeature, TauriModrinthClient } from '@modrinth/api-client'
 
 const client = new TauriModrinthClient({
-  userAgent: async () => `Axolotl-Launcher/${await getVersion()}`,
+  userAgent: async () => `Warden-Launcher/${await getVersion()}`,
   features: [new AuthFeature({ token: process.env.MODRINTH_TOKEN })],
 })
 

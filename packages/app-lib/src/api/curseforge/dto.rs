@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! CurseForge API wire types and modpack manifest shapes.
@@ -27,7 +27,7 @@ pub enum CurseForgeApiKeySource {
     /// Set by the user in the launcher.
     Override,
     /// Injected when the launcher was built, or exported as
-    /// `AXOLOTL_CURSEFORGE_API_KEY` before starting it.
+    /// `WARDEN_CURSEFORGE_API_KEY` before starting it.
     Launcher,
     /// No key is available at all.
     Missing,

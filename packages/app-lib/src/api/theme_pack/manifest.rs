@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! The `manifest.json` contract every theme pack has to satisfy.
@@ -25,7 +25,7 @@ pub const SCHEMA_VERSION: u32 = 1;
 
 /// A pack may not take the launcher's own namespace or impersonate a built-in
 /// source, so ids with this prefix are rejected.
-const RESERVED_ID_PREFIX: &str = "axolotl-";
+const RESERVED_ID_PREFIX: &str = "warden-";
 const MAX_ID_LENGTH: usize = 64;
 const MAX_TEXT_LENGTH: usize = 256;
 
@@ -64,7 +64,7 @@ pub struct ThemePackManifest {
 pub struct ThemePackEngines {
     /// A semver requirement against the launcher version, for example
     /// `">=1.11.0"`.
-    pub axolotl: String,
+    pub warden: String,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
@@ -168,7 +168,7 @@ impl ThemePackManifest {
         if !self.description.is_empty() {
             validate_locale_map("description", &self.description)?;
         }
-        semver::VersionReq::parse(&self.engines.axolotl).map_err(|error| {
+        semver::VersionReq::parse(&self.engines.warden).map_err(|error| {
             invalid(format!(
                 "The theme pack's launcher requirement is not a version range: {error}"
             ))
@@ -354,11 +354,11 @@ impl ThemePackManifest {
         Ok(())
     }
 
-    /// Whether the launcher version satisfies `engines.axolotl`. Pre-release
+    /// Whether the launcher version satisfies `engines.warden`. Pre-release
     /// launcher builds compare on the release triple so the packs written for
     /// the upcoming stable are not rejected while testing it.
     pub fn supports_launcher(&self, version: &semver::Version) -> bool {
-        let Ok(requirement) = semver::VersionReq::parse(&self.engines.axolotl)
+        let Ok(requirement) = semver::VersionReq::parse(&self.engines.warden)
         else {
             return false;
         };
@@ -555,7 +555,7 @@ pub fn validate_id(id: &str) -> crate::Result<()> {
     }
     if id.starts_with(RESERVED_ID_PREFIX) {
         return Err(invalid(
-            "Theme pack ids may not use the reserved axolotl- prefix",
+            "Theme pack ids may not use the reserved warden- prefix",
         ));
     }
     if id.ends_with('.') || is_windows_device_name(id) {
@@ -633,7 +633,7 @@ pub fn is_windows_device_name(component: &str) -> bool {
 }
 
 /// The loopback port that gives a pack its own browser origin. Every pack page
-/// is served from `axolotl-theme.localhost:<port>`, so two packs must never
+/// is served from `warden-theme.localhost:<port>`, so two packs must never
 /// share a port or they could read each other's styles and browser storage.
 pub fn origin_port(pack_id: &str) -> u16 {
     let mut hash = 2_166_136_261u32;
@@ -722,7 +722,7 @@ pub fn validate_css(name: &str, css: &str) -> crate::Result<()> {
             },
         );
         if argument.starts_with("//")
-            || matches!(scheme, Some(scheme) if scheme != "data" && scheme != "axolotl-theme")
+            || matches!(scheme, Some(scheme) if scheme != "data" && scheme != "warden-theme")
             || argument.starts_with("data:text/html")
         {
             return Err(invalid(format!(
@@ -835,7 +835,7 @@ mod tests {
                 "id": "nord-night",
                 "name": {"en-US": "Nord Night", "zh-CN": "北境之夜"},
                 "version": "1.0.0",
-                "engines": {"axolotl": ">=1.11.0"},
+                "engines": {"warden": ">=1.11.0"},
                 "capabilities": ["tokens", "styles", "pages"],
                 "tokens": {
                     "light": {
@@ -1116,7 +1116,7 @@ mod tests {
         ]);
         std::fs::write(
             directory.path().join("styles/theme.css"),
-            ".x { background: url(axolotl-theme://localhost/assets/background.png); }",
+            ".x { background: url(warden-theme://localhost/assets/background.png); }",
         )
         .unwrap();
         assert!(manifest().validate(directory.path()).is_ok());

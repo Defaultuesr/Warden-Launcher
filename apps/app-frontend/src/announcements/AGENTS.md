@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 # Desktop Update Announcements
@@ -17,5 +17,5 @@ Launcher release announcements are bundled with `apps/app-frontend` and shown af
 - Preserve startup dialog priority: initialization errors, the first-run OOBE (including steps a release added), privacy consent, post-update announcement, then community announcement. Running the OOBE again from Settings must not consume a pending post-update announcement.
 - If the announcement schema, categories, fallback behavior, or dialog priority changes, update the catalog types, both announcement display surfaces, and this instruction file together.
 - Keep launcher release notes exclusively in the catalog. Do not create or maintain a separate `UPDATE_LOG.md` file.
-- The GitHub release workflow generates its release body from the matching catalog entry with `scripts/axolotl/create-release-notes.mjs`; a release tag without a catalog entry must fail preflight.
+- The GitHub release workflow generates its release body from the matching catalog entry with `scripts/warden/create-release-notes.mjs`; a release tag without a catalog entry must fail preflight.
 - Local development builds expose a preview button in Settings > Updates. Use it to test the real announcement modal without changing OOBE or pending-update state; do not add per-version preview branches.

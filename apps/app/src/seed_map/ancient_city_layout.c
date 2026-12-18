@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 #include "ancient_city_layout.h"
@@ -251,7 +251,7 @@ static void expand_from(AncientContext *ctx, int parent_index) {
     }
 }
 
-char *axolotl_seed_map_ancient_city_layout(
+char *warden_seed_map_ancient_city_layout(
     uint64_t seed, int32_t mc, int32_t x, int32_t z,
     const char *layout_json, size_t layout_len
 ) {

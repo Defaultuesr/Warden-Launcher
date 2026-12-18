@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 use super::{LauncherBackend, business_error, files::paths, serialize};
@@ -389,10 +389,10 @@ pub(super) async fn execute(
             Ok(json!({"opened":true}))
         }
         Command::LauncherParseLink { link } => {
-            if !link.starts_with("axolotl://") {
+            if !link.starts_with("warden://") {
                 return Err(ToolError::new(
                     "invalid_launcher_link",
-                    "Only axolotl:// links are accepted",
+                    "Only warden:// links are accepted",
                 ));
             }
             let payload = theseus::handler::parse_command(&link)

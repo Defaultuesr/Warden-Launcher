@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! A small head publishes immutable, individually bounded collection shards.
@@ -43,7 +43,7 @@ pub(crate) struct Head {
 }
 pub(crate) fn document(root: &Path) -> document::Document {
     Persistence::new(root)
-        .document("state/head.json", "axolotl-sync-state", 1)
+        .document("state/head.json", "warden-sync-state", 1)
         .expect("constant sync head")
 }
 pub(crate) async fn load(root: &Path) -> crate::Result<(Head, Collections)> {
@@ -153,7 +153,7 @@ pub(crate) async fn validate(
     Ok(collections)
 }
 async fn validate_raw_blobs(root: &Path, value: &Value) -> crate::Result<()> {
-    if value.get("axolotl_blob").is_some() {
+    if value.get("warden_blob").is_some() {
         let mut expanded = 0;
         let mut raw = value.clone();
         expand_blobs(root, &mut raw, &mut expanded).await?;
@@ -349,7 +349,7 @@ async fn externalize_blobs(
                 let digest = format!("{:x}", Sha256::digest(&bytes));
                 let file = format!("state/objects/{digest}.bin");
                 document::write_blob(&root.join(&file), bytes.clone()).await?;
-                *child = json!({"axolotl_blob":{"file":file,"bytes":bytes.len(),"sha256":digest}});
+                *child = json!({"warden_blob":{"file":file,"bytes":bytes.len(),"sha256":digest}});
             } else {
                 Box::pin(externalize_blobs(root, child)).await?;
             }
@@ -369,7 +369,7 @@ async fn expand_blobs(
     if let Some(blob) = value
         .as_object()
         .filter(|object| object.len() == 1)
-        .and_then(|object| object.get("axolotl_blob"))
+        .and_then(|object| object.get("warden_blob"))
     {
         let file =
             blob.get("file").and_then(Value::as_str).ok_or_else(|| {
@@ -684,7 +684,7 @@ pub(super) fn collect_blob_paths(
     value: &Value,
     files: &mut std::collections::HashSet<String>,
 ) -> crate::Result<()> {
-    if let Some(blob) = value.get("axolotl_blob") {
+    if let Some(blob) = value.get("warden_blob") {
         let file = blob
             .get("file")
             .and_then(Value::as_str)

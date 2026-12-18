@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
@@ -103,11 +103,11 @@ it('dismisses a single event without silencing a later occurrence of the same me
 it('applies legacy dismissals once to restored history and accepts new events', () => {
     const message = { title: 'Copied', type: 'success' } as const
     localStorage.setItem(
-        'axolotl:active-web-notifications-v1',
+        'warden:active-web-notifications-v1',
         JSON.stringify([{ ...message, id: 1, createdAt: Date.now() }]),
     )
     localStorage.setItem(
-        'axolotl:dismissed-web-notifications-v2',
+        'warden:dismissed-web-notifications-v2',
         JSON.stringify({ keys: [JSON.stringify(['Copied', '', 'success', ''])] }),
     )
     const manager = new AppNotificationManager()

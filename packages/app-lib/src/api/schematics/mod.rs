@@ -1,4 +1,4 @@
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 //! Source-neutral schematic discovery and acquisition.
@@ -295,7 +295,7 @@ pub async fn preview_file(
 ) -> crate::Result<(tempfile::TempDir, std::path::PathBuf)> {
     let (name, bytes) = acquire(source, id, file_name).await?;
     let directory = tempfile::Builder::new()
-        .prefix("axolotl-schematic-")
+        .prefix("warden-schematic-")
         .tempdir()?;
     let path = directory
         .path()

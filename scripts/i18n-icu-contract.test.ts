@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: Rinth, Inc. and Modrinth contributors
-// SPDX-FileCopyrightText: 2026 Axolotl Team
+// SPDX-FileCopyrightText: 2026 Warden Team
 // SPDX-License-Identifier: GPL-3.0-only
 
 import assert from 'node:assert/strict'
@@ -17,7 +17,7 @@ import {
 } from './i18n-icu-contract'
 
 test('retains messages referenced by JSON data without treating locale dictionaries as source', async () => {
-    const root = await mkdtemp(join(tmpdir(), 'axolotl-i18n-references-'))
+    const root = await mkdtemp(join(tmpdir(), 'warden-i18n-references-'))
     try {
         await mkdir(join(root, 'data'))
         await mkdir(join(root, 'locales', 'zh-CN'), { recursive: true })

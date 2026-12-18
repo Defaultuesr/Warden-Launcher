@@ -1,4 +1,4 @@
-<!-- SPDX-FileCopyrightText: 2026 Axolotl Team -->
+<!-- SPDX-FileCopyrightText: 2026 Warden Team -->
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 
 <script setup lang="ts">
@@ -36,7 +36,7 @@ const busy = ref(false)
 const failed = ref(false)
 const result = ref<{ predictions: Chunk[] } | null>(null)
 const heatmap = shallowRef(new Float64Array())
-const storageKey = 'axolotl.lab.stronghold.sectors.v1'
+const storageKey = 'warden.lab.stronghold.sectors.v1'
 let worker: Worker | undefined
 let generation = 0
 
