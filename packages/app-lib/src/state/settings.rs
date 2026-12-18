@@ -398,7 +398,8 @@ impl Default for Settings {
             theme: Theme::Dark,
             theme_source: ThemeSource::Builtin,
             custom_theme_colors: None,
-            accent_color: AccentColor::Pink,
+            // Warden Launcher defaults to a sculk-teal accent on the dark theme.
+            accent_color: AccentColor::Custom("custom:#22d3c5".to_string()),
             locale: String::new(),
             default_page: DefaultPage::Home,
             collapsed_navigation: true,

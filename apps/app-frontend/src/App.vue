@@ -69,6 +69,7 @@ import {
 import { type RouteLocationNormalizedLoaded, RouterView, useRoute, useRouter } from 'vue-router'
 
 import { getAnnouncementByVersion } from '@/announcements/catalog'
+import sculkBackground from '@/assets/sculk-background.png'
 import InstanceExportModal from '@/components/lab/recipe-generator/InstanceExportModal.vue'
 import AccountsCard from '@/components/ui/AccountsCard.vue'
 import UpdateAnnouncementModal from '@/components/ui/announcement/UpdateAnnouncementModal.vue'
@@ -348,13 +349,19 @@ const sidebarVisible = computed(
         !consoleFullscreenActive.value &&
         (sidebarToggled.value || forceSidebar.value),
 )
+// Warden Launcher ships a dark sculk-block wallpaper (sourced from the
+// Minecraft Wiki) as the default background. A user-picked image overrides it,
+// and transparent-window mode hides it entirely so the desktop shows through.
 const customBackgroundStyle = computed(() => {
-    // A custom image would sit between the desktop and the UI, defeating the
+    // A background image would sit between the desktop and the UI, defeating the
     // transparent window entirely, so the two are mutually exclusive.
-    if (themeStore.transparentBackground || !themeStore.customBackgroundPath) return undefined
+    if (themeStore.transparentBackground) return undefined
 
+    const source = themeStore.customBackgroundPath
+        ? convertFileSrc(themeStore.customBackgroundPath)
+        : sculkBackground
     return {
-        backgroundImage: `url("${convertFileSrc(themeStore.customBackgroundPath)}")`,
+        backgroundImage: `url("${source}")`,
         filter: `blur(${themeStore.customBackgroundBlur}px)`,
         // "Background visibility" is applied as the alpha of the page layer above
         // this image (see `global.scss`), not as an opacity here. Dimming the
@@ -3142,9 +3149,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
     </div>
     <div id="teleports"></div>
     <div
-        v-if="
-            stateInitialized && themeStore.customBackgroundPath && !themeStore.transparentBackground
-        "
+        v-if="stateInitialized && !themeStore.transparentBackground"
         class="launcher-background"
     >
         <div class="launcher-background-image" :style="customBackgroundStyle" />
@@ -3156,8 +3161,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
         :class="{
             invisible: oobeVisible,
             'disable-advanced-rendering': !themeStore.advancedRendering,
-            'has-custom-background':
-                themeStore.customBackgroundPath && !themeStore.transparentBackground,
+            'has-custom-background': !themeStore.transparentBackground,
             'has-transparent-background': themeStore.transparentBackground,
             'is-maximized': isMaximized,
             'has-native-decorations': nativeDecorations,
@@ -3166,11 +3170,8 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
     >
         <McpConnectionOverlay
             :rounded="
-                !isMaximized &&
-                !!(
-                    (themeStore.customBackgroundPath && !themeStore.transparentBackground) ||
-                    (themeStore.transparentBackground && !nativeDecorations)
-                )
+            !isMaximized &&
+            !!(!themeStore.transparentBackground || (themeStore.transparentBackground && !nativeDecorations))
             "
         />
         <Transition name="fade">
@@ -3338,8 +3339,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
             'studio-mode':
                 route.name === 'FileStudio' || route.name === 'MultiplayerServerFileStudio',
             'disable-advanced-rendering': !themeStore.advancedRendering,
-            'has-custom-background':
-                themeStore.customBackgroundPath && !themeStore.transparentBackground,
+            'has-custom-background': !themeStore.transparentBackground,
             'has-transparent-background': themeStore.transparentBackground,
         }"
     >

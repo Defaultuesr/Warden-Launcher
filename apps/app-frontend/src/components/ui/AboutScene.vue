@@ -278,40 +278,40 @@ function main() {
 
     let mixer: THREE.AnimationMixer | undefined
     async function load() {
-        const axlGLTF = await loadGLTF('/models/warden.gltf')
+        const wardenGLTF = await loadGLTF('/models/warden.gltf')
         if (disposed) {
-            disposeObject(axlGLTF.scene)
+            disposeObject(wardenGLTF.scene)
             return
         }
 
-        const axlModel = axlGLTF.scene
-        axlModel.scale.multiplyScalar(5)
-        axlModel.rotateY(Math.PI / 2)
-        axlModel.position.add(new THREE.Vector3(0, -2.5, 0))
-        scene.add(axlModel)
+        const wardenModel = wardenGLTF.scene
+        wardenModel.scale.multiplyScalar(5)
+        wardenModel.rotateY(Math.PI / 2)
+        wardenModel.position.add(new THREE.Vector3(0, -2.5, 0))
+        scene.add(wardenModel)
 
-        const modelMixer = new THREE.AnimationMixer(axlModel)
+        const modelMixer = new THREE.AnimationMixer(wardenModel)
         mixer = modelMixer
-        const axlSwimAnim = axlGLTF.animations.filter((a) => a.name === 'swim')[0]
-        if (!axlSwimAnim) return console.error('Missing animation swim')
-        modelMixer.clipAction(axlSwimAnim).play()
+        const wardenStalkAnim = wardenGLTF.animations.filter((a) => a.name === 'stalk')[0]
+        if (!wardenStalkAnim) return console.error('Missing animation stalk')
+        modelMixer.clipAction(wardenStalkAnim).play()
 
-        // // Axl Label
-        // const axlLabelGLTF = await loadGLTF('/models/axl_label.glb')
-        // const axlLabel = axlLabelGLTF.scene
-        // axlLabel.scale.multiplyScalar(8)
-        // axlLabel.rotateY(-Math.PI / 2)
-        // axlLabel.position.set(0, 5.2, 0)
-        // scene.add(axlLabel)
+        // // Warden Label
+        // const wardenLabelGLTF = await loadGLTF('/models/warden_label.glb')
+        // const wardenLabel = wardenLabelGLTF.scene
+        // wardenLabel.scale.multiplyScalar(8)
+        // wardenLabel.rotateY(-Math.PI / 2)
+        // wardenLabel.position.set(0, 5.2, 0)
+        // scene.add(wardenLabel)
 
-        const originAxlModelPosition = axlModel.position.clone()
+        const originWardenModelPosition = wardenModel.position.clone()
         return function (deltaTime: number, elapsedTime: number) {
-            axlModel.position.set(
-                originAxlModelPosition.x,
-                originAxlModelPosition.y + Math.sin(elapsedTime),
-                originAxlModelPosition.z,
+            wardenModel.position.set(
+                originWardenModelPosition.x,
+                originWardenModelPosition.y + Math.sin(elapsedTime),
+                originWardenModelPosition.z,
             )
-            axlModel.rotation.y = Math.sin(elapsedTime * 0.3) * 0.2 + (Math.PI * 100) / 180
+            wardenModel.rotation.y = Math.sin(elapsedTime * 0.3) * 0.2 + (Math.PI * 100) / 180
             modelMixer.update(deltaTime)
         }
     }

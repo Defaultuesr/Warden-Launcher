@@ -45,7 +45,9 @@ export const DEFAULT_FEATURE_FLAGS = {
 
 export const THEME_OPTIONS = ['dark', 'light', 'oled', 'system'] as const
 export const ACCENT_COLOR_OPTIONS = ['pink', 'orange', 'green', 'blue', 'purple'] as const
-export const DEFAULT_CUSTOM_ACCENT_COLOR = '#db2777'
+// Warden Launcher brand accent: the cyan glow of sculk / a Warden's eyes.
+export const DEFAULT_CUSTOM_ACCENT_COLOR = '#22d3c5' as const
+export const DEFAULT_ACCENT_SETTING: AccentColorSetting = `custom:${DEFAULT_CUSTOM_ACCENT_COLOR}`
 
 export type FeatureFlag = keyof typeof DEFAULT_FEATURE_FLAGS
 export type FeatureFlags = Record<FeatureFlag, boolean>
@@ -287,7 +289,7 @@ export type ThemeStore = {
 
 export const DEFAULT_THEME_STORE: ThemeStore = {
     selectedTheme: 'dark',
-    selectedAccentColor: 'pink',
+    selectedAccentColor: DEFAULT_ACCENT_SETTING,
     systemAccentColor: null,
     systemAccentSupported: null,
     advancedRendering: true,
@@ -443,10 +445,11 @@ export const useTheming = defineStore('themeStore', {
          */
         setCustomBackgroundClass() {
             const html = document.documentElement
-            html.classList.toggle(
-                'has-custom-background',
-                !!this.customBackgroundPath && !this.transparentBackground,
-            )
+            // Warden Launcher always paints a background wallpaper (the bundled
+            // sculk-block image, unless the user picked their own), so the
+            // translucent surface palette is active whenever the transparent
+            // window is not.
+            html.classList.toggle('has-custom-background', !this.transparentBackground)
         },
         /**
          * Publishes the two opacity settings for the custom-background palette in
