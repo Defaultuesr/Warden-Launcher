@@ -1,0 +1,91 @@
+# SPDX-FileCopyrightText: 2026 Warden Team
+# SPDX-License-Identifier: GPL-3.0-only
+
+name: Build Windows desktop (Warden)
+
+# Standalone build workflow: compiles the Windows desktop client and uploads
+# the NSIS installer as a workflow artifact (no release publication).
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - build-windows
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warden-build-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare-resources:
+    name: Prepare platform-independent build resources
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          submodules: recursive
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Prepare build resources
+        run: node scripts/warden/prepare-build-resources.mjs
+
+      - name: Upload build resources
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-resources
+          path: target/build-resources/
+          retention-days: 3
+          if-no-files-found: error
+
+  build-windows:
+    name: Build Windows x64
+    needs: prepare-resources
+    runs-on: windows-2025
+    env:
+      SQLX_OFFLINE: true
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: recursive
+
+      - name: Setup desktop build
+        uses: ./.github/actions/setup-desktop-build
+        with:
+          profile: ci
+
+      - name: Compile application (ci profile)
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: node scripts/warden/build-desktop.mjs --profile ci
+
+      - name: Compile Windows installer UI
+        run: node scripts/warden/build-desktop.mjs --profile ci --installer-only
+
+      - name: Package Windows installer (unsigned)
+        shell: bash
+        run: node scripts/warden/package-windows.mjs --profile ci --output target/release-assets/upload
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: warden-launcher-windows-x64
+          path: target/release-assets/upload/
+          retention-days: 7
+          if-no-files-found: error
