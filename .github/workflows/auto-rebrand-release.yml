@@ -150,6 +150,22 @@ jobs:
           fi
           echo "Brand token check passed."
 
+      # prepare-build-resources.mjs hashes tracked files via `git diff/ls-tree
+      # HEAD`, so the rebranded tree must be committed to get a clean baseline.
+      # Submodules are left at the upstream revision and stay clean.
+      - name: Commit rebranded source
+        working-directory: src
+        env:
+          TAG: ${{ needs.check.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.email "warden@example.com"
+          git config user.name "Warden Team"
+          git add -A
+          git commit -q -m "rebrand ${TAG} to Warden Launcher"
+          test -z "$(git status --porcelain)"
+          echo "Rebranded tree committed and clean."
+
       - name: Prepare build resources (platform-independent)
         working-directory: src
         run: |

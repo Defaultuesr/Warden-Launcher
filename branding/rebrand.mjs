@@ -48,8 +48,14 @@ const OVERLAY = path.join(BRANDING, 'overlay')
 const ROOT_SKIP_DIRS = new Set(['.git', 'node_modules', 'target', 'branding'])
 const ANYwhere_SKIP_DIRS = new Set(['node_modules', '.turbo', '.sqlx', '.gradle', 'dist'])
 
-function shouldSkipDir(name, relDir) {
+function shouldSkipDir(name, relDir, fullRel) {
+    // Always skip git metadata (rewriting .git would corrupt the repository).
+    if (name === '.git') return true
     if (ANYwhere_SKIP_DIRS.has(name)) return true
+    // Third-party submodules are external code at the exact upstream revision;
+    // rebranding them would make `git diff HEAD` dirty in prepare-build-resources.
+    if (fullRel === 'third-party' || fullRel === 'third-party/blockbench') return true
+    if (fullRel === 'apps/app/vendor' || fullRel === 'apps/app/vendor/cubiomes') return true
     // Root-level output dirs only.
     if ((name === 'build' || name === 'dist' || name === 'target') && !relDir) return true
     return false
@@ -91,9 +97,9 @@ function isBinaryBuffer(buf) {
 async function* walk(dir, relDir = '') {
     const entries = await readdir(dir, { withFileTypes: true })
     for (const entry of entries) {
-        if (shouldSkipDir(entry.name, relDir)) continue
-        const full = path.join(dir, entry.name)
         const rel = relDir ? `${relDir}/${entry.name}` : entry.name
+        if (shouldSkipDir(entry.name, relDir, rel)) continue
+        const full = path.join(dir, entry.name)
         if (entry.isDirectory()) yield* walk(full, rel)
         else if (entry.isFile()) yield full
     }
@@ -102,9 +108,9 @@ async function* walk(dir, relDir = '') {
 async function* walkLegacyDirs(dir, relDir = '') {
     // Collect directories (for empty-dir cleanup) using the same skip rules.
     for (const entry of await readdir(dir, { withFileTypes: true })) {
-        if (shouldSkipDir(entry.name, relDir)) continue
-        const full = path.join(dir, entry.name)
         const rel = relDir ? `${relDir}/${entry.name}` : entry.name
+        if (shouldSkipDir(entry.name, relDir, rel)) continue
+        const full = path.join(dir, entry.name)
         if (entry.isDirectory()) {
             yield* walkLegacyDirs(full, rel)
             yield full
