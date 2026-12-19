@@ -117,8 +117,13 @@ jobs:
           # Submodules are required by the build (cubiomes, blockbench skin).
           git -C src submodule update --init --depth 1
 
+      # The workspace root has no package.json/lockfile (the checkout lives in
+      # `warden/` and the upstream source in `src/`), so pin versions explicitly
+      # instead of relying on action auto-detection.
       - name: Setup pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 10.33.2
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
