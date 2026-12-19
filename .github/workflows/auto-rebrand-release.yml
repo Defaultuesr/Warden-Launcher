@@ -1,0 +1,272 @@
+# SPDX-FileCopyrightText: 2026 Warden Team
+# SPDX-License-Identifier: GPL-3.0-only
+#
+# Keep Warden Launcher in sync with upstream Axolotl Launcher releases.
+#
+# On a schedule (or manual dispatch) this workflow:
+#   1. Detects the newest upstream release tag that Warden has not published.
+#   2. Checks out that clean upstream source and rebrands it with the curated
+#      `branding/` overlay (text replacements, path renames, Warden/sculk art).
+#   3. Verifies the brand guard and builds the Windows x64 installers.
+#   4. Publishes a Warden Launcher release with the installers attached.
+
+name: Auto rebrand & release (Warden)
+
+on:
+  schedule:
+    # Every 6 hours. GitHub schedules are best-effort and may be delayed.
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Upstream tag to rebrand (default: latest release). e.g. v1.11.6'
+        required: false
+        type: string
+      dry-run:
+        description: 'Run rebrand + build checks but do NOT publish a release'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-rebrand-release
+  # Never cancel a running build halfway through -- a half-published release
+  # is worse than a delayed one.
+  cancel-in-progress: false
+
+env:
+  UPSTREAM_REPO: Axolotl-Launcher/Axolotl
+  WARDEN_REPO: Defaultuesr/Warden-Launcher
+  BRANDING_DIR: branding
+
+jobs:
+  # ---------------------------------------------------------------------------
+  check:
+    name: Detect new upstream release
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.decide.outputs.version }}
+      tag: ${{ steps.decide.outputs.tag }}
+      should_release: ${{ steps.decide.outputs.should_release }}
+    steps:
+      - name: Resolve target upstream tag
+        id: tag
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_TAG}" ]; then
+            tag="${INPUT_TAG}"
+            case "${tag}" in v*) ;; *) tag="v${tag}" ;; esac
+            echo "Using manually provided tag: ${tag}"
+          else
+            tag=$(gh api "repos/${UPSTREAM_REPO}/releases/latest" --jq '.tag_name')
+            echo "Latest upstream release: ${tag}"
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether Warden already published it
+        id: decide
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          DRY_RUN: ${{ inputs.dry-run }}
+        run: |
+          set -euo pipefail
+          version="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "Dry run requested; will rebrand + build but not publish."
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          if gh api "repos/${WARDEN_REPO}/releases/tags/${TAG}" >/dev/null 2>&1; then
+            echo "Warden release ${TAG} already exists. Nothing to do."
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Warden release ${TAG} does not exist yet. Proceeding."
+            echo "should_release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # ---------------------------------------------------------------------------
+  rebrand:
+    name: Rebrand clean upstream source
+    needs: check
+    if: needs.check.outputs.should_release == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout Warden repository (for branding overlay + tooling)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: warden
+          fetch-depth: 0
+
+      - name: Checkout clean upstream source at target tag
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "${{ needs.check.outputs.tag }}" \
+            "https://github.com/${UPSTREAM_REPO}.git" src
+          # Submodules are required by the build (cubiomes, blockbench skin).
+          git -C src submodule update --init --depth 1
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: warden/.nvmrc
+
+      - name: Apply Warden rebrand
+        run: node warden/branding/rebrand.mjs src --branding warden/branding
+
+      - name: Verify brand guard
+        working-directory: src
+        run: node "${GITHUB_WORKSPACE}/warden/scripts/warden/brand-guard.mjs"
+
+      - name: Assert no upstream brand tokens remain
+        working-directory: src
+        run: |
+          set -euo pipefail
+          if grep -rInE 'Axolotl|axolotl|AXOLOTL|美西螈' \
+              --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=target \
+              --exclude-dir=dist --exclude-dir=branding . \
+              | grep -vE '\.gitmodules|axlmc\.org'; then
+            echo "::error::Upstream brand tokens survived rebranding"
+            exit 1
+          fi
+          echo "Brand token check passed."
+
+      - name: Prepare build resources (platform-independent)
+        working-directory: src
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+          node scripts/warden/prepare-build-resources.mjs
+
+      - name: Upload build resources
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: desktop-resources
+          path: src/target/build-resources/
+          retention-days: 2
+          if-no-files-found: error
+
+      - name: Package rebranded source as artifact
+        run: |
+          set -euo pipefail
+          cd src
+          tar --exclude=.git --exclude=target --exclude=node_modules -czf ../rebranded-source.tgz .
+          cd ..
+          ls -lh rebranded-source.tgz
+
+      - name: Upload rebranded source
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rebranded-source
+          path: rebranded-source.tgz
+          retention-days: 2
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  build-windows:
+    name: Build Windows x64 installers
+    needs: [check, rebrand]
+    runs-on: windows-2025
+    env:
+      SQLX_OFFLINE: true
+    steps:
+      - name: Download rebranded source
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.1.8
+        with:
+          name: rebranded-source
+          path: rebranded-in
+
+      - name: Extract rebranded source into workspace root
+        shell: bash
+        run: |
+          set -euo pipefail
+          tar -xzf rebranded-in/rebranded-source.tgz -C .
+          rm -rf rebranded-in
+          test -f package.json && test -f .github/actions/setup-desktop-build/action.yml
+
+      - name: Setup desktop build
+        uses: ./.github/actions/setup-desktop-build
+        with:
+          profile: ci
+
+      - name: Compile application (ci profile)
+        shell: bash
+        env:
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: node scripts/warden/build-desktop.mjs --profile ci
+
+      - name: Compile Windows installer UI
+        shell: bash
+        run: node scripts/warden/build-desktop.mjs --profile ci --installer-only
+
+      - name: Package Windows installers (unsigned)
+        shell: bash
+        run: node scripts/warden/package-windows.mjs --profile ci --output target/release-assets/upload
+
+      - name: List build artifacts
+        shell: bash
+        run: ls -lh target/release-assets/upload/
+
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: warden-windows-x64
+          path: target/release-assets/upload/
+          retention-days: 7
+          if-no-files-found: error
+
+  # ---------------------------------------------------------------------------
+  publish:
+    name: Publish Warden release
+    needs: [check, build-windows]
+    if: inputs.dry-run != true
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download Windows installers
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v4.1.8
+        with:
+          name: warden-windows-x64
+          path: upload
+
+      - name: Create release and upload assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ needs.check.outputs.tag }}
+          VERSION: ${{ needs.check.outputs.version }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          notes=$(cat <<EOF
+          ## Warden Launcher ${VERSION}
+
+          Automated rebrand of upstream [Axolotl Launcher ${VERSION}](https://github.com/Axolotl-Launcher/Axolotl/releases/tag/${TAG}).
+
+          - Full brand overhaul: axolotl art and copy replaced with the Warden / sculk theme
+          - Warden and sculk-block artwork sourced from the Minecraft Wiki
+          - Dark sculk theme with the sculk block as the default background
+          - Windows x64 installers: NSIS / Modern / Portable (unsigned)
+
+          > This release is generated automatically by the \`auto-rebrand-release\` workflow.
+          EOF
+          )
+          gh release create "${TAG}" \
+            --repo "${REPO}" \
+            --title "Warden Launcher ${VERSION}" \
+            --notes "${notes}" \
+            upload/*
+          echo "Published ${TAG} with assets:"
+          ls -lh upload/

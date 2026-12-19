@@ -1,0 +1,49 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "display-p3:0.02745,0.09020,0.09804,1.00000",
+      "display-p3:0.05882,0.19216,0.20000,1.00000"
+    ],
+    "orientation": {
+      "start": {
+        "x": 0.5,
+        "y": 1
+      },
+      "stop": {
+        "x": 0.5,
+        "y": 0.3
+      }
+    }
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "glass": false,
+          "image-name": "Warden.svg",
+          "name": "Warden",
+          "position": {
+            "scale": 1.6,
+            "translation-in-points": [
+              0,
+              -21
+            ]
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.5
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
