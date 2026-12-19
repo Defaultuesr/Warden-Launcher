@@ -188,7 +188,10 @@ jobs:
         run: |
           set -euo pipefail
           cd src
-          tar --exclude=.git --exclude=target --exclude=node_modules -czf ../rebranded-source.tgz .
+          # Keep .git: the Windows setup action runs git commands (patch apply,
+          # diff --check) that require a valid repository. Exclude only heavy
+          # caches that are regenerated in the build job.
+          tar --exclude=target --exclude=node_modules -czf ../rebranded-source.tgz .
           cd ..
           ls -lh rebranded-source.tgz
 
