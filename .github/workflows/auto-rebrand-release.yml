@@ -141,9 +141,12 @@ jobs:
         working-directory: src
         run: |
           set -euo pipefail
+          # `third-party` is an untouched git submodule (blockbench skin editor)
+          # whose own Minecraft skin presets legitimately contain "axolotl".
           if grep -rInE 'Axolotl|axolotl|AXOLOTL|美西螈' \
               --exclude-dir=.git --exclude-dir=node_modules --exclude-dir=target \
-              --exclude-dir=dist --exclude-dir=branding . \
+              --exclude-dir=dist --exclude-dir=branding --exclude-dir=third-party \
+              --exclude-dir=vendor . \
               | grep -vE '\.gitmodules|axlmc\.org'; then
             echo "::error::Upstream brand tokens survived rebranding"
             exit 1
